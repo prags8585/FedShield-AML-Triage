@@ -1,0 +1,7 @@
+# Where data lives. Override the raw location with the FEDSHIELD_RAW_DIR env var.
+# Default points to the IBM dataset folder next to this repo (outside Git).
+raw_dir: "../IBM Dataset"
+interim_dir: "data/interim"
+processed_dir: "data/processed"
+manifest_dir: "manifests"
+results_dir: "results"

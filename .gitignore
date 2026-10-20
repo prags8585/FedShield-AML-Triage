@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: never commit raw or derived data (see manifests/ for checksums)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+*.csv
+*.parquet
+*.feather
+
+# Results: keep tables and configs, drop big artifacts
+results/runs/**/preds*
+results/runs/**/*.pt
+results/runs/**/*.ckpt
+results/runs/**/*.parquet
+
+# Secrets (tokenization salt etc.)
+.env
+*.salt
+secrets/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
