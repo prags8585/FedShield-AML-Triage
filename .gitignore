@@ -32,3 +32,6 @@ secrets/
 .DS_Store
 .vscode/
 .idea/
+
+# Small result tables are tracked (data CSVs stay ignored)
+!results/**/*.csv

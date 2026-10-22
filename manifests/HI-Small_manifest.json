@@ -1,0 +1,26 @@
+{
+  "dataset": "HI-Small",
+  "license": "CDLA-Sharing-1.0 (data)",
+  "source": "https://github.com/IBM/AML-Data",
+  "created_utc": "2026-10-21T09:06:31+00:00",
+  "files": [
+    {
+      "file": "HI-Small_Trans.csv",
+      "bytes": 475664283,
+      "lines": 5078346,
+      "sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040"
+    },
+    {
+      "file": "HI-Small_accounts.csv",
+      "bytes": 34053187,
+      "lines": 518582,
+      "sha256": "786808526e33cfc441212dd6fccda7edfc24172149bed59c6ef59b186836b014"
+    },
+    {
+      "file": "HI-Small_Patterns.txt",
+      "bytes": 323844,
+      "lines": 4319,
+      "sha256": "2c546b5ce6009e73851f0139af053cf845f08bf92f3bc82fe1eb937dec2ef39b"
+    }
+  ]
+}

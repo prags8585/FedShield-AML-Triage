@@ -1,0 +1,8 @@
+payment_format,n,pos,pos_pct
+Cheque,1864331,324.0,0.0174
+Credit Card,1323324,206.0,0.0156
+ACH,600797,4483.0,0.7462
+Cash,490891,108.0,0.022
+Reinvestment,481056,0.0,0.0
+Wire,171855,0.0,0.0
+Bitcoin,146091,56.0,0.0383
