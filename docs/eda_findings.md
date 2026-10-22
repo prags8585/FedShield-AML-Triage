@@ -80,3 +80,37 @@ Normal activity collapses after Sep 10: from **Sep 11 to Sep 18 there are only 1
 2. Freeze the bank-id canonicalization and account key rules (section 2).
 3. Build case table and splits with the **210 independent scenario groups** and the **tail-period policy**.
 4. Run the leakage checker on the splits; tag `hi-small-v1`.
+
+## 10. The frozen dataset: hi-small-v1 (built by `scripts/build_v1.py`)
+Files (`data/processed/hi-small-v1/`, not in Git; checksums in `manifests/hi-small-v1_manifest.json`):
+`transactions_v1` (5,078,345 rows: cleaned + canonical bank ids + client ids + tokens + labels + splits + period),
+`accounts_v1`, `bank_clients` (30,470 banks to 3 clients), `scenarios_v1` (370), `cases` (36,663), `case_transactions`.
+
+**Clients (D1).** US-domestic 10,885 banks, Europe 9,843, RestOfWorld 9,742.
+
+**Case table (D2/D5/R8-R10).**
+| Split | Positive cases | Negative cases | Transactions (all) | Laundering txns | Scenario txns | Isolated laundering txns |
+|---|---|---|---|---|---|---|
+| train | 217 | 21,700 | 2,190,442 | 2,371 | 1,631 | 740 |
+| val | 72 | 7,200 | 1,138,816 | 1,199 | 703 | 496 |
+| test | 74 | 7,400 | 1,749,087 | 1,607 | 875 | 732 |
+
+All 8 scenario types appear in every split (test: 7 to 12 per type). Structuring-like (D3) positives: 115 train / 29 val / 39 test. Test has 71 independent groups, so the 74 positives are close to independent draws.
+At the 1% review budget the test pool (7,474 cases) gives 74 review slots.
+
+**Leakage checks (all hard checks pass).** Each scenario and group is in exactly one split; positive-case accounts share nothing across splits; negatives hold no laundering or scenario transaction; no transaction is in cases of two splits; negatives sit inside their split's time range; no tail transaction is in any case. Informational: 69 entities own accounts in positive cases of more than one split (should be reported, not enforced).
+
+**Artifact audits** (gradient boosting on case descriptors; test AUPRC; base rate 0.0099):
+| Descriptors | AUPRC | vs base | Meaning |
+|---|---|---|---|
+| the 4 matched ones (txns, accounts, banks, duration) | 0.029 | 3x | construction artifact is negligible |
+| cross-client spread only | 0.199 | 20x | the cross-branch signal alone is already strong |
+| all shape descriptors | 0.242 | 24x | no-behaviour heuristic baseline |
+
+**Honest limits of v1.**
+- 74 test positives: wide confidence intervals (about +/-11 points on recall); report 5 seeds with CIs.
+- 38% of negatives did not reach the shape-match tolerance (median distance 0.16, tolerance 0.2); matching is good, not perfect.
+- Negatives are random benign neighbourhoods, not hard decoys. They are ACH-only by design.
+- Regions come from bank names in a synthetic dataset; cross-region spread being predictive is partly a property of the generator.
+- The 1,968 isolated laundering transactions are outside the case benchmark (D2) and are evaluated only at transaction level.
+- Case-level scores are for the dense period only; the Egressy reproduction keeps the tail (36% of its test positives).

@@ -437,8 +437,8 @@ Format: `ID | date | decision | alternatives considered | reason | impact`. Star
 
 | Gate | Meaning | Status |
 |---|---|---|
-| G1 | Setup, compute, decisions drafted | ☐ |
-| G2 | Data frozen: cases, splits, leakage green | ☐ (EDA done; pipeline scripts not yet) |
+| G1 | Setup, compute, decisions drafted | ✅ (GPU lab request deferred) |
+| G2 | Data frozen: cases, splits, leakage green | ✅ hi-small-v1 built 2026-10-21 (see docs/eda_findings.md s.10) |
 | G3 | GIN reproduced / gap documented | ☐ |
 | G4 | Harness + protocol frozen | ☐ |
 | G5 | Federated Transformer evaluated | ☐ |

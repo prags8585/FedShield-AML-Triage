@@ -14,7 +14,15 @@ pip install -r requirements.txt && pip install -e .
 pytest
 ```
 
-## Data (not in Git)
+## Team workflow
+See [CONTRIBUTING.md](CONTRIBUTING.md): branch, open a PR, one review, merge. Never push to `main` directly.
+
+## Data (not in Git; hosted as GitHub Release assets)
+The frozen dataset `hi-small-v1` is attached to the GitHub Release of the same name. Fetch and verify it with:
+```bash
+python scripts/fetch_data.py          # add --raw for the original IBM files
+```
+To rebuild it from the raw files instead:
 IBM AMLworld files live outside the repo (default `../IBM Dataset`). Override with:
 ```bash
 export FEDSHIELD_RAW_DIR="/path/to/IBM Dataset"
