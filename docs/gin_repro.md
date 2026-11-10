@@ -49,14 +49,14 @@ bash baselines/lab_run.sh aggregate  # mean +/- std vs 42.20 +/- 0.44
 Each seed writes `results/runs/gin_repro/seed_<s>/{train.log, metrics.json, data_config.json, model_settings.json}`; `metrics.json` records the command,
 GPU, git commit, input-file checksum, per-epoch F1s and wall time.
 
-## Windows lab machine (RTX 4090, 128 GB RAM, 32 cores, no Python/git preinstalled)
+## Windows lab machine (RTX 5090 / 4090, 128 GB RAM, 32 cores, no Python/git preinstalled)
 Scripts: `baselines/lab_setup.ps1`, `baselines/lab_run.ps1` (PowerShell), `baselines/run_seeds.py` (parallel launcher). The input file is shipped ready-made
 (`formatted_transactions.csv.gz`, 573 MB, in the private release `gin-input-v1`), so the lab machine needs neither git, nor DuckDB, nor the raw data.
 
 **Setup day (today):**
 1. Install Python 3.11 for the current user (`winget install -e --id Python.Python.3.11 --scope user`, or the python.org installer with "current user only").
 2. In a browser logged in to GitHub, download the repository ZIP and the two `gin-input-v1` release files; unzip to a path without spaces (e.g. `C:\gin\repo`, `C:\gin\input`); sign out.
-3. `powershell -ExecutionPolicy Bypass -File baselines\lab_setup.ps1` (PyTorch cu121, PyG with torch-scatter/torch-sparse, smoke test).
+3. `powershell -ExecutionPolicy Bypass -File baselines\lab_setup.ps1` (PyTorch 2.7 with CUDA 12.8, which RTX 50-series GPUs require; PyG with pyg-lib/torch-scatter/torch-sparse; GPU smoke test).
 4. `... lab_run.ps1 -Stage unpack -InputDir C:\gin\input`, then `-Stage pilot` (1 seed, 2 epochs) and `-Stage pilot2` (2 seeds at once).
    These give: seconds per epoch, peak RAM per run, GPU memory, and how much concurrency slows each run.
 
@@ -66,6 +66,10 @@ unfinished runs give a best-so-far number); `-Stage aggregate` at the end. Keep 
 Time budget for 24 h: launch within the first hour, runs for up to about 20 h, aggregation and write-up in the last 2 to 3 h as buffer.
 Rule from the pilot: all five seeds in parallel if peak RAM per run x 5 fits in 128 GB and the slowdown is acceptable; otherwise 3 or 4 at once followed by the rest.
 If 100 epochs per seed cannot fit, reduce the number of epochs for all seeds equally and document it as a deviation from the paper.
+
+**GPU only.** `run_gin.py` refuses to start unless a CUDA operation really runs on the GPU (it prints `GPU OK: <name>`); the official code would otherwise
+fall back to the CPU silently. The model's computation runs on the GPU. Neighbour sampling (choosing each batch's neighbours) is done by the official loader on the
+CPU; that is how the authors' code works and it is not changed.
 
 ## Cost
 The paper reports 1,876 s of training for GIN on the 5M-edge dataset on an RTX 3090 (Table 5). Scaling by edge count (6.4x) suggests roughly 3 hours per

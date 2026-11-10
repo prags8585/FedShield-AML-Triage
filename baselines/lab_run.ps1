@@ -2,6 +2,7 @@
 #   powershell -ExecutionPolicy Bypass -File baselines\lab_run.ps1 -Stage <stage> [options]
 # Stages:
 #   unpack      unpack + checksum the downloaded input:  -InputDir <folder with formatted_transactions.csv.gz and .meta.json>
+#   smoke       2-minute test of the official code on a 2% sample (run this before pilot)
 #   pilot       2 epochs of seed 1: measures time per epoch, peak memory and GPU memory
 #   pilot2      2 seeds at once for 2 epochs: measures how much concurrency slows each run
 #   full        all seeds in the background (-Seeds 1,2,3,4,5  -Parallel 5  -Epochs 100)
@@ -31,6 +32,11 @@ switch ($Stage) {
     "unpack" {
         if (-not $InputDir) { throw "give -InputDir <folder>" }
         Run $Py @("baselines\unpack_input.py", $InputDir, "--out", (Join-Path $Data "Medium_HI"))
+    }
+    "smoke" {
+        Run $Py @("baselines\make_sample.py", "--src", (Join-Path $Data "Medium_HI\formatted_transactions.csv"), "--out", (Join-Path $Root "data\multignn_sample\Medium_HI\formatted_transactions.csv"), "--every", "50")
+        Run $Py @("baselines\run_gin.py", "--data-dir", (Join-Path $Root "data\multignn_sample"), "--seed", "1", "--epochs", "1", "--out-root", (Join-Path $Root "results\runs\gin_smoke"), "--force")
+        Get-Content (Join-Path $Root "results\runs\gin_smoke\seed_1\train.log") -Tail 12
     }
     "pilot" {
         Run $Py @("baselines\run_gin.py", "--data-dir", $Data, "--seed", "1", "--epochs", "2", "--out-root", (Join-Path $Root "results\runs\gin_pilot"), "--force")

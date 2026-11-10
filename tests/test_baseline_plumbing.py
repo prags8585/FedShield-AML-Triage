@@ -39,7 +39,7 @@ def test_fake_trainer_end_to_end(tmp_path):
     data.mkdir(parents=True)
     (data / "formatted_transactions.csv").write_text("EdgeID\n")
     out = tmp_path / "runs"
-    env = {"FEDSHIELD_MULTIGNN_DIR": str(fake), "PATH": "/usr/bin:/bin"}
+    env = {"FEDSHIELD_MULTIGNN_DIR": str(fake), "FEDSHIELD_REQUIRE_GPU": "0", "PATH": "/usr/bin:/bin"}
     r = subprocess.run([sys.executable, str(ROOT / "baselines" / "run_seeds.py"), "--data-dir", str(tmp_path / "data"), "--seeds", "1", "2", "3",
                         "--parallel", "2", "--epochs", "5", "--out-root", str(out), "--stagger-seconds", "0"],
                        env={**__import__("os").environ, **env}, capture_output=True, text=True, timeout=120)

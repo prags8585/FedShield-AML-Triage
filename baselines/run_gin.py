@@ -32,6 +32,20 @@ def gpu_info():
         return "no NVIDIA GPU visible"
 
 
+def require_gpu():
+    """Training must run on the GPU: abort if CUDA is not usable (the official code would otherwise silently fall back to the CPU).
+    Also runs one real CUDA operation, which fails with 'no kernel image' when PyTorch is too old for the GPU (e.g. RTX 50-series)."""
+    if os.environ.get("FEDSHIELD_REQUIRE_GPU", "1") == "0":      # only the plumbing test turns this off
+        return
+    try:
+        import torch
+        assert torch.cuda.is_available(), "torch.cuda.is_available() is False"
+        _ = (torch.zeros(8, device="cuda") + 1).sum().item()
+        print(f"GPU OK: {torch.cuda.get_device_name(0)} ({torch.cuda.get_device_properties(0).total_memory / 2**30:.0f} GB), torch {torch.__version__}, cuda {torch.version.cuda}", flush=True)
+    except Exception as e:
+        sys.exit(f"GPU REQUIRED but not usable: {e}\nFix the PyTorch install (see baselines/lab_setup.ps1); the baseline must not run on the CPU.")
+
+
 def keep_awake():
     """Windows: ask the OS not to sleep while this process lives (no admin rights needed)."""
     if os.name == "nt":
@@ -100,6 +114,7 @@ def main():
         settings["gin"]["params"]["w_ce2"] = a.w_ce2
     (run_dir / "model_settings.json").write_text(json.dumps(settings, indent=2))
 
+    require_gpu()
     cmd = [sys.executable, "-u", str(MULTI / "main.py"), "--data", a.data_name, "--model", "gin", "--seed", str(a.seed),
            "--n_epochs", str(a.epochs), "--testing"]
     env = dict(os.environ, WANDB_MODE="disabled", PYTHONUNBUFFERED="1")

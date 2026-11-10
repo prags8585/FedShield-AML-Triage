@@ -46,3 +46,4 @@ results/runs/**/models/
 results/runs/**/logs/
 results/runs/**/duck_tmp/
 .venv-gpu/
+data/multignn_sample/

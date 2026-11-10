@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # One-time setup of the GPU environment for the official Multi-GNN code (Linux + NVIDIA GPU).
 # Usage: bash baselines/lab_setup.sh      Overrides: TORCH_VERSION=2.2.2 CUDA_TAG=cu118 PYTHON_VERSION=3.10
-# A 4090 works with any cu118+ wheel; the official repo targets PyTorch 2.x with CUDA 11.8.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-TORCH="${TORCH_VERSION:-2.2.2}"; CUDA="${CUDA_TAG:-cu118}"; PYV="${PYTHON_VERSION:-3.10}"
+TORCH="${TORCH_VERSION:-2.7.0}"; CUDA="${CUDA_TAG:-cu128}"   # RTX 50-series (5090) needs PyTorch >= 2.7 / CUDA 12.8; PYV="${PYTHON_VERSION:-3.10}"
 
 echo "== GPU"; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 
@@ -22,7 +21,7 @@ fi
 python --version
 pip install -q --upgrade pip
 pip install "torch==${TORCH}" --index-url "https://download.pytorch.org/whl/${CUDA}"
-pip install "torch_geometric==2.5.3"
+pip install "torch_geometric==2.6.1"
 pip install pyg_lib torch_scatter torch_sparse -f "https://data.pyg.org/whl/torch-${TORCH%.*}.0+${CUDA}.html"
 pip install pandas numpy scikit-learn tqdm wandb munch datatable duckdb pyarrow pyyaml nbformat
 pip install -e "$ROOT"
