@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-root", default=str(ROOT / "results" / "runs" / "gin_repro"))
+    ap.add_argument("--table-out", default=str(ROOT / "results" / "tables" / "gin_repro.md"))
     a = ap.parse_args()
     runs = sorted(Path(a.out_root).glob("seed_*/metrics.json"))
     rows = []
@@ -36,7 +37,7 @@ def main():
     md += ["", f"**Mean {agg['mean']:.2f}%**, std {agg['std_population']:.2f} (population) / {agg['std_sample']:.2f} (sample) over {agg['n_seeds']} seeds.",
            f"Gap to the published mean: {agg['gap_to_target']:+.2f} points. Within the published range ({TARGET_MEAN - TARGET_STD:.2f} to {TARGET_MEAN + TARGET_STD:.2f}): "
            f"**{'YES' if agg['within_published_range'] else 'NO'}**."]
-    out = ROOT / "results" / "tables" / "gin_repro.md"
+    out = Path(a.table_out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(md) + "\n")
     print("\n".join(md))

@@ -21,7 +21,7 @@ from fedshield.baselines.gin import summarize
 from fedshield.utils.io import git_commit
 
 ROOT = Path(__file__).resolve().parents[1]
-MULTI = ROOT / "baselines" / "multi_gnn"
+MULTI = Path(os.environ.get("FEDSHIELD_MULTIGNN_DIR") or ROOT / "baselines" / "multi_gnn")   # override only used by the plumbing test
 
 
 def gpu_info():
