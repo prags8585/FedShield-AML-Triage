@@ -1,7 +1,7 @@
 # FedShield: Master Plan of Action (`main.md`)
 
 **Project:** Federated AML Triage for Cross-Branch Structuring
-**Dataset:** IBM AMLworld (AML-HI-Small primary) + AMLSim (supplementary)
+**Dataset:** IBM AMLworld AML-HI-Medium only (D0 revised 2026-11-05; HI-Small kept as pilot, AMLSim dropped)
 **Written:** 2026-10-19. This is the single source of truth. A fresh start; the old Workbook 1 timeline is discarded.
 
 > **How to use this file:** hand it to Claude (or any collaborator) at the start of a work session and say which Part/Step you are on. Every step has an input, an action, an output and a "done when" check. Nothing here depends on prior chat context.
@@ -438,7 +438,7 @@ Format: `ID | date | decision | alternatives considered | reason | impact`. Star
 | Gate | Meaning | Status |
 |---|---|---|
 | G1 | Setup, compute, decisions drafted | ✅ (GPU lab request deferred) |
-| G2 | Data frozen: cases, splits, leakage green | ✅ hi-small-v1 built 2026-10-21 (see docs/eda_findings.md s.10) |
+| G2 | Data frozen: cases, splits, leakage green | ✅ hi-medium-v1 built 2026-11-05 (docs/eda_findings_hi-medium.md s.9); hi-small-v1 is a pilot only |
 | G3 | GIN reproduced / gap documented | ☐ |
 | G4 | Harness + protocol frozen | ☐ |
 | G5 | Federated Transformer evaluated | ☐ |

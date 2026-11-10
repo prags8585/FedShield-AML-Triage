@@ -1,5 +1,5 @@
 # Owners are requested as reviewers on PRs that touch these paths.
-/configs/data_v1.yaml            @prags8585
+/configs/data_*.yaml            @prags8585
 /scripts/build_v1.py             @prags8585
 /src/fedshield/data/             @prags8585
 /manifests/                      @prags8585

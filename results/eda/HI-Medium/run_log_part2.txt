@@ -1,0 +1,165 @@
+2026-11-05 01:12:08,488 | INFO | eda | section: leakage
+
+=== single-feature shortcut test (target encoding on first 60% by time; AUPRC on last 20%; base rate=0.00167) ===
+           feature  test_AUPRC  lift_vs_base  n_levels
+    payment_format    0.010880      6.522341         7
+           amt_bin    0.004769      2.859032        20
+        to_bank_id    0.003181      1.906695     62820
+      from_bank_id    0.002319      1.390131    122330
+                hr    0.002287      1.371283        24
+receiving_currency    0.002031      1.217750        15
+  payment_currency    0.002031      1.217348        15
+        cross_bank    0.001701      1.019713         2
+         self_acct    0.001698      1.017781         2
+         cross_ccy    0.001696      1.016921         2
+temporal 60/20/20 split: {'train_pos': 15536, 'val_pos': 9052, 'test_pos': 10642, 'train_n': 19138942, 'val_n': 6379648, 'test_n': 6379648, 't_split_1': '2022-09-09 20:43:00', 't_split_2': '2022-09-14 05:46:00'}
+2026-11-05 01:12:43,289 | INFO | eda | section: entities
+
+=== accounts per entity ===
+ n_acc  entities
+     1    457863
+     2     63181
+     3     36494
+     4     21248
+     5     13653
+     6      9878
+     7      7628
+     8      6107
+     9      4736
+    10      3945
+    11      3463
+    12      3302
+laundering accounts: {'laundering_accounts': 41857.0, 'pct_also_have_normal_txns': 99.4, 'avg_share_of_txns_that_are_laundering': 0.094, 'pct_exclusively_laundering': 0.6}
+entity view: {'entities_with_laundering_acct': 37505, 'multi_acct_entities_involved': 22224}
+entities with both laundering-involved and clean accounts: 22193
+2026-11-05 01:12:44,546 | INFO | eda | section: branches
+
+=== bank concentration === {'banks': 122333, 'banks_with_out_txns': 122330, 'top1_bank_share': 0.09281964100963822, 'top10_share': 0.12940733591617193, 'top100_share': 0.26318544616790435, 'banks_for_50pct': 478, 'median_bank_out_txns': 6.0, 'banks_with_pos': 4108}
+scenario bank spread: banks per scenario quantiles {0.1: 2.0, 0.5: 7.0, 0.9: 21.0} | cross-bank txn share (mean over scenarios): 0.977
+
+--- D1 simulation N=3 (size-balanced greedy) ---
+
+=== per-client ===
+ client        n     pos  pos_pct
+      0 10632746 12316.0   0.1158
+      1 10632746 11398.0   0.1072
+      2 10632746 11516.0   0.1083
+{'N': 3, 'cross_client_txn_pct': np.float64(60.54277668879391), 'cross_client_laundering_pct': np.float64(65.17456713028669), 'scenarios_single_client': 255, 'scenarios_multi_client': 2501, 'scenario_median_clients': 3.0}
+
+--- D1 simulation N=5 (size-balanced greedy) ---
+
+=== per-client ===
+ client       n    pos  pos_pct
+      0 6379648 7747.0   0.1214
+      1 6379648 6865.0   0.1076
+      2 6379648 7030.0   0.1102
+      3 6379647 6989.0   0.1096
+      4 6379647 6599.0   0.1034
+{'N': 5, 'cross_client_txn_pct': np.float64(72.93232623068397), 'cross_client_laundering_pct': np.float64(79.40391711609423), 'scenarios_single_client': 89, 'scenarios_multi_client': 2667, 'scenario_median_clients': 4.0}
+2026-11-05 01:12:45,803 | INFO | eda | section: graph
+
+=== graph === {
+ "nodes": 2077023,
+ "edges": 31898238,
+ "unique_directed_pairs": 4476959,
+ "multi_edge_share_pct": 85.96487053610925,
+ "max_parallel_edges": 118,
+ "weak_components": 381949,
+ "giant_component_nodes": 1611240,
+ "giant_share_pct": 77.57449002731313,
+ "out_deg_q": {
+  "0.5": 3.0,
+  "0.9": 45.0,
+  "0.99": 147.0,
+  "0.999": 260.0,
+  "1": 1076979.0
+ },
+ "in_deg_q": {
+  "0.5": 3.0,
+  "0.9": 47.0,
+  "0.99": 80.0,
+  "0.999": 105.0,
+  "1": 6842.0
+ },
+ "pct_nodes_out_only": 18.63657744762576,
+ "pct_nodes_in_only": 3.0516754027278465,
+ "laundering_nodes": 41857,
+ "laundering_node_median_out_deg": 5.0,
+ "normal_node_median_out_deg": 3.0,
+ "laundering_node_mean_out_deg": 98.7045655445923,
+ "normal_node_mean_out_deg": 13.643487066902651
+}
+2026-11-05 01:12:55,414 | INFO | eda | section: amounts
+
+=== amount by payment currency ===
+              ccy        n       mn      med         p99           mx
+        US Dollar 11688249 0.010000   882.00   2729911.0 9.739096e+10
+             Euro  7315958 0.010000   750.35   2142212.0 8.948842e+10
+             Yuan  2330638 0.010000  5788.40  17187535.0 1.100982e+11
+           Shekel  1408707 0.010000  2913.42   9181897.0 6.272129e+10
+  Canadian Dollar  1078358 0.010000  1121.25   3061700.0 1.401714e+10
+         UK Pound  1018575 0.010000   678.31   2046880.0 5.840827e+09
+            Ruble   975525 0.010000 69403.98 208054113.0 8.158609e+12
+Australian Dollar   918569 0.010000  1240.78   3850230.0 9.557186e+09
+              Yen   856132 0.010000 89469.62 304534989.0 2.046160e+12
+      Swiss Franc   844623 0.010000   799.45   2184849.0 2.816527e+09
+     Mexican Peso   841257 0.010000 19178.56  51887795.0 8.852811e+10
+            Rupee   738718 0.010000 64320.13 226023688.0 6.315000e+11
+          Bitcoin   688914 0.000001     0.07       208.0 7.944109e+06
+      Brazil Real   629510 0.010000  5030.12  12728981.0 5.090676e+10
+      Saudi Riyal   564505 0.010000  3376.37   8432283.0 2.152307e+10
+
+=== USD amounts near the $10,000 reporting threshold ===
+ l        n  pct_9k_to_10k  pct_8k_to_10k  pct_10k_to_11k
+ 0 11673957          0.909          1.930           0.810
+ 1    14292          3.736          7.543           3.317
+2026-11-05 01:12:58,073 | INFO | eda | section: temporal
+
+=== daily ===
+        dt       n    pos  pos_pct
+2022-09-01 4465985 1056.0   0.0236
+2022-09-02 3021258 1331.0   0.0441
+2022-09-03  828958 1373.0   0.1656
+2022-09-04  830607 1549.0   0.1865
+2022-09-05 1928599 1863.0   0.0966
+2022-09-06 1929090 2041.0   0.1058
+2022-09-07 1931015 2147.0   0.1112
+2022-09-08 1930610 2154.0   0.1116
+2022-09-09 2621004 2199.0   0.0839
+2022-09-10  831874 2081.0   0.2502
+2022-09-11  830143 1966.0   0.2368
+2022-09-12 1930240 2179.0   0.1129
+2022-09-13 1928626 2275.0   0.1180
+2022-09-14 1930957 2263.0   0.1172
+2022-09-15 1930419 2253.0   0.1167
+2022-09-16 3021866 2416.0   0.0800
+2022-09-17    2020 1199.0  59.3564
+2022-09-18    1591  916.0  57.5739
+2022-09-19    1195  695.0  58.1590
+2022-09-20     855  492.0  57.5439
+2022-09-21     586  336.0  57.3379
+2022-09-22     309  184.0  59.5469
+2022-09-23     134   84.0  62.6866
+2022-09-24     104   65.0  62.5000
+2022-09-25     102   59.0  57.8431
+2022-09-26      59   37.0  62.7119
+2022-09-27      25   14.0  56.0000
+2022-09-28       7    3.0  42.8571
+laundering % by hour range: 0.0327 to 0.1794
+TAIL (from Sep 11): 6987 txns, 4084 laundering (58.5%), 11.6% of all positives; scenarios touching tail: 738
+2026-11-05 01:12:58,336 | INFO | eda | section: scenarios
+
+=== scenario profile by type ===
+          type  scenarios  txn_median  txn_max  hours_median  hours_max
+     BIPARTITE        369         4.0       15         42.60       70.8
+         CYCLE        367         5.0       13        121.80      144.5
+        FAN-IN        355         6.0       16        119.20      144.1
+       FAN-OUT        345         5.0       16        115.60      144.3
+GATHER-SCATTER        322        14.0       31        227.40      304.7
+        RANDOM        331         4.0       12         93.50      142.2
+SCATTER-GATHER        331         8.0       32        131.40      144.4
+         STACK        336        10.0       30        102.55      165.6
+scenario size quantiles: {0.1: 1.0, 0.5: 6.0, 0.9: 19.0, 1.0: 32.0}
+accounts used by >1 scenario: 1041; independent scenario groups (shared-account components): 1129; largest group: 449 scenarios
+scenarios vs temporal 60/20/20 cut: {'spans_boundary': 1207, 'train': 834, 'test': 498, 'val': 217}
+2026-11-05 01:12:58,834 | INFO | eda | done; outputs in /Users/prags/Desktop/Fedshield_Project/Project/results/eda/HI-Medium

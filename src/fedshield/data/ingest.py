@@ -4,8 +4,11 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-DATASET = "HI-Small"
-RAW_FILES = [f"{DATASET}_Trans.csv", f"{DATASET}_accounts.csv", f"{DATASET}_Patterns.txt"]
+DEFAULT_DATASET = "HI-Medium"
+
+
+def raw_files(dataset: str):
+    return [f"{dataset}_Trans.csv", f"{dataset}_accounts.csv", f"{dataset}_Patterns.txt"]
 EXPECTED_HEADER = ["Timestamp", "From Bank", "Account", "To Bank", "Account",
                    "Amount Received", "Receiving Currency", "Amount Paid",
                    "Payment Currency", "Payment Format", "Is Laundering"]
@@ -27,27 +30,27 @@ def count_lines(path) -> int:
     return n
 
 
-def build_manifest(raw_dir) -> dict:
+def build_manifest(raw_dir, dataset: str = DEFAULT_DATASET) -> dict:
     raw_dir = Path(raw_dir)
     files = []
-    for name in RAW_FILES:
+    for name in raw_files(dataset):
         p = raw_dir / name
         if not p.exists():
             raise FileNotFoundError(p)
         files.append({"file": name, "bytes": p.stat().st_size,
                       "lines": count_lines(p), "sha256": sha256_file(p)})
-    with open(raw_dir / RAW_FILES[0]) as f:
+    with open(raw_dir / raw_files(dataset)[0]) as f:
         header = f.readline().strip().split(",")
     if header != EXPECTED_HEADER:
         raise ValueError(f"Unexpected transaction header: {header}")
-    return {"dataset": DATASET, "license": "CDLA-Sharing-1.0 (data)",
+    return {"dataset": dataset, "license": "CDLA-Sharing-1.0 (data)",
             "source": "https://github.com/IBM/AML-Data",
             "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "files": files}
 
 
-def write_manifest(raw_dir, out_path) -> dict:
-    m = build_manifest(raw_dir)
+def write_manifest(raw_dir, out_path, dataset: str = DEFAULT_DATASET) -> dict:
+    m = build_manifest(raw_dir, dataset)
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(m, f, indent=2)

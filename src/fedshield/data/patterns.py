@@ -1,4 +1,4 @@
-"""Step 1.4: parse HI-Small_Patterns.txt into scenarios and link lines to transactions."""
+"""Step 1.4: parse <dataset>_Patterns.txt into scenarios and link lines to transactions."""
 import re
 from pathlib import Path
 

@@ -1,0 +1,4 @@
+split,txns,laundering,scenario_txns,isolated_laundering,tail_txns,tail_laundering,pos_cases,neg_cases,pos_truncated,pos_structuring_like,n_groups
+test,6827332,7334.0,4129.0,3205.0,1329.0,789.0,539.0,53900.0,147.0,292.0,280
+train,18123266,19858.0,13962.0,5896.0,3921.0,2311.0,1636.0,163600.0,406.0,792.0,524
+val,6947640,8038.0,4652.0,3386.0,1737.0,984.0,546.0,54600.0,150.0,269.0,316

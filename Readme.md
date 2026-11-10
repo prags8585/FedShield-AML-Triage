@@ -18,7 +18,7 @@ pytest
 See [CONTRIBUTING.md](CONTRIBUTING.md): branch, open a PR, one review, merge. Never push to `main` directly.
 
 ## Data (not in Git; hosted as GitHub Release assets)
-The frozen dataset `hi-small-v1` is attached to the GitHub Release of the same name. Fetch and verify it with:
+The frozen dataset `hi-medium-v1` is attached to the GitHub Release of the same name. Fetch and verify it with:
 ```bash
 python scripts/fetch_data.py          # add --raw for the original IBM files
 ```
@@ -31,4 +31,9 @@ Checksums and row counts are recorded in `manifests/`.
 
 ## Layout
 `configs/` YAML configs | `src/fedshield/` package | `scripts/` entry points | `tests/` |
-`docs/` decisions, data card, protocol | `results/` run outputs | `notebooks/` exploration only.
+`docs/` decisions, EDA findings, protocol | `results/` run outputs | `notebooks/` exploration only.
+
+## EDA walkthrough (for review)
+[`notebooks/02_hi-medium_eda_walkthrough.ipynb`](notebooks/02_hi-medium_eda_walkthrough.ipynb) is a cell-by-cell tour of the HI-Medium EDA
+(18 charts, each section: what we check, evidence, decision). A standalone copy is in `notebooks/02_hi-medium_eda_walkthrough.html`.
+It reads the frozen dataset and saved EDA outputs, so it runs in seconds. `notebooks/FedShield_EDA_Pipeline.ipynb` is the earlier HI-Small pilot.

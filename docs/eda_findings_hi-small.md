@@ -1,3 +1,5 @@
+> **Pilot dataset, superseded (D0 revised 2026-11-05).** The project dataset is HI-Medium; see `docs/eda_findings_hi-medium.md`. These HI-Small numbers are kept for reference and because the same checks were re-run on Medium.
+
 # EDA findings: AML-HI-Small (dataset locked by D0)
 
 Reproduce: `python scripts/build_data.py && python scripts/run_eda.py` (outputs in `results/eda/`,

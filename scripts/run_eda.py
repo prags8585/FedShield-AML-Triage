@@ -1,5 +1,5 @@
-"""EDA + project-readiness checks on cleaned HI-Small. Writes tables/figures to results/eda/.
-Usage: python scripts/run_eda.py [section ...]   (no args = all)
+"""EDA + project-readiness checks on a cleaned AMLworld dataset. Writes tables/figures to results/eda/<dataset>/.
+Usage: python scripts/run_eda.py [--dataset HI-Medium] [section ...]   (no sections = all)
 Sections: integrity labels leakage entities branches graph amounts temporal scenarios
 """
 import json
@@ -16,20 +16,29 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from sklearn.metrics import average_precision_score
 
-from fedshield.utils.config import get_paths
+from fedshield.utils.config import get_paths, load_config
 from fedshield.utils.logging import get_logger
 
 log = get_logger("eda")
+_args = sys.argv[1:]
+DS = "HI-Medium"
+if "--dataset" in _args:
+    i = _args.index("--dataset")
+    DS = _args[i + 1]
+    del _args[i:i + 2]
+CFG = load_config(f"configs/data_{DS.lower()}-v1.yaml")
+TAIL = CFG["tail_start"]
 P = get_paths()
-INT = P["interim_dir"]
-OUT = P["results_dir"] / "eda"
+INT = P["interim_dir"] / DS
+OUT = P["results_dir"] / "eda" / DS
 OUT.mkdir(parents=True, exist_ok=True)
 T = f"read_parquet('{INT/'transactions_cleaned.parquet'}')"
 A = f"read_parquet('{INT/'accounts.parquet'}')"
 S = f"read_parquet('{INT/'scenarios.parquet'}')"
 L = f"read_parquet('{INT/'scenario_txn_links.parquet'}')"
 con = duckdb.connect()
-con.execute("PRAGMA memory_limit='8GB'")
+con.execute("PRAGMA memory_limit='10GB'")
+con.execute(f"PRAGMA temp_directory='{INT / 'duck_tmp_eda'}'")
 FIND = {}
 
 
@@ -146,35 +155,38 @@ def labels():
 
 # ---------------------------------------------------------------- leakage / shortcut features
 def leakage():
-    df = q(f"""SELECT txn_id, timestamp, from_bank_id, to_bank_id, payment_format, payment_currency, receiving_currency,
-        amount_paid, is_laundering, (from_bank_id<>to_bank_id)::INT cross_bank,
-        (sender_account=receiver_account)::INT self_acct, hour(timestamp) hr,
-        (payment_currency<>receiving_currency)::INT cross_ccy FROM {T} ORDER BY timestamp, txn_id""")
-    n = len(df); i1, i2 = int(.6 * n), int(.8 * n)
-    tr, te = df.iloc[:i1], df.iloc[i2:]
-    base = te.is_laundering.mean()
-    df["amt_bin"] = pd.qcut(np.log10(df.amount_paid.clip(lower=0.01)), 20, labels=False, duplicates="drop")
-    tr, te = df.iloc[:i1], df.iloc[i2:]
+    # Features are encoded and scored inside DuckDB (no 30M-row pandas frames).
+    n = q(f"SELECT count(*) c FROM {T}").c[0]
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE tt AS
+        SELECT txn_id, timestamp, is_laundering AS y, row_number() OVER (ORDER BY timestamp, txn_id) AS rn,
+               payment_format AS f_payment_format, payment_currency AS f_payment_currency,
+               receiving_currency AS f_receiving_currency, (from_bank_id<>to_bank_id)::VARCHAR AS f_cross_bank,
+               (sender_account=receiver_account)::VARCHAR AS f_self_acct,
+               (payment_currency<>receiving_currency)::VARCHAR AS f_cross_ccy, hour(timestamp)::VARCHAR AS f_hr,
+               ntile(20) OVER (ORDER BY amount_paid) ::VARCHAR AS f_amt_bin,
+               from_bank_id AS f_from_bank_id, to_bank_id AS f_to_bank_id
+        FROM {T}""")
+    i1, i2 = int(.6 * n), int(.8 * n)
+    prior = q(f"SELECT avg(y) p FROM tt WHERE rn <= {i1}").p[0]
     rows = []
     for feat in ["payment_format", "payment_currency", "receiving_currency", "cross_bank", "self_acct", "cross_ccy", "hr", "amt_bin", "from_bank_id", "to_bank_id"]:
-        enc = tr.groupby(feat).is_laundering.agg(["sum", "count"])
-        prior = tr.is_laundering.mean()
-        enc["te"] = (enc["sum"] + 20 * prior) / (enc["count"] + 20)
-        score = te[feat].map(enc["te"]).fillna(prior)
-        rows.append({"feature": feat, "test_AUPRC": average_precision_score(te.is_laundering, score),
-                     "lift_vs_base": average_precision_score(te.is_laundering, score) / base,
-                     "n_levels": int(df[feat].nunique())})
+        d = q(f"""WITH enc AS (SELECT f_{feat} AS k, (sum(y)+20*{prior})/(count(*)+20) AS score FROM tt WHERE rn <= {i1} GROUP BY 1)
+                  SELECT t.y, coalesce(e.score, {prior}) AS score FROM tt t LEFT JOIN enc e ON e.k = t.f_{feat} WHERE t.rn > {i2}""")
+        ap_ = average_precision_score(d.y, d.score); base = d.y.mean()
+        nl = q(f"SELECT count(DISTINCT f_{feat}) c FROM tt").c[0]
+        rows.append({"feature": feat, "test_AUPRC": ap_, "lift_vs_base": ap_ / base, "n_levels": int(nl)})
     res = pd.DataFrame(rows).sort_values("test_AUPRC", ascending=False)
     print(f"\n=== single-feature shortcut test (target encoding on first 60% by time; AUPRC on last 20%; base rate={base:.5f}) ===")
     print(res.to_string(index=False))
     save(res, "single_feature_shortcuts")
     FIND["leakage"] = {"base_rate_test": float(base), "top": res.head(4).to_dict("records")}
-    # Temporal split class counts
-    sp = {"train_pos": int(df.iloc[:i1].is_laundering.sum()), "val_pos": int(df.iloc[i1:i2].is_laundering.sum()),
-          "test_pos": int(df.iloc[i2:].is_laundering.sum()), "train_n": i1, "val_n": i2 - i1, "test_n": n - i2,
-          "t_split_1": str(df.timestamp.iloc[i1]), "t_split_2": str(df.timestamp.iloc[i2])}
+    bounds = q(f"SELECT (SELECT timestamp FROM tt WHERE rn={i1+1}) t1, (SELECT timestamp FROM tt WHERE rn={i2+1}) t2").iloc[0]
+    sp = {"train_pos": int(q(f"SELECT sum(y) c FROM tt WHERE rn<={i1}").c[0]), "val_pos": int(q(f"SELECT sum(y) c FROM tt WHERE rn>{i1} AND rn<={i2}").c[0]),
+          "test_pos": int(q(f"SELECT sum(y) c FROM tt WHERE rn>{i2}").c[0]), "train_n": i1, "val_n": i2 - i1, "test_n": int(n) - i2,
+          "t_split_1": str(bounds.t1), "t_split_2": str(bounds.t2)}
     print("temporal 60/20/20 split:", sp)
     FIND["temporal_split"] = sp
+    con.execute("DROP TABLE tt")
 
 
 # ---------------------------------------------------------------- entities / accounts
@@ -272,16 +284,24 @@ def branches():
 
 # ---------------------------------------------------------------- graph structure
 def graph():
-    e = q(f"SELECT sender_account s, receiver_account r, is_laundering l FROM {T}")
-    ids, uniq = pd.factorize(pd.concat([e.s, e.r]))
-    n = len(e); s, d = ids[:n], ids[n:]; m = len(uniq)
+    # dense integer node ids built in DuckDB; only int arrays leave the database
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE nodes AS SELECT a, (row_number() OVER (ORDER BY a))::INTEGER - 1 AS id FROM
+        (SELECT sender_account || '|' || from_bank_id AS a FROM {T} UNION SELECT receiver_account || '|' || to_bank_id FROM {T})""")
+    e = con.execute(f"""SELECT ns.id AS s, nr.id AS d, t.is_laundering AS l FROM {T} t
+        JOIN nodes ns ON ns.a = t.sender_account || '|' || t.from_bank_id
+        JOIN nodes nr ON nr.a = t.receiver_account || '|' || t.to_bank_id""").fetchnumpy()
+    s, d, lab_e = e["s"].astype(np.int64), e["d"].astype(np.int64), e["l"]
+    n = len(s); m = int(max(s.max(), d.max())) + 1
     out_deg = np.bincount(s, minlength=m); in_deg = np.bincount(d, minlength=m)
-    pair = pd.DataFrame({"s": s, "d": d}).value_counts()
-    nc, lab = connected_components(coo_matrix((np.ones(n), (s, d)), shape=(m, m)), directed=False)
+    key = s * m + d
+    n_pairs = len(np.unique(key))
+    pair_max = int(np.bincount(np.unique(key, return_inverse=True)[1]).max())
+    nc, lab = connected_components(coo_matrix((np.ones(n, dtype=np.int8), (s, d)), shape=(m, m)), directed=False)
     cs = np.bincount(lab)
-    laundering_nodes = np.unique(np.concatenate([s[e.l.values == 1], d[e.l.values == 1]]))
-    G = {"nodes": int(m), "edges": int(n), "unique_directed_pairs": int(len(pair)),
-         "multi_edge_share_pct": float(100 * (1 - len(pair) / n)), "max_parallel_edges": int(pair.max()),
+    laundering_nodes = np.unique(np.concatenate([s[lab_e == 1], d[lab_e == 1]]))
+    mask = np.ones(m, bool); mask[laundering_nodes] = False
+    G = {"nodes": int(m), "edges": int(n), "unique_directed_pairs": int(n_pairs),
+         "multi_edge_share_pct": float(100 * (1 - n_pairs / n)), "max_parallel_edges": pair_max,
          "weak_components": int(nc), "giant_component_nodes": int(cs.max()), "giant_share_pct": float(100 * cs.max() / m),
          "out_deg_q": {str(k): float(np.quantile(out_deg, k)) for k in (.5, .9, .99, .999, 1)},
          "in_deg_q": {str(k): float(np.quantile(in_deg, k)) for k in (.5, .9, .99, .999, 1)},
@@ -289,16 +309,17 @@ def graph():
          "pct_nodes_in_only": float(100 * np.mean((in_deg > 0) & (out_deg == 0))),
          "laundering_nodes": int(len(laundering_nodes)),
          "laundering_node_median_out_deg": float(np.median(out_deg[laundering_nodes])),
-         "normal_node_median_out_deg": float(np.median(out_deg[np.setdiff1d(np.arange(m), laundering_nodes)])),
+         "normal_node_median_out_deg": float(np.median(out_deg[mask])),
          "laundering_node_mean_out_deg": float(out_deg[laundering_nodes].mean()),
-         "normal_node_mean_out_deg": float(np.delete(out_deg, laundering_nodes).mean())}
+         "normal_node_mean_out_deg": float(out_deg[mask].mean())}
     print("\n=== graph ===", json.dumps(G, indent=1))
     FIND["graph"] = G
     fig, ax = plt.subplots(1, 2, figsize=(11, 4), constrained_layout=True)
-    for a, deg, name in ((ax[0], out_deg, "out-degree"), (ax[1], in_deg, "in-degree")):
+    for a_, deg, name in ((ax[0], out_deg, "out-degree"), (ax[1], in_deg, "in-degree")):
         v = np.bincount(deg[deg > 0]); k = np.nonzero(v)[0]
-        a.loglog(k, v[k], ".", ms=4); a.set(title=f"Account {name} distribution", xlabel=name, ylabel="accounts")
+        a_.loglog(k, v[k], ".", ms=4); a_.set(title=f"Account {name} distribution", xlabel=name, ylabel="accounts")
     fig.savefig(OUT / "degree_distribution.png", dpi=130); plt.close(fig)
+    con.execute("DROP TABLE nodes")
 
 
 # ---------------------------------------------------------------- amounts
@@ -337,10 +358,10 @@ def temporal():
     h = q(f"""SELECT hour(timestamp) hr, count(*) n, sum(is_laundering) pos, round(100.0*sum(is_laundering)/count(*),4) pos_pct FROM {T} GROUP BY 1 ORDER BY 1""")
     save(h, "hourly_activity")
     print("laundering % by hour range:", h.pos_pct.min(), "to", h.pos_pct.max())
-    tail = q(f"""SELECT count(*) n, sum(is_laundering) pos FROM {T} WHERE timestamp >= TIMESTAMP '2022-09-11 00:00:00'""").iloc[0]
-    tail_scen = q(f"""SELECT count(DISTINCT scenario_id) FROM {L} l JOIN {T} t USING (txn_id) WHERE t.timestamp >= TIMESTAMP '2022-09-11 00:00:00'""").iloc[0, 0]
+    tail = q(f"""SELECT count(*) n, sum(is_laundering) pos FROM {T} WHERE timestamp >= TIMESTAMP '{TAIL}'""").iloc[0]
+    tail_scen = q(f"""SELECT count(DISTINCT scenario_id) FROM {L} l JOIN {T} t USING (txn_id) WHERE t.timestamp >= TIMESTAMP '{TAIL}'""").iloc[0, 0]
     tot_pos = int(d.pos.sum())
-    print(f"TAIL (from Sep 11): {int(tail.n)} txns, {int(tail.pos)} laundering ({100*tail.pos/tail.n:.1f}%), "
+    print(f"TAIL (from {TAIL[:10]}): {int(tail.n)} txns, {int(tail.pos)} laundering ({100*tail.pos/tail.n:.1f}%), "
           f"{100*tail.pos/tot_pos:.1f}% of all positives; scenarios touching tail: {int(tail_scen)}")
     FIND["tail"] = {"txns": int(tail.n), "pos": int(tail.pos), "pos_pct_in_tail": float(100 * tail.pos / tail.n),
                     "share_of_all_positives_pct": float(100 * tail.pos / tot_pos), "scenarios_touching_tail": int(tail_scen)}
@@ -424,7 +445,7 @@ def regions():
 SECTIONS["regions"] = regions
 
 if __name__ == "__main__":
-    todo = sys.argv[1:] or list(SECTIONS)
+    todo = _args or list(SECTIONS)
     for name in todo:
         log.info("section: %s", name)
         SECTIONS[name]()

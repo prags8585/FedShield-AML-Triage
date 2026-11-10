@@ -1,7 +1,11 @@
+# SUPERSEDED as the project dataset by hi-medium-v1 (see docs/decisions.md D0). Kept as a small pilot/dev dataset only.
 # Parameters of the canonical dataset build (hi-small-v1). Changing any of these = new version.
 version: "hi-small-v1"
+dataset: "HI-Small"
+expected_rows: 5078345
+workers: 1
 seed: 42
-split_fracs: [0.6, 0.2, 0.2]          # scenario groups, time-forward by group start
+split_fracs: [0.6, 0.2, 0.2]          # whole scenario groups, random with fixed seed (largest group pinned to train)
 tail_start: "2022-09-11 00:00:00"      # normal traffic collapses; 59% of txns after this are laundering
 neg_per_pos: 100                       # negative cases per positive case, within each split
 neg_payment_format: "ACH"              # all scenario txns are ACH; negatives matched on this

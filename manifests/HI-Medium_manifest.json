@@ -1,0 +1,26 @@
+{
+  "dataset": "HI-Medium",
+  "license": "CDLA-Sharing-1.0 (data)",
+  "source": "https://github.com/IBM/AML-Data",
+  "created_utc": "2026-11-05T09:10:24+00:00",
+  "files": [
+    {
+      "file": "HI-Medium_Trans.csv",
+      "bytes": 3031783420,
+      "lines": 31898239,
+      "sha256": "3126afb8155e7c8815d62bc5370549a7b5ae6bf7dfe872b3cd7813e66a3d7ff5"
+    },
+    {
+      "file": "HI-Medium_accounts.csv",
+      "bytes": 145008642,
+      "lines": 2087787,
+      "sha256": "0fb441d31df9ca0868803eebce718b7e85a4e385334222427c400a5ba64475f9"
+    },
+    {
+      "file": "HI-Medium_Patterns.txt",
+      "bytes": 2279574,
+      "lines": 31011,
+      "sha256": "d612cd7ed6f7761c0e36f3b788dfbae68aa0842c77145b192c777c22daba5c9f"
+    }
+  ]
+}

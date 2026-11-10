@@ -1,0 +1,226 @@
+{
+  "integrity": {
+    "n": 31898238,
+    "pos": 35230.0,
+    "t0": "2022-09-01T00:00:00",
+    "t1": "2022-09-28T15:58:00",
+    "senders": 2013627,
+    "receivers": 1689925,
+    "self_acct": 2561860.0,
+    "same_bank": 2805614.0,
+    "cross_ccy": 485144.0,
+    "amt_mismatch_same_ccy": 0.0,
+    "nonpos_amt": 0.0,
+    "min_amt": 20458.0,
+    "pos_rate_pct": 0.11044497191349566,
+    "dup_extra_rows": 20,
+    "dup_groups": 20,
+    "timestamp_ties": {
+      "ts_with_ties": 25265,
+      "max_per_minute": 44215
+    },
+    "accounts_table": {
+      "n_rows": 2087786,
+      "uniq_acct": 2087762,
+      "uniq_bank_acct": 2087786,
+      "entities": 668138,
+      "banks": 122333
+    },
+    "dup_account_numbers": 24,
+    "txn_accounts_used": 2076999,
+    "txn_bank_account_pairs_missing_in_accounts": 0
+  },
+  "labels": {
+    "pos": 35230,
+    "pos_in_scen": 22743,
+    "pos_unmatched": 12487,
+    "neg_in_scen": 0,
+    "multi_scen_txns": 0,
+    "touch": {
+      "unmatched": 12487,
+      "touch_scenario_acct": 420
+    },
+    "unmatched_groups": 7833,
+    "unmatched_group_size_max": 1544,
+    "unmatched_group_size_median": 1.0
+  },
+  "regions": {
+    "region": {
+      "cross_txn_pct": 26.298593671537596,
+      "cross_laundering_pct": 55.75078058472892,
+      "enrichment": 2.119914900433128
+    },
+    "group": {
+      "cross_txn_pct": 12.064199282731542,
+      "cross_laundering_pct": 43.397672438262845,
+      "enrichment": 3.597227749742283
+    },
+    "scenarios_single_group": 1037,
+    "scenarios_multi_group": 1719
+  },
+  "leakage": {
+    "base_rate_test": 0.0016681171124174876,
+    "top": [
+      {
+        "feature": "payment_format",
+        "test_AUPRC": 0.010880027885536655,
+        "lift_vs_base": 6.522340550639743,
+        "n_levels": 7
+      },
+      {
+        "feature": "amt_bin",
+        "test_AUPRC": 0.004769199548946396,
+        "lift_vs_base": 2.8590316072201447,
+        "n_levels": 20
+      },
+      {
+        "feature": "to_bank_id",
+        "test_AUPRC": 0.003180591256818609,
+        "lift_vs_base": 1.9066954191298933,
+        "n_levels": 62820
+      },
+      {
+        "feature": "from_bank_id",
+        "test_AUPRC": 0.00231890090211164,
+        "lift_vs_base": 1.3901307557183538,
+        "n_levels": 122330
+      }
+    ]
+  },
+  "temporal_split": {
+    "train_pos": 15536,
+    "val_pos": 9052,
+    "test_pos": 10642,
+    "train_n": 19138942,
+    "val_n": 6379648,
+    "test_n": 6379648,
+    "t_split_1": "2022-09-09 20:43:00",
+    "t_split_2": "2022-09-14 05:46:00"
+  },
+  "entities": {
+    "accounts": 2087786,
+    "entities": 668138,
+    "laundering_accts": {
+      "laundering_accounts": 41857.0,
+      "pct_also_have_normal_txns": 99.4,
+      "avg_share_of_txns_that_are_laundering": 0.094,
+      "pct_exclusively_laundering": 0.6
+    },
+    "entity": {
+      "entities_with_laundering_acct": 37505,
+      "multi_acct_entities_involved": 22224
+    },
+    "entities_mixed": 22193
+  },
+  "branches": {
+    "bank_stats": {
+      "banks": 122333,
+      "banks_with_out_txns": 122330,
+      "top1_bank_share": 0.09281964100963822,
+      "top10_share": 0.12940733591617193,
+      "top100_share": 0.26318544616790435,
+      "banks_for_50pct": 478,
+      "median_bank_out_txns": 6.0,
+      "banks_with_pos": 4108
+    },
+    "scenario_banks_median": 7.0,
+    "scenario_cross_bank_share_mean": 0.9774038461538461,
+    "d1_sim": [
+      {
+        "N": 3,
+        "cross_client_txn_pct": 60.54277668879391,
+        "cross_client_laundering_pct": 65.17456713028669,
+        "scenarios_single_client": 255,
+        "scenarios_multi_client": 2501,
+        "scenario_median_clients": 3.0
+      },
+      {
+        "N": 5,
+        "cross_client_txn_pct": 72.93232623068397,
+        "cross_client_laundering_pct": 79.40391711609423,
+        "scenarios_single_client": 89,
+        "scenarios_multi_client": 2667,
+        "scenario_median_clients": 4.0
+      }
+    ]
+  },
+  "graph": {
+    "nodes": 2077023,
+    "edges": 31898238,
+    "unique_directed_pairs": 4476959,
+    "multi_edge_share_pct": 85.96487053610925,
+    "max_parallel_edges": 118,
+    "weak_components": 381949,
+    "giant_component_nodes": 1611240,
+    "giant_share_pct": 77.57449002731313,
+    "out_deg_q": {
+      "0.5": 3.0,
+      "0.9": 45.0,
+      "0.99": 147.0,
+      "0.999": 260.0,
+      "1": 1076979.0
+    },
+    "in_deg_q": {
+      "0.5": 3.0,
+      "0.9": 47.0,
+      "0.99": 80.0,
+      "0.999": 105.0,
+      "1": 6842.0
+    },
+    "pct_nodes_out_only": 18.63657744762576,
+    "pct_nodes_in_only": 3.0516754027278465,
+    "laundering_nodes": 41857,
+    "laundering_node_median_out_deg": 5.0,
+    "normal_node_median_out_deg": 3.0,
+    "laundering_node_mean_out_deg": 98.7045655445923,
+    "normal_node_mean_out_deg": 13.643487066902651
+  },
+  "amounts": {
+    "usd_threshold": [
+      {
+        "l": 0,
+        "n": 11673957,
+        "pct_9k_to_10k": 0.909,
+        "pct_8k_to_10k": 1.93,
+        "pct_10k_to_11k": 0.81
+      },
+      {
+        "l": 1,
+        "n": 14292,
+        "pct_9k_to_10k": 3.736,
+        "pct_8k_to_10k": 7.543,
+        "pct_10k_to_11k": 3.317
+      }
+    ]
+  },
+  "tail": {
+    "txns": 6987,
+    "pos": 4084,
+    "pos_pct_in_tail": 58.45140976098469,
+    "share_of_all_positives_pct": 11.592392847005392,
+    "scenarios_touching_tail": 738
+  },
+  "temporal": {
+    "daily_pos_pct_min": 0.0236,
+    "daily_pos_pct_max": 62.7119,
+    "days": 28
+  },
+  "scenarios": {
+    "n": 2756,
+    "accounts_shared_by_multiple_scenarios": 1041,
+    "independent_groups": 1129,
+    "largest_group": 449,
+    "txn_q": {
+      "0.1": 1.0,
+      "0.5": 6.0,
+      "0.9": 19.0,
+      "1.0": 32.0
+    },
+    "temporal_split_assignment": {
+      "spans_boundary": 1207,
+      "train": 834,
+      "test": 498,
+      "val": 217
+    }
+  }
+}

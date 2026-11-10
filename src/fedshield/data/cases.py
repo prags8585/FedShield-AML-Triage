@@ -27,11 +27,18 @@ def scenario_groups(scen_acct: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"scenario_id": sid, "group_id": pd.factorize(lab[:n_s])[0]})
 
 
-def assign_group_splits(group_start: pd.Series, group_size: pd.Series, fracs=(0.6, 0.2, 0.2)) -> pd.Series:
-    """Time-forward assignment of whole groups: walk groups by start time and fill train, then val,
-    then test until each holds its share of SCENARIOS (group sizes vary from 1 to 32 scenarios).
-    group_start / group_size: index = group_id."""
-    order = group_start.sort_values(kind="stable").index
+def assign_group_splits(group_size: pd.Series, fracs=(0.6, 0.2, 0.2), seed: int = 42) -> pd.Series:
+    """Randomly assign whole account-connected groups to train/val/test so each split holds its share of
+    SCENARIOS. The largest group (449 of 2,756 scenarios in HI-Medium) cannot be divided without sharing
+    accounts, so it is pinned to train; the rest are shuffled with a fixed seed.
+
+    Why not time-forward: the simulator's late-period cutoff truncates late-starting scenarios, so a
+    time-forward split makes the test set mostly partial scenarios (60% vs 13% in val) and the shift
+    between val and test breaks model selection. group_size: index = group_id."""
+    rng = np.random.default_rng(seed)
+    biggest = group_size.idxmax()
+    rest = [g for g in group_size.index if g != biggest]
+    order = [biggest] + [rest[i] for i in rng.permutation(len(rest))]
     total = float(group_size.sum())
     cuts = (fracs[0] * total, (fracs[0] + fracs[1]) * total)
     out, cum = {}, 0.0
@@ -55,12 +62,18 @@ class NegativeSampler:
         self.pos_sorted = pos_all[o]
         self.times_sorted = self.ts[self.pos_sorted]
         self.indptr = np.concatenate([[0], np.cumsum(np.bincount(acct_all, minlength=n_acct))])
+        self.blocked = np.zeros(len(self.ts), dtype=bool)   # transactions already used by another split's negatives
 
-    def sample(self, rng, n_target, dur_min, lo_range, hi_range, max_steps=200):
-        a, b = np.searchsorted(self.ts, lo_range, "left"), np.searchsorted(self.ts, hi_range, "right")
+    def sample(self, rng, n_target, dur_min, lo_range, hi_range, max_steps=200, seed_window=None):
+        s_lo, s_hi = (lo_range, hi_range) if seed_window is None else seed_window
+        a, b = np.searchsorted(self.ts, s_lo, "left"), np.searchsorted(self.ts, s_hi, "right")
+        if b <= a:                       # no transactions near the template's start: fall back to the full range
+            a, b = np.searchsorted(self.ts, lo_range, "left"), np.searchsorted(self.ts, hi_range, "right")
         if b <= a:
             return None
         seed = int(rng.integers(a, b))
+        if self.blocked[seed]:
+            return None
         t0 = self.ts[seed]
         lo, hi = max(lo_range, t0 - dur_min), min(hi_range, t0 + dur_min)
         chosen, frontier = {seed}, [int(self.s[seed]), int(self.r[seed])]
@@ -79,7 +92,7 @@ class NegativeSampler:
             picks = np.unique(rng.integers(0, i1 - i0, size=k))
             for j in picks:
                 p = int(self.pos_sorted[s0 + i0 + j])
-                if p not in chosen:
+                if p not in chosen and not self.blocked[p]:
                     chosen.add(p)
                     frontier += [int(self.s[p]), int(self.r[p])]
         return sorted(chosen)
@@ -101,11 +114,11 @@ class NegativeSampler:
                 + rel(d["n_banks"], target["n_banks"])
                 + abs(np.log1p(d["duration_h"]) - np.log1p(target["duration_h"])) / 2.0)
 
-    def sample_matched(self, rng, target, lo_range, hi_range, attempts=100, tol=0.5):
+    def sample_matched(self, rng, target, lo_range, hi_range, attempts=100, tol=0.5, seed_window=None):
         """Draw up to `attempts` neighbourhoods; return the one closest to the template's shape."""
         best, best_d = None, np.inf
         for _ in range(attempts):
-            c = self.sample(rng, int(target["n_txn"]), int(target["duration_h"] * 60), lo_range, hi_range)
+            c = self.sample(rng, int(target["n_txn"]), int(target["duration_h"] * 60), lo_range, hi_range, seed_window=seed_window)
             if c is None:
                 continue
             dist = self.distance(self.descriptors(c), target)

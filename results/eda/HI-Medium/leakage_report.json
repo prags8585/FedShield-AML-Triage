@@ -1,0 +1,104 @@
+[
+  {
+    "check": "scenario_in_exactly_one_split",
+    "passed": true,
+    "hard": true,
+    "detail": "0 scenarios in >1 split"
+  },
+  {
+    "check": "scenario_group_in_exactly_one_split",
+    "passed": true,
+    "hard": true,
+    "detail": "0 groups in >1 split"
+  },
+  {
+    "check": "positive_accounts_disjoint_across_splits",
+    "passed": true,
+    "hard": true,
+    "detail": "shared accounts: {'train&val': 0, 'train&test': 0, 'val&test': 0}"
+  },
+  {
+    "check": "negatives_contain_no_laundering_or_scenario_txn",
+    "passed": true,
+    "hard": true,
+    "detail": "0 offending rows"
+  },
+  {
+    "check": "no_txn_in_cases_of_two_splits",
+    "passed": true,
+    "hard": true,
+    "detail": "0 transactions shared across splits"
+  },
+  {
+    "check": "negatives_inside_their_split_time_range",
+    "passed": true,
+    "hard": true,
+    "detail": "0 negative txns outside range"
+  },
+  {
+    "check": "scenario_txns_inherit_group_split",
+    "passed": true,
+    "hard": true,
+    "detail": "0 mismatches"
+  },
+  {
+    "check": "no_tail_transactions_in_cases",
+    "passed": true,
+    "hard": true,
+    "detail": "0 tail transactions inside cases"
+  },
+  {
+    "check": "scenario_account_txns_inherit_group_split",
+    "passed": true,
+    "hard": true,
+    "detail": "0 transactions of scenario accounts in another split"
+  },
+  {
+    "check": "no_stray_or_clock_columns",
+    "passed": true,
+    "hard": true,
+    "detail": "no hidden-clock or duplicate columns"
+  },
+  {
+    "check": "no_empty_negative_cases",
+    "passed": true,
+    "hard": true,
+    "detail": "0 empty"
+  },
+  {
+    "check": "truncated_positives_share_by_split",
+    "passed": true,
+    "hard": false,
+    "detail": "% of positive cases truncated at the tail: test 27.3%, train 24.8%, val 27.5%"
+  },
+  {
+    "check": "positive_shape_by_split",
+    "passed": true,
+    "hard": false,
+    "detail": "median txns / duration h: test 4.0/60.9, train 4.0/73.2, val 5.0/80.1"
+  },
+  {
+    "check": "entities_spanning_positive_splits",
+    "passed": true,
+    "hard": false,
+    "detail": "491 entities own accounts in positive cases of >1 split (informational)"
+  },
+  {
+    "check": "audit_matched_shape",
+    "passed": true,
+    "hard": false,
+    "detail": "test AUPRC 0.189 vs base rate 0.0099 (19x) | the 4 descriptors negatives were MATCHED on; should be near the base rate (construction artifact if high)"
+  },
+  {
+    "check": "audit_cross_branch_baseline",
+    "passed": true,
+    "hard": false,
+    "detail": "test AUPRC 0.219 vs base rate 0.0099 (22x) | cross-client spread alone: the 'cross-branch' signal, a baseline models must beat"
+  },
+  {
+    "check": "audit_all_shape",
+    "passed": true,
+    "hard": false,
+    "detail": "test AUPRC 0.636 vs base rate 0.0099 (64x) | every descriptor together: a no-behaviour heuristic baseline"
+  }
+]

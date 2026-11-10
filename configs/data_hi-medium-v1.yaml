@@ -1,0 +1,14 @@
+# Parameters of the canonical dataset build hi-medium-v1 (D0: HI-Medium is the single dataset).
+# Changing any of these = new version.
+version: "hi-medium-v1"
+dataset: "HI-Medium"
+expected_rows: 31898238
+seed: 42
+split_fracs: [0.6, 0.2, 0.2]          # whole scenario groups, random with fixed seed (largest group pinned to train)
+tail_start: "2022-09-17 00:00:00"      # normal traffic collapses (Sep 16: 3.0M txns; Sep 17: 2,020, ~59% laundering)
+neg_per_pos: 100                       # negative cases per positive case, within each split
+neg_payment_format: "ACH"              # scenario txns are (almost) all ACH; negatives matched on this
+match_attempts: 300                    # candidate neighbourhoods drawn per negative
+match_tol: 0.2                         # accept when shape distance to the template is below this
+workers: 8                             # parallel negative sampling (deterministic per task)
+seed_half_window_h: 12                # a negative's seed transaction is drawn within +/-12h of its template scenario's start

@@ -1,0 +1,200 @@
+{
+  "version": "hi-medium-v1",
+  "created_utc": "2026-11-10T00:35:47+00:00",
+  "git_commit": "fd86909-dirty",
+  "params": {
+    "version": "hi-medium-v1",
+    "dataset": "HI-Medium",
+    "expected_rows": 31898238,
+    "seed": 42,
+    "split_fracs": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "tail_start": "2022-09-17 00:00:00",
+    "neg_per_pos": 100,
+    "neg_payment_format": "ACH",
+    "match_attempts": 300,
+    "match_tol": 0.2,
+    "workers": 8,
+    "seed_half_window_h": 12
+  },
+  "salt_fingerprint": "b617346e3bd16ebe",
+  "split_ranges": {
+    "train": [
+      "2022-09-01 00:00:00",
+      "2022-09-17 00:00:00"
+    ],
+    "val": [
+      "2022-09-01 00:00:00",
+      "2022-09-17 00:00:00"
+    ],
+    "test": [
+      "2022-09-01 00:00:00",
+      "2022-09-17 00:00:00"
+    ]
+  },
+  "source_manifest": {
+    "dataset": "HI-Medium",
+    "license": "CDLA-Sharing-1.0 (data)",
+    "source": "https://github.com/IBM/AML-Data",
+    "created_utc": "2026-11-05T09:10:24+00:00",
+    "files": [
+      {
+        "file": "HI-Medium_Trans.csv",
+        "bytes": 3031783420,
+        "lines": 31898239,
+        "sha256": "3126afb8155e7c8815d62bc5370549a7b5ae6bf7dfe872b3cd7813e66a3d7ff5"
+      },
+      {
+        "file": "HI-Medium_accounts.csv",
+        "bytes": 145008642,
+        "lines": 2087787,
+        "sha256": "0fb441d31df9ca0868803eebce718b7e85a4e385334222427c400a5ba64475f9"
+      },
+      {
+        "file": "HI-Medium_Patterns.txt",
+        "bytes": 2279574,
+        "lines": 31011,
+        "sha256": "d612cd7ed6f7761c0e36f3b788dfbae68aa0842c77145b192c777c22daba5c9f"
+      }
+    ]
+  },
+  "files": {
+    "transactions_v1.parquet": {
+      "bytes": 1390034002,
+      "sha256": "62a26c4e75d9dd287c6010ac1e8d6c697b29f70a0a89b5e569c34f17deb42655",
+      "rows": 31898238
+    },
+    "accounts_v1.parquet": {
+      "bytes": 58585530,
+      "sha256": "a99995f367bc6f0dc243f605df269107b567ef7be13c74dcfff2d3d5b6fb5a20",
+      "rows": 2087786
+    },
+    "scenarios_v1.parquet": {
+      "bytes": 67362,
+      "sha256": "13ef218d3959a6ea7a5272f04a28f7ad03da2087f846f1cecc37825487040766",
+      "rows": 2756
+    },
+    "cases.parquet": {
+      "bytes": 5103954,
+      "sha256": "2dee032f169bff8f3f8ebc9e6cfecd9f52cae6af1c026daf312459efc6ac325e",
+      "rows": 274821
+    },
+    "case_transactions.parquet": {
+      "bytes": 7086768,
+      "sha256": "bf26e05a0a0c3e83b91001e458440e403405a9d30a1fa294726a9c4810f855c9",
+      "rows": 1876432
+    },
+    "bank_clients.parquet": {
+      "bytes": 1211657,
+      "sha256": "932f92c5fbb75b4d06cdff9be8239ca57178dfbb94acd8385957ce27130836c7",
+      "rows": 122333
+    }
+  },
+  "checks": [
+    {
+      "check": "scenario_in_exactly_one_split",
+      "passed": true,
+      "hard": true,
+      "detail": "0 scenarios in >1 split"
+    },
+    {
+      "check": "scenario_group_in_exactly_one_split",
+      "passed": true,
+      "hard": true,
+      "detail": "0 groups in >1 split"
+    },
+    {
+      "check": "positive_accounts_disjoint_across_splits",
+      "passed": true,
+      "hard": true,
+      "detail": "shared accounts: {'train&val': 0, 'train&test': 0, 'val&test': 0}"
+    },
+    {
+      "check": "negatives_contain_no_laundering_or_scenario_txn",
+      "passed": true,
+      "hard": true,
+      "detail": "0 offending rows"
+    },
+    {
+      "check": "no_txn_in_cases_of_two_splits",
+      "passed": true,
+      "hard": true,
+      "detail": "0 transactions shared across splits"
+    },
+    {
+      "check": "negatives_inside_their_split_time_range",
+      "passed": true,
+      "hard": true,
+      "detail": "0 negative txns outside range"
+    },
+    {
+      "check": "scenario_txns_inherit_group_split",
+      "passed": true,
+      "hard": true,
+      "detail": "0 mismatches"
+    },
+    {
+      "check": "no_tail_transactions_in_cases",
+      "passed": true,
+      "hard": true,
+      "detail": "0 tail transactions inside cases"
+    },
+    {
+      "check": "scenario_account_txns_inherit_group_split",
+      "passed": true,
+      "hard": true,
+      "detail": "0 transactions of scenario accounts in another split"
+    },
+    {
+      "check": "no_stray_or_clock_columns",
+      "passed": true,
+      "hard": true,
+      "detail": "no hidden-clock or duplicate columns"
+    },
+    {
+      "check": "no_empty_negative_cases",
+      "passed": true,
+      "hard": true,
+      "detail": "0 empty"
+    },
+    {
+      "check": "truncated_positives_share_by_split",
+      "passed": true,
+      "hard": false,
+      "detail": "% of positive cases truncated at the tail: test 27.3%, train 24.8%, val 27.5%"
+    },
+    {
+      "check": "positive_shape_by_split",
+      "passed": true,
+      "hard": false,
+      "detail": "median txns / duration h: test 4.0/60.9, train 4.0/73.2, val 5.0/80.1"
+    },
+    {
+      "check": "entities_spanning_positive_splits",
+      "passed": true,
+      "hard": false,
+      "detail": "491 entities own accounts in positive cases of >1 split (informational)"
+    },
+    {
+      "check": "audit_matched_shape",
+      "passed": true,
+      "hard": false,
+      "detail": "test AUPRC 0.189 vs base rate 0.0099 (19x) | the 4 descriptors negatives were MATCHED on; should be near the base rate (construction artifact if high)"
+    },
+    {
+      "check": "audit_cross_branch_baseline",
+      "passed": true,
+      "hard": false,
+      "detail": "test AUPRC 0.219 vs base rate 0.0099 (22x) | cross-client spread alone: the 'cross-branch' signal, a baseline models must beat"
+    },
+    {
+      "check": "audit_all_shape",
+      "passed": true,
+      "hard": false,
+      "detail": "test AUPRC 0.636 vs base rate 0.0099 (64x) | every descriptor together: a no-behaviour heuristic baseline"
+    }
+  ]
+}
