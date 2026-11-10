@@ -19,7 +19,8 @@ git clone https://github.com/prags8585/FedShield-AML-Triage.git && cd FedShield-
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
 pytest
-python scripts/fetch_data.py        # downloads hi-medium-v1 from the GitHub Release, verifies checksums
+gh auth login                          # once; the repository and its data release are private
+python scripts/fetch_data.py --raw     # downloads hi-medium-v1 (+ raw IBM files) from the GitHub Release, verifies checksums
 ```
 
 ## Branch / PR flow

@@ -20,7 +20,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md): branch, open a PR, one review, merge. Ne
 ## Data (not in Git; hosted as GitHub Release assets)
 The frozen dataset `hi-medium-v1` is attached to the GitHub Release of the same name. Fetch and verify it with:
 ```bash
-python scripts/fetch_data.py          # add --raw for the original IBM files
+python scripts/fetch_data.py          # add --raw for the original IBM files (the repo is private: run `gh auth login` first and ask the owner for collaborator access)
 ```
 To rebuild it from the raw files instead:
 IBM AMLworld files live outside the repo (default `../IBM Dataset`). Override with:
