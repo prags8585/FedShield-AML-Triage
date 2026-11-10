@@ -39,3 +39,10 @@ secrets/
 # Airflow (local install + metadata/logs; the DAG itself in airflow/dags is tracked)
 .venv-airflow/
 airflow/home/
+
+# Baseline reproduction: converted data, per-run models and the official code's own log folder
+data/multignn/
+results/runs/**/models/
+results/runs/**/logs/
+results/runs/**/duck_tmp/
+.venv-gpu/
