@@ -1,0 +1,6 @@
+column_name,column_type,min,max,approx_unique,avg,q50,count,null_percentage
+bank_name,VARCHAR,Acme Bancorp,Willows Trust Bank,94548,,,2087786,0.0
+bank_id,VARCHAR,0,99927,99825,,,2087786,0.0
+account_number,VARCHAR,100428660,8521FC200,1966776,,,2087786,0.0
+entity_id,VARCHAR,2AA1CA62570,2AA219D3C80,584559,,,2087786,0.0
+entity_name,VARCHAR,Corporation #1,Sole Proprietorship #99999,802633,,,2087786,0.0

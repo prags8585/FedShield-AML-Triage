@@ -1,0 +1,41 @@
+{
+  "leakage": {
+    "base_rate_test": 0.0016681171124174876,
+    "top": [
+      {
+        "feature": "payment_format",
+        "test_AUPRC": 0.010880027885536655,
+        "lift_vs_base": 6.522340550639743,
+        "n_levels": 7
+      },
+      {
+        "feature": "amt_bin",
+        "test_AUPRC": 0.007295590009652202,
+        "lift_vs_base": 4.373547849454769,
+        "n_levels": 300
+      },
+      {
+        "feature": "to_bank_id",
+        "test_AUPRC": 0.003180591256818609,
+        "lift_vs_base": 1.9066954191298933,
+        "n_levels": 62820
+      },
+      {
+        "feature": "from_bank_id",
+        "test_AUPRC": 0.00231890090211164,
+        "lift_vs_base": 1.3901307557183538,
+        "n_levels": 122330
+      }
+    ]
+  },
+  "temporal_split": {
+    "train_pos": 15536,
+    "val_pos": 9052,
+    "test_pos": 10642,
+    "train_n": 19138942,
+    "val_n": 6379648,
+    "test_n": 6379648,
+    "t_split_1": "2022-09-09 20:43:00",
+    "t_split_2": "2022-09-14 05:46:00"
+  }
+}

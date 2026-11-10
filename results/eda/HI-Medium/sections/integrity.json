@@ -1,0 +1,32 @@
+{
+  "integrity": {
+    "n": 31898238,
+    "pos": 35230.0,
+    "t0": "2022-09-01T00:00:00",
+    "t1": "2022-09-28T15:58:00",
+    "senders": 2013639,
+    "receivers": 1689937,
+    "self_acct": 2561860.0,
+    "same_bank": 2805614.0,
+    "cross_ccy": 485144.0,
+    "amt_mismatch_same_ccy": 0.0,
+    "nonpos_amt": 0.0,
+    "pos_rate_pct": 0.11044497191349566,
+    "dup_extra_rows": 20,
+    "dup_groups": 20,
+    "timestamp_ties": {
+      "ts_with_ties": 25265,
+      "max_per_minute": 44215
+    },
+    "accounts_table": {
+      "n_rows": 2087786,
+      "uniq_acct_numbers": 2087762,
+      "uniq_bank_acct": 2087786,
+      "entities": 668138,
+      "banks": 122333
+    },
+    "dup_account_numbers": 24,
+    "txn_accounts_used": 2077023,
+    "txn_bank_account_pairs_missing_in_accounts": 0
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "dataset": "HI-Medium",
+  "version": "hi-medium-v1",
+  "created_utc": "2026-11-10T01:54:56+00:00",
+  "git_commit": "a5323b4-dirty",
+  "checks": 96,
+  "passed": 96,
+  "failed": 0,
+  "results": [
+    {
+      "group": "integrity",
+      "check": "rows",
+      "ok": true,
+      "eda_value": "31898238",
+      "independent_value": "31898238",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "laundering rows",
+      "ok": true,
+      "eda_value": "35230.0",
+      "independent_value": "35230",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "first timestamp",
+      "ok": true,
+      "eda_value": "2022-09-01T00:00:00",
+      "independent_value": "2022-09-01T00:00:00",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "last timestamp",
+      "ok": true,
+      "eda_value": "2022-09-28T15:58:00",
+      "independent_value": "2022-09-28T15:58:00",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "self-account transfers (same bank+account)",
+      "ok": true,
+      "eda_value": "2561860.0",
+      "independent_value": "2561860",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "same-bank transfers (canonical bank id)",
+      "ok": true,
+      "eda_value": "2805614.0",
+      "independent_value": "2805614",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "cross-currency transfers",
+      "ok": true,
+      "eda_value": "485144.0",
+      "independent_value": "485144",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "distinct sender accounts",
+      "ok": true,
+      "eda_value": "2013639",
+      "independent_value": "2013639",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "distinct receiver accounts",
+      "ok": true,
+      "eda_value": "1689937",
+      "independent_value": "1689937",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "accounts used (bank+account pairs)",
+      "ok": true,
+      "eda_value": "2077023",
+      "independent_value": "2077023",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "amounts that fail to parse",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "non-positive amounts",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "labels outside {0,1}",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "amounts differ although currency matches",
+      "ok": true,
+      "eda_value": "0.0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "exact repeated rows (raw text)",
+      "ok": true,
+      "eda_value": "20",
+      "independent_value": "20",
+      "note": "canonical bank ids merge '010'/'0010', so the raw-text count can be lower or equal"
+    },
+    {
+      "group": "integrity",
+      "check": "minutes with several transfers",
+      "ok": true,
+      "eda_value": "25265",
+      "independent_value": "25265",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "most transfers in one minute",
+      "ok": true,
+      "eda_value": "44215",
+      "independent_value": "44215",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "accounts file rows",
+      "ok": true,
+      "eda_value": "2087786",
+      "independent_value": "2087786",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "accounts file entities",
+      "ok": true,
+      "eda_value": "668138",
+      "independent_value": "668138",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "accounts file banks",
+      "ok": true,
+      "eda_value": "122333",
+      "independent_value": "122333",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "account numbers shared by two banks",
+      "ok": true,
+      "eda_value": "24",
+      "independent_value": "24",
+      "note": ""
+    },
+    {
+      "group": "integrity",
+      "check": "transaction accounts missing from accounts file",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "tables",
+      "check": "laundering by payment format",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "7 rows x 2 columns compared"
+    },
+    {
+      "group": "tables",
+      "check": "laundering by payment currency",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "15 rows x 2 columns compared"
+    },
+    {
+      "group": "tables",
+      "check": "transactions and laundering per day",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "28 rows x 2 columns compared"
+    },
+    {
+      "group": "tables",
+      "check": "transactions and laundering per hour",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "24 rows x 2 columns compared"
+    },
+    {
+      "group": "tables",
+      "check": "per-currency count, min and max amount",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "15 rows x 3 columns compared"
+    },
+    {
+      "group": "tables",
+      "check": "USD share just below / above $10,000",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "2 rows x 2 columns compared"
+    },
+    {
+      "group": "tables",
+      "check": "late-period transactions",
+      "ok": true,
+      "eda_value": "6987",
+      "independent_value": "6987",
+      "note": ""
+    },
+    {
+      "group": "tables",
+      "check": "late-period laundering",
+      "ok": true,
+      "eda_value": "4084",
+      "independent_value": "4084",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "number of schemes",
+      "ok": true,
+      "eda_value": "2756",
+      "independent_value": "2756",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "pattern lines (all types)",
+      "ok": true,
+      "eda_value": "22743",
+      "independent_value": "22743",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "schemes per type",
+      "ok": true,
+      "eda_value": "{'BIPARTITE': 369, 'CYCLE': 367, 'FAN-IN': 355, 'FAN-OUT': 345, 'STACK': 336, 'RANDOM': 33",
+      "independent_value": "{'BIPARTITE': 369, 'CYCLE': 367, 'FAN-IN': 355, 'FAN-OUT': 345, 'STACK': 336, 'SCATTER-GAT",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "pattern lines matching exactly one raw row",
+      "ok": true,
+      "eda_value": "22743",
+      "independent_value": "22743",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "laundering rows inside a scheme",
+      "ok": true,
+      "eda_value": "22743",
+      "independent_value": "22743",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "isolated laundering rows (no scheme)",
+      "ok": true,
+      "eda_value": "12487",
+      "independent_value": "12487",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "rows used by two schemes",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "non-laundering rows inside a scheme",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "share of scheme rows that are ACH (%)",
+      "ok": true,
+      "eda_value": "100.0",
+      "independent_value": "100.0",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "independent groups of schemes",
+      "ok": true,
+      "eda_value": "1129",
+      "independent_value": "1129",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "largest group (schemes)",
+      "ok": true,
+      "eda_value": "449",
+      "independent_value": "449",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "accounts shared by 2+ schemes",
+      "ok": true,
+      "eda_value": "1041",
+      "independent_value": "1041",
+      "note": ""
+    },
+    {
+      "group": "schemes",
+      "check": "single-scheme groups",
+      "ok": true,
+      "eda_value": "935",
+      "independent_value": "935",
+      "note": ""
+    },
+    {
+      "group": "branches",
+      "check": "all transactions that cross branches (%)",
+      "ok": true,
+      "eda_value": "12.064199282731542",
+      "independent_value": "12.064199282731542",
+      "note": ""
+    },
+    {
+      "group": "branches",
+      "check": "laundering transactions that cross branches (%)",
+      "ok": true,
+      "eda_value": "43.397672438262845",
+      "independent_value": "43.397672438262845",
+      "note": ""
+    },
+    {
+      "group": "branches",
+      "check": "cross-branch enrichment (x)",
+      "ok": true,
+      "eda_value": "3.597227749742283",
+      "independent_value": "3.597227749742283",
+      "note": ""
+    },
+    {
+      "group": "branches",
+      "check": "transactions and laundering per branch",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "3 rows x 2 columns compared"
+    },
+    {
+      "group": "graph",
+      "check": "nodes (accounts)",
+      "ok": true,
+      "eda_value": "2077023",
+      "independent_value": "2077023",
+      "note": ""
+    },
+    {
+      "group": "graph",
+      "check": "edges",
+      "ok": true,
+      "eda_value": "31898238",
+      "independent_value": "31898238",
+      "note": ""
+    },
+    {
+      "group": "graph",
+      "check": "distinct sender-receiver pairs",
+      "ok": true,
+      "eda_value": "4476959",
+      "independent_value": "4476959",
+      "note": ""
+    },
+    {
+      "group": "graph",
+      "check": "most parallel edges between one pair",
+      "ok": true,
+      "eda_value": "118",
+      "independent_value": "118",
+      "note": ""
+    },
+    {
+      "group": "graph",
+      "check": "largest out-degree",
+      "ok": true,
+      "eda_value": "1076979.0",
+      "independent_value": "1076979.0",
+      "note": ""
+    },
+    {
+      "group": "graph",
+      "check": "largest in-degree",
+      "ok": true,
+      "eda_value": "6842.0",
+      "independent_value": "6842.0",
+      "note": ""
+    },
+    {
+      "group": "graph",
+      "check": "accounts that only send (%)",
+      "ok": true,
+      "eda_value": "18.63657744762576",
+      "independent_value": "18.63657744762576",
+      "note": ""
+    },
+    {
+      "group": "graph",
+      "check": "accounts that only receive (%)",
+      "ok": true,
+      "eda_value": "3.0516754027278465",
+      "independent_value": "3.0516754027278465",
+      "note": ""
+    },
+    {
+      "group": "graph",
+      "check": "accounts involved in laundering",
+      "ok": true,
+      "eda_value": "41857",
+      "independent_value": "41857",
+      "note": ""
+    },
+    {
+      "group": "shortcut",
+      "check": "payment_format AUPRC (row-level vs group-weighted)",
+      "ok": true,
+      "eda_value": "0.0108800278855366",
+      "independent_value": "0.010880027885536655",
+      "note": ""
+    },
+    {
+      "group": "shortcut",
+      "check": "positives in the last 20% of rows",
+      "ok": true,
+      "eda_value": "10642",
+      "independent_value": "10642",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen rows joined to raw by row number",
+      "ok": true,
+      "eda_value": "31898238",
+      "independent_value": "31898238",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen vs raw mismatches: timestamp",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen vs raw mismatches: amount paid",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen vs raw mismatches: amount received",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen vs raw mismatches: payment format",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen vs raw mismatches: label",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen vs raw mismatches: account ids",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen vs raw mismatches: raw bank codes",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen vs raw mismatches: canonical bank ids",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "account tokens: one token per sender account",
+      "ok": true,
+      "eda_value": "2013639",
+      "independent_value": "2013639",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "no hidden-clock or duplicate columns",
+      "ok": true,
+      "eda_value": "[]",
+      "independent_value": "[]",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "cases per split (build summary vs recount)",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "3 rows x 2 columns compared"
+    },
+    {
+      "group": "frozen",
+      "check": "negative cases containing a laundering row",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "accounts shared by positive cases of different splits",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "transactions inside cases that lie in the late period",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "frozen client sizes vs raw-derived branch sizes",
+      "ok": true,
+      "eda_value": "0",
+      "independent_value": "0",
+      "note": "3 rows x 2 columns compared"
+    },
+    {
+      "group": "frozen",
+      "check": "checksum transactions_v1.parquet",
+      "ok": true,
+      "eda_value": "62a26c4e75d9dd287c6010ac1e8d6c697b29f70a0a89b5e569c34f17deb42655",
+      "independent_value": "62a26c4e75d9dd287c6010ac1e8d6c697b29f70a0a89b5e569c34f17deb42655",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "checksum accounts_v1.parquet",
+      "ok": true,
+      "eda_value": "a99995f367bc6f0dc243f605df269107b567ef7be13c74dcfff2d3d5b6fb5a20",
+      "independent_value": "a99995f367bc6f0dc243f605df269107b567ef7be13c74dcfff2d3d5b6fb5a20",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "checksum scenarios_v1.parquet",
+      "ok": true,
+      "eda_value": "13ef218d3959a6ea7a5272f04a28f7ad03da2087f846f1cecc37825487040766",
+      "independent_value": "13ef218d3959a6ea7a5272f04a28f7ad03da2087f846f1cecc37825487040766",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "checksum cases.parquet",
+      "ok": true,
+      "eda_value": "2dee032f169bff8f3f8ebc9e6cfecd9f52cae6af1c026daf312459efc6ac325e",
+      "independent_value": "2dee032f169bff8f3f8ebc9e6cfecd9f52cae6af1c026daf312459efc6ac325e",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "checksum case_transactions.parquet",
+      "ok": true,
+      "eda_value": "bf26e05a0a0c3e83b91001e458440e403405a9d30a1fa294726a9c4810f855c9",
+      "independent_value": "bf26e05a0a0c3e83b91001e458440e403405a9d30a1fa294726a9c4810f855c9",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "checksum bank_clients.parquet",
+      "ok": true,
+      "eda_value": "932f92c5fbb75b4d06cdff9be8239ca57178dfbb94acd8385957ce27130836c7",
+      "independent_value": "932f92c5fbb75b4d06cdff9be8239ca57178dfbb94acd8385957ce27130836c7",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "raw file size HI-Medium_Trans.csv",
+      "ok": true,
+      "eda_value": "3031783420",
+      "independent_value": "3031783420",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "raw file size HI-Medium_accounts.csv",
+      "ok": true,
+      "eda_value": "145008642",
+      "independent_value": "145008642",
+      "note": ""
+    },
+    {
+      "group": "frozen",
+      "check": "raw file size HI-Medium_Patterns.txt",
+      "ok": true,
+      "eda_value": "2279574",
+      "independent_value": "2279574",
+      "note": ""
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the transactions",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '31,898,238'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the laundering rows",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '35,230'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the rows inside a scheme",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '22,743'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the isolated rows",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '12,487'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the schemes",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '2,756'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the scheme groups",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '1,129'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the largest group",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '449'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the accounts shared by 2+ schemes",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '1,041'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the graph nodes",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '2,077,023'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the unique pairs",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '4,476,959'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the late-period transactions",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '6,987'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the cross-branch enrichment",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '3.6x'"
+    },
+    {
+      "group": "write-up",
+      "check": "docs/eda_findings_hi-medium.md quotes the payment_format lift",
+      "ok": true,
+      "eda_value": "True",
+      "independent_value": "True",
+      "note": "looked for '6.5x'"
+    }
+  ]
+}

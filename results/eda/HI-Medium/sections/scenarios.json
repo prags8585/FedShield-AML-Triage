@@ -1,0 +1,21 @@
+{
+  "scenarios": {
+    "n": 2756,
+    "accounts_shared_by_multiple_scenarios": 1041,
+    "independent_groups": 1129,
+    "largest_group": 449,
+    "single_scheme_groups": 935,
+    "txn_q": {
+      "0.1": 1.0,
+      "0.5": 6.0,
+      "0.9": 19.0,
+      "1.0": 32.0
+    },
+    "row_split_assignment": {
+      "spans_boundary": 1207,
+      "train": 834,
+      "test": 498,
+      "val": 217
+    }
+  }
+}

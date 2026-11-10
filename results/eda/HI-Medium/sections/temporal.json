@@ -1,0 +1,16 @@
+{
+  "tail": {
+    "txns": 6987,
+    "pos": 4084,
+    "pos_pct_in_tail": 58.45140976098469,
+    "share_of_all_positives_pct": 11.592392847005392,
+    "scenarios_touching_tail": 738
+  },
+  "temporal": {
+    "daily_pos_pct_min": 0.0236,
+    "daily_pos_pct_max": 62.7119,
+    "days": 28,
+    "hourly_pos_pct_min": 0.0327,
+    "hourly_pos_pct_max": 0.1794
+  }
+}

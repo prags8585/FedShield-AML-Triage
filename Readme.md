@@ -36,4 +36,15 @@ Checksums and row counts are recorded in `manifests/`.
 ## EDA walkthrough (for review)
 [`notebooks/02_hi-medium_eda_walkthrough.ipynb`](notebooks/02_hi-medium_eda_walkthrough.ipynb) is a cell-by-cell tour of the HI-Medium EDA
 (18 charts, each section: what we check, evidence, decision). A standalone copy is in `notebooks/02_hi-medium_eda_walkthrough.html`.
-It reads the frozen dataset and saved EDA outputs, so it runs in seconds. `notebooks/FedShield_EDA_Pipeline.ipynb` is the earlier HI-Small pilot.
+It reads the frozen dataset and saved EDA outputs, so it runs in seconds.
+
+## Automated, verified EDA
+The whole EDA is one command per step and also an Airflow DAG (`fedshield_eda`, see [airflow/README.md](airflow/README.md)):
+
+```bash
+python scripts/build_data.py --dataset HI-Medium    # clean raw -> Parquet, parse and link the schemes
+python scripts/run_eda.py --dataset HI-Medium       # 11 EDA sections -> results/eda/HI-Medium/
+python scripts/verify_eda.py --dataset HI-Medium    # recompute the key numbers from the RAW files; must pass (docs/eda_verification.md)
+python scripts/render_notebook.py                   # executed walkthrough notebook + HTML
+```
+

@@ -1,0 +1,21 @@
+{
+  "regions": {
+    "region": {
+      "cross_txn_pct": 26.298593671537596,
+      "cross_laundering_pct": 55.75078058472892,
+      "enrichment": 2.119914900433128
+    },
+    "group": {
+      "cross_txn_pct": 12.064199282731542,
+      "cross_laundering_pct": 43.397672438262845,
+      "enrichment": 3.597227749742283
+    },
+    "scenarios_single_group": 1037,
+    "scenarios_multi_group": 1719,
+    "banks_per_group": {
+      "Europe": 36740,
+      "RestOfWorld": 42972,
+      "US-domestic": 42621
+    }
+  }
+}

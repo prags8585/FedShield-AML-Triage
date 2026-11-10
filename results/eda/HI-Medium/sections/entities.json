@@ -1,0 +1,17 @@
+{
+  "entities": {
+    "accounts": 2087786,
+    "entities": 668138,
+    "laundering_accts": {
+      "laundering_accounts": 41857.0,
+      "pct_also_have_normal_txns": 99.4,
+      "avg_share_of_txns_that_are_laundering": 0.094,
+      "pct_exclusively_laundering": 0.6
+    },
+    "entity": {
+      "entities_with_laundering_acct": 37505,
+      "multi_acct_entities_involved": 22224
+    },
+    "entities_mixed": 22193
+  }
+}

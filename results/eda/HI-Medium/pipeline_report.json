@@ -1,0 +1,69 @@
+{
+  "dataset": "HI-Medium",
+  "version": "hi-medium-v1",
+  "created_utc": "2026-11-10T01:52:53+00:00",
+  "git_commit": "a5323b4-dirty",
+  "eda_sections_run": [
+    "amounts",
+    "branches",
+    "entities",
+    "graph",
+    "integrity",
+    "labels",
+    "leakage",
+    "quality",
+    "regions",
+    "scenarios",
+    "temporal"
+  ],
+  "eda_sections_count": 11,
+  "verification": {
+    "checks": 96,
+    "passed": 96,
+    "failed": 0,
+    "run_utc": "2026-11-10T01:52:44+00:00"
+  },
+  "frozen_files": {
+    "transactions_v1.parquet": {
+      "rows": 31898238,
+      "bytes": 1390034002,
+      "sha256": "62a26c4e75d9dd28"
+    },
+    "accounts_v1.parquet": {
+      "rows": 2087786,
+      "bytes": 58585530,
+      "sha256": "a99995f367bc6f0d"
+    },
+    "scenarios_v1.parquet": {
+      "rows": 2756,
+      "bytes": 67362,
+      "sha256": "13ef218d3959a6ea"
+    },
+    "cases.parquet": {
+      "rows": 274821,
+      "bytes": 5103954,
+      "sha256": "2dee032f169bff8f"
+    },
+    "case_transactions.parquet": {
+      "rows": 1876432,
+      "bytes": 7086768,
+      "sha256": "bf26e05a0a0c3e83"
+    },
+    "bank_clients.parquet": {
+      "rows": 122333,
+      "bytes": 1211657,
+      "sha256": "932f92c5fbb75b4d"
+    }
+  },
+  "frozen_build_hard_checks_passed": true,
+  "notebook": {
+    "charts": 18,
+    "error_outputs": 0
+  },
+  "headline": {
+    "transactions": 31898238,
+    "laundering": 35230.0,
+    "schemes": 2756,
+    "scheme_groups": 1129
+  }
+}

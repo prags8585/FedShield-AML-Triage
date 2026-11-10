@@ -1,0 +1,16 @@
+{
+  "labels": {
+    "pos": 35230,
+    "pos_in_scen": 22743,
+    "pos_unmatched": 12487,
+    "neg_in_scen": 0,
+    "multi_scen_txns": 0,
+    "touch": {
+      "unmatched": 12487,
+      "touch_scenario_acct": 420
+    },
+    "unmatched_groups": 7833,
+    "unmatched_group_size_max": 1544,
+    "unmatched_group_size_median": 1.0
+  }
+}

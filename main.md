@@ -1,8 +1,8 @@
 # FedShield: Master Plan of Action (`main.md`)
 
 **Project:** Federated AML Triage for Cross-Branch Structuring
-**Dataset:** IBM AMLworld AML-HI-Medium only (D0 revised 2026-11-05; HI-Small kept as pilot, AMLSim dropped)
-**Written:** 2026-10-19. This is the single source of truth. A fresh start; the old Workbook 1 timeline is discarded.
+**Dataset:** IBM AMLworld AML-HI-Medium only (decision D0; AMLSim and the other variants are not used)
+**Written:** 2026-10-19, refreshed 2026-11-10 (single dataset, EDA verified and automated). This is the single source of truth.
 
 > **How to use this file:** hand it to Claude (or any collaborator) at the start of a work session and say which Part/Step you are on. Every step has an input, an action, an output and a "done when" check. Nothing here depends on prior chat context.
 
@@ -27,27 +27,27 @@ Banks cannot pool raw transactions across branches, yet laundering patterns are 
 
 ---
 
-## 2. Facts already established (from `FedShield_EDA_Pipeline.ipynb`, run on Colab)
+## 2. Facts already established (measured by `scripts/run_eda.py`, verified by `scripts/verify_eda.py`)
 
-These are measured, not assumed. Re-verify only if the data files change.
+Details: `docs/eda_findings_hi-medium.md`. Independent recomputation from the raw files: `docs/eda_verification.md` (all checks pass).
 
 | Fact | Value |
 |---|---|
-| Source files used | `HI-Small_Trans.csv`, `HI-Small_accounts.csv`, `HI-Small_Patterns.txt` (SHA-256 recorded in notebook manifest) |
-| Transactions | **5,078,345** rows, all valid (no missing, bad timestamps, bad amounts or bad labels) |
-| Laundering-labelled transactions | **5,177** (**0.1019 %**); an all-"normal" predictor scores 99.90 % accuracy, so accuracy is meaningless |
-| Time span | 2022-09-01 00:00 to 2022-09-18 16:18 (about 18 days) |
-| Accounts | 518,581 in `accounts.csv`; 515,088 appear in transactions, 0 unmatched |
+| Source files | `HI-Medium_Trans.csv` (3.03 GB), `HI-Medium_accounts.csv`, `HI-Medium_Patterns.txt` (SHA-256 in `manifests/HI-Medium_manifest.json`) |
+| Transactions | **31,898,238** rows, all valid (no missing values, bad timestamps, bad amounts or bad labels) |
+| Laundering-labelled transactions | **35,230** (**0.110 %**); an all-"normal" predictor is 99.89 % accurate, so accuracy is meaningless |
+| Time span | 2022-09-01 to 2022-09-28; normal traffic stops after 2022-09-16 |
+| Accounts / banks / entities | 2,087,786 accounts (2,077,023 used), 122,333 banks, 668,138 entities; 0 transaction accounts missing from the accounts file |
 | Currencies / payment formats | 15 / 7 |
-| Cross-bank transactions | 4,387,090 (about 86 %) |
-| Exact repeated rows | 9 groups, retained (not proof of error) |
-| Scenarios in Patterns file | **370** scenarios, **3,209** transaction lines; every pattern line matches exactly one transaction |
-| Scenario types (seen) | CYCLE 54, GATHER-SCATTER 51, BIPARTITE 49, FAN-OUT 48, SCATTER-GATHER 44, STACK 43, RANDOM 41, (FAN-IN presumably 40; confirm) |
-| **Structuring-named scenarios** | **0**. AMLworld models graph laundering patterns, not reporting-threshold structuring |
-| Branch identifiers | **None.** "Bank" is not "branch". No branch labels exist and none may be invented silently |
-| Laundering rate by payment format | ACH 0.75 %, Cheque 0.017 %, Credit Card 0.016 %, Cash 0.022 %; Reinvestment and Wire 0 %. Strong feature leakage risk to watch |
-
-**Open anomaly to resolve in Step 1.6:** 5,177 labelled-laundering transactions but only 3,209 pattern lines. About 1,968 labelled transactions are not in the Patterns file. Find out why (documented in AMLworld paper / Multi-GNN repo) before defining cases.
+| Exact repeated rows | 20, retained |
+| Schemes in Patterns file | **2,756** schemes, **22,743** transaction lines; every line matches exactly one transaction |
+| Scheme types | BIPARTITE 369, CYCLE 367, FAN-IN 355, FAN-OUT 345, STACK 336, RANDOM 331, SCATTER-GATHER 331, GATHER-SCATTER 322 |
+| **Structuring-named schemes** | **0**; no bunching below the $10,000 limit. AMLworld models graph laundering patterns, not reporting-threshold structuring |
+| Branch identifiers | **None.** Branches are simulated from the country in bank names (D1) |
+| Laundering rate by payment format | ACH 0.80 %, Bitcoin 0.04 %, Cash 0.02 %, Cheque 0.02 %, Credit Card 0.02 %; Reinvestment and Wire 0 %. `payment_format` is the largest single-column shortcut (6.5x lift) |
+| Label gap | 22,743 laundering rows are inside schemes (all ACH except 3); 12,487 are isolated, pattern-less rows |
+| Late-period artifact | From 2022-09-17: 6,987 transactions, 58.5 % laundering (738 schemes touch it) |
+| Scheme overlap | 1,041 accounts appear in 2+ schemes; 1,129 independent groups, the largest holds 449 schemes (16 %) |
 
 ---
 
@@ -57,12 +57,12 @@ These are the foundation. Each carries a **recommended default**; the chosen val
 
 | ID | Term | Recommended definition |
 |---|---|---|
-| **D1** | **Branch (pseudo-branch client)** | A federated client = a **group of banks**. Partition `from_bank` ids into **N = 3 clients** (matches the proposal's "three isolated branch streams"), balanced by transaction count. A transaction belongs to the client of its **sender** bank; a transaction whose receiver bank is in another client is a **cross-branch edge**. Document that branches are *simulated*, not observed. Sensitivity run later with N = 5. |
-| **D2** | **Case** | One **scenario** from the Patterns file (a laundering case = one BEGIN/END block) is a **positive case**. A **negative case** is a sampled benign neighbourhood of matched size (same accounts-count / time-window distribution) drawn from non-laundering activity. A case is scored as a unit (transaction scores aggregated, e.g. max/top-k mean). |
+| **D1** | **Branch (pseudo-branch client)** | **Final.** A federated client = a **region group** of banks derived from the country in each bank's name (US-domestic, Europe, RestOfWorld; N = 3). A transaction belongs to the client of its **sender** bank; a receiver in another client = **cross-branch edge**. Laundering is 3.6x more likely to cross branches than normal traffic (random grouping: 1.1x). Branches are *simulated*, not observed. |
+| **D2** | **Case** | **Final.** One **laundering scheme** from the Patterns file is a **positive case** (2,721 cases kept to the dense period). A **negative case** is a matched benign ACH neighbourhood (272,100). A case is scored as a unit. The 12,487 isolated laundering rows are not cases; they are evaluated at transaction level only. |
 | **D3** | **"Structuring" (operational)** | AMLworld has no threshold-structuring. Define **structuring-like** = scenario types that split value across many transfers: **FAN-OUT, SCATTER-GATHER, GATHER-SCATTER** (and FAN-IN). Report results for all scenario types **and** the structuring-like subset, with the honest statement that this is an operational proxy. |
 | **D4** | **Analyst review budget** | Fixed **top-1 %** of ranked cases (as promised in the workbook); also report top-0.5 % and top-2 % as sensitivity. Chosen before final evaluation. |
-| **D5** | **Scenario-held-out split** | Whole scenarios (and all their transactions) go to exactly one of train/val/test; accounts that appear in a test scenario must not appear as positive training evidence. Combined with time ordering where possible (train earlier, test later). Verified by an automated leakage check. |
-| **D6** | **Reproduction split (for GIN)** | Egressy et al.'s **original 60/20/20 temporal split** on AML-HI-Small, kept separate from D5. Target: minority-class F1 **28.70 ± 1.13** (Table 2, GIN, AML Small HI). This is a *reproduction checkpoint only*, not a success threshold for the FedShield task. |
+| **D5** | **Scheme-held-out split** | **Final.** Whole account-connected groups of schemes go to exactly one of train/val/test (random, seed 42, largest group pinned to train): 1,636 / 546 / 539 positive cases. Verified by an automated leakage check. |
+| **D6** | **Reproduction split (for GIN)** | **Final.** The paper's temporal split (whole-day boundaries approximating 60/20/20) on AML Medium HI, kept separate from D5. Target: minority-class F1 **42.20 ± 0.44** (Egressy et al. 2024, Table 2, GIN row). A *reproduction checkpoint only*, not a success threshold for the FedShield task. |
 | **D7** | **Metrics (the six)** | Case-level **AUPRC**; **minority-class F1**; **precision@budget**; **recall** (also recall@budget); **calibration** (ECE + reliability curve); **latency** (p50/p95 per case). Plus false-positive rate and graph-path case recall as secondary. Five seeds, mean ± 95 % CI. |
 
 ---
@@ -159,7 +159,7 @@ fedshield/
 │   ├── eval/        metrics.py budget.py calibration.py latency.py leakage.py report.py
 │   ├── system/      (Part 2) stream/ graph_store/ agents/ api/
 │   └── utils/       seed.py config.py io.py logging.py
-├── notebooks/       FedShield_EDA_Pipeline.ipynb (existing), exploration only
+├── notebooks/       02_hi-medium_eda_walkthrough.ipynb (+ .html), generated by scripts/render_notebook.py
 ├── scripts/         run_experiment.py  build_data.py  make_report.py
 ├── tests/           test_clean.py test_branches.py test_splits_leakage.py test_metrics.py test_fed_privacy.py
 ├── results/         runs/<exp_id>/{config.yaml,metrics.json,preds.parquet,log.txt}  (tables checked in, big files not)
@@ -172,7 +172,7 @@ fedshield/
 |---|---|---|
 | Language / DL | Python 3, PyTorch | |
 | Graph | PyTorch Geometric (GIN/PNA, HGT, TGN memory module) | Check PyG ↔ CUDA ↔ GPU generation compatibility early |
-| Tabular I/O | pandas (chunks), DuckDB, PyArrow/Parquet | Already proven in the EDA notebook |
+| Tabular I/O | pandas (chunks), DuckDB, PyArrow/Parquet | Proven in the EDA pipeline |
 | Federation | Custom FedAvg/FedProx loop (Flower optional) | |
 | Metrics | scikit-learn + custom budget/calibration code | |
 | Tracking | Config-per-run + `results/runs/` folder (add MLflow or W&B only if wanted) | |
@@ -194,7 +194,7 @@ fedshield/
 | 0.2 | Decision log: create `docs/decisions.md`; enter D1 to D7 as *Proposed* | File | Every D has an owner decision and date |
 | 0.3 | Compute plan: email the department GPU lab (reservation rules, limits, remote access); request SJSU HPC via instructor; record Colab/Kaggle quotas; time one tiny training job | `docs/compute.md` | You know where each run type will execute and its limit |
 | 0.4 | Seed + config utilities (global seed setter, YAML loader, run-id generator) | `utils/` | Same seed reproduces identical output |
-| 0.5 | Reuse the existing EDA notebook as the *spec* for ingest/clean; port its logic into `src/fedshield/data/` as scripts | Scripts | Script output equals notebook's 5,078,345 / 5,177 numbers |
+| 0.5 | Implement ingest/clean/pattern parsing as scripts in `src/fedshield/data/` | Scripts | Output equals the raw files' 31,898,238 rows / 35,230 laundering (checked by `verify_eda.py`) |
 
 **Gate G1 (setup):** repo runs from clean clone; compute path confirmed; D1 to D7 drafted.
 
@@ -203,11 +203,11 @@ fedshield/
 | Step | Action | Output | Done when |
 |---|---|---|---|
 | 1.1 | **Ingest + manifest.** Verify SHA-256, byte size, row count; write `manifests/data_manifest.json`. Raw files read-only | Manifest | Re-running detects any file change |
-| 1.2 | **Clean to Parquet.** Chunked read; explicit `sender_account`/`receiver_account` (the CSV repeats the name `Account`); keep bank/account as text (leading zeros matter); parse timestamps; add `record_id`; keep the 9 repeated-row groups | `transactions_cleaned.parquet` | 5,078,345 in = out; zero invalid rows; schema test passes |
-| 1.3 | **Accounts + linkage audit.** Join accounts, confirm 0 unmatched keys | `accounts.parquet`, audit csv | Matches EDA (515,088 / 0 unmatched) |
-| 1.4 | **Patterns parser.** Parse BEGIN/END blocks into a `scenarios` table: `scenario_id`, `type`, `n_txn`, `txn record_ids`, accounts involved, time range | `scenarios.parquet` | 370 scenarios; 3,209 lines each matched to exactly one transaction |
-| 1.5 | **Statistics + EDA report.** Class balance, time profile, per-payment-format/currency rates, bank-size distribution, scenario-type stats, degree distributions. Reuse notebook plots | `docs/data_card.md` + figures | Every number traceable to a script |
-| 1.6 | **Resolve the label gap.** Explain 5,177 labelled vs 3,209 pattern lines (read AMLworld paper and Multi-GNN docs; inspect unmatched laundering rows) | Written finding in `decisions.md` | Decision on how unmatched laundering rows are handled (assign to nearest scenario, treat as transaction-level only, or exclude from case metrics) |
+| 1.2 | **Clean to Parquet.** Chunked read; explicit `sender_account`/`receiver_account` (the CSV repeats the name `Account`); keep bank/account as text (leading zeros matter); parse timestamps; add `record_id`; keep the 9 repeated-row groups | `transactions_cleaned.parquet` | 31,898,238 in = out; zero invalid rows; schema test passes |
+| 1.3 | **Accounts + linkage audit.** Join accounts, confirm 0 unmatched keys | `accounts.parquet`, audit csv | Matches the EDA (2,077,023 pairs used / 0 unmatched) |
+| 1.4 | **Patterns parser.** Parse BEGIN/END blocks into a `scenarios` table: `scenario_id`, `type`, `n_txn`, `txn record_ids`, accounts involved, time range | `scenarios.parquet` | 2,756 schemes; 22,743 lines each matched to exactly one transaction |
+| 1.5 | **Statistics + EDA report.** Class balance, time profile, per-payment-format/currency rates, bank-size distribution, scenario-type stats, degree distributions. Plots live in the notebook | `docs/eda_findings_hi-medium.md` + figures | Every number traceable to a script |
+| 1.6 | **Resolve the label gap.** Explain 35,230 labelled vs 22,743 pattern lines (read AMLworld paper and Multi-GNN docs; inspect unmatched laundering rows) | Written finding in `decisions.md` | Decision on how unmatched laundering rows are handled (assign to nearest scenario, treat as transaction-level only, or exclude from case metrics) |
 | 1.7 | **Pseudo-branches (D1).** Implement bank to client assignment (size-balanced, N = 3); compute per-client size, label rate, scenario-type mix, cross-client edge share, bank overlap; flag non-IID-ness | `branches.py`, client table, plot | Partition is deterministic, documented, and the cross-branch fraction of laundering is reported. If almost no laundering crosses clients, revise D1 *now* |
 | 1.8 | **Tokenization.** Salted SHA-256 over account (and bank) ids; salt stored outside repo; same account → same token across clients | `tokenize.py` + test | Test: linkage preserved, original id not recoverable from stored artifacts |
 | 1.9 | **Case table (D2).** Positives from scenarios; matched negative sampling; assign scenario type and structuring-like flag (D3); each case lists its transactions | `cases.parquet` | Positive:negative ratio and sampling rule documented; no negative overlaps a positive scenario |
@@ -223,7 +223,7 @@ fedshield/
 |---|---|---|---|
 | 2.1 | **Study the reference.** Read Egressy et al. in full again for exact setup (GIN + reverse message passing + ports + ego IDs; features used; loss weighting; 60/20/20 temporal split; 5 seeds). Clone IBM/Multi-GNN and inspect its data processing and model code | Notes in `docs/gin_repro.md` | You can list every hyperparameter and preprocessing step the paper reports |
 | 2.2 | **Pilot on a subset.** Run GIN on a small slice end-to-end to find bugs before full-scale | Pilot log | Training runs, loss decreases, metric computed |
-| 2.3 | **Full GIN reproduction on Split A.** Use either the official repo code (preferred, cite it) or your reimplementation. Five seeds | `results/runs/gin_repro/` | **Minority-class F1 within 28.70 ± 1.13 (27.57 to 29.83).** If outside: diagnose (split, features, class weights, seed averaging), document the gap honestly; do not tune toward the number on test data |
+| 2.3 | **Full GIN reproduction on Split A.** Use either the official repo code (preferred, cite it) or your reimplementation. Five seeds | `results/runs/gin_repro/` | **Minority-class F1 within 42.20 ± 0.44 (41.76 to 42.64).** If outside: diagnose (split, features, class weights, seed averaging), document the gap honestly; do not tune toward the number on test data |
 | 2.4 | **Harness core.** `metrics.py` (AUPRC, minority F1, recall), `budget.py` (top-k % ranking, precision/recall@budget), `calibration.py` (ECE, reliability), `latency.py` (p50/p95 per case) | Library + tests | Metrics match scikit-learn on toy inputs; budget code unit-tested |
 | 2.5 | **Case-level evaluation.** Aggregate transaction scores to case scores (max, mean, top-k mean; choose on validation), rank cases, compute all six metrics at 1 % (and 0.5 / 2 %) | `eval/report.py` | One function takes `preds.parquet` and returns the full metrics table |
 | 2.6 | **Seeds + CI.** Runner executes 5 seeds, aggregates mean ± 95 % CI, writes `metrics.json` + a markdown table | `scripts/run_experiment.py` | One command produces a reproducible results table |
@@ -267,7 +267,7 @@ fedshield/
 
 **Part 1 success criteria (all must hold):**
 1. Data pipeline reproducible, manifest + checksums committed, leakage check green.
-2. GIN minority-class F1 reproduced within 28.70 ± 1.13, **or** the gap analyzed and documented.
+2. GIN minority-class F1 reproduced within 42.20 ± 0.44, **or** the gap analyzed and documented.
 3. Federated Transformer evaluated with all six metrics, five seeds, at the fixed 1 % budget, with local / federated / centralized rows.
 4. Zero raw records leave a client (tested).
 5. Everything runs from configs; results regenerate from a clean clone.
@@ -369,7 +369,7 @@ Each model follows the same sub-steps: **(i)** build view, **(ii)** pilot on a s
 - **Budget:** top-1 % primary; 0.5 % and 2 % sensitivity.
 - **Seeds:** five; report mean ± 95 % CI (t-interval or bootstrap; state which).
 - **Fair comparison rules:** same splits, same case aggregation, same budget, same early-stopping rule on validation, comparable tuning effort, documented configs.
-- **Never report:** accuracy as a headline metric (0.1 % positives), or the 28.70 figure as a target for FedShield results.
+- **Never report:** accuracy as a headline metric (0.1 % positives), or the 42.20 baseline figure as a target for FedShield results.
 
 ## 6. Experiment matrix (what must exist at the end)
 
@@ -397,7 +397,7 @@ Each model follows the same sub-steps: **(i)** build view, **(ii)** pilot on a s
 |---|---|---|---|
 | Pseudo-branches meaningless (little laundering crosses clients) | Medium / High | Step 1.7 shows tiny cross-client share | Re-partition (different grouping, N), or report as limitation; decide before G2 |
 | "Structuring" claim over-stated | High / High | Reviewer asks about threshold structuring | Use D3 operational definition; state AMLworld has 0 structuring-named scenarios |
-| Label gap (5,177 vs 3,209) mishandled | Medium / High | Case labels inconsistent | Resolve in 1.6 before cases |
+| Label gap (35,230 vs 22,743) mishandled | Medium / High | Case labels inconsistent | Resolve in 1.6 before cases |
 | Feature leakage (payment format almost determines label) | Medium / High | Suspiciously high scores | Ablation without those features; report both |
 | GIN reproduction misses range | Medium / Medium | F1 outside 27.57 to 29.83 | Compare with official repo; document the gap honestly |
 | Memory limits (5M rows, 518k accounts) | High / High | OOM | Chunking, Parquet, neighbour sampling, subgraphs, checkpointing |
@@ -438,7 +438,8 @@ Format: `ID | date | decision | alternatives considered | reason | impact`. Star
 | Gate | Meaning | Status |
 |---|---|---|
 | G1 | Setup, compute, decisions drafted | ✅ (GPU lab request deferred) |
-| G2 | Data frozen: cases, splits, leakage green | ✅ hi-medium-v1 built 2026-11-05 (docs/eda_findings_hi-medium.md s.9); hi-small-v1 is a pilot only |
+| G2 | Data frozen: cases, splits, leakage green | ✅ hi-medium-v1 built 2026-11-05 (docs/eda_findings_hi-medium.md s.9), published as a private GitHub Release |
+| G2b | EDA verified independently and automated | ✅ `verify_eda.py` (all checks pass) + Airflow DAG `fedshield_eda` |
 | G3 | GIN reproduced / gap documented | ☐ |
 | G4 | Harness + protocol frozen | ☐ |
 | G5 | Federated Transformer evaluated | ☐ |
@@ -447,4 +448,4 @@ Format: `ID | date | decision | alternatives considered | reason | impact`. Star
 | G8 | System layer demo (stretch) | ☐ |
 | G9 | Final report + clean-clone reproduction | ☐ |
 
-**Immediate next actions:** (1) Step 0.1 to 0.3, (2) port the EDA notebook into scripts (0.5, 1.1 to 1.4), (3) resolve the 5,177 vs 3,209 label gap (1.6), (4) decide D1 using real client statistics (1.7).
+**Immediate next actions:** (1) GIN baseline reproduction on the lab GPU (Steps 2.1-2.3: data adapter + official Multi-GNN code), (2) evaluation harness (2.4-2.7), (3) Federated Temporal Transformer (3A).

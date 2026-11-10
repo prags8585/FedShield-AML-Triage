@@ -1,0 +1,34 @@
+{
+  "branches": {
+    "bank_stats": {
+      "banks": 122333,
+      "banks_with_out_txns": 122330,
+      "top1_bank_share": 0.09281964100963822,
+      "top10_share": 0.12940733591617193,
+      "top100_share": 0.26318544616790435,
+      "banks_for_50pct": 478,
+      "median_bank_out_txns": 6.0,
+      "banks_with_pos": 4108
+    },
+    "scenario_banks_median": 7.0,
+    "scenario_cross_bank_share_mean": 0.9774038461538462,
+    "d1_sim": [
+      {
+        "N": 3,
+        "cross_client_txn_pct": 60.53002049831091,
+        "cross_client_laundering_pct": 65.07521998296906,
+        "scenarios_single_client": 264,
+        "scenarios_multi_client": 2492,
+        "scenario_median_clients": 3.0
+      },
+      {
+        "N": 5,
+        "cross_client_txn_pct": 72.90800513808945,
+        "cross_client_laundering_pct": 79.6309963099631,
+        "scenarios_single_client": 82,
+        "scenarios_multi_client": 2674,
+        "scenario_median_clients": 4.0
+      }
+    ]
+  }
+}

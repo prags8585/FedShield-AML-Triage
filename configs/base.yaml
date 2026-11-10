@@ -1,6 +1,6 @@
 # Global defaults. Experiment configs override these.
 seed: 42
-dataset: "HI-Small"
+dataset: "HI-Medium"
 paths_config: "configs/paths.yaml"
 # Evaluation defaults (frozen in Step 2.7)
 eval:

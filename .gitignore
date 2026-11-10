@@ -35,3 +35,7 @@ secrets/
 
 # Small result tables are tracked (data CSVs stay ignored)
 !results/**/*.csv
+
+# Airflow (local install + metadata/logs; the DAG itself in airflow/dags is tracked)
+.venv-airflow/
+airflow/home/

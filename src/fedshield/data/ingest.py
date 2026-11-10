@@ -50,8 +50,15 @@ def build_manifest(raw_dir, dataset: str = DEFAULT_DATASET) -> dict:
 
 
 def write_manifest(raw_dir, out_path, dataset: str = DEFAULT_DATASET) -> dict:
+    """Write the raw-file manifest. If a manifest already exists and describes the same files (size, line count, SHA-256),
+    it is left untouched, so re-running the pipeline does not dirty Git with a new timestamp."""
     m = build_manifest(raw_dir, dataset)
-    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.exists():
+        old = json.load(open(out_path))
+        if old.get("dataset") == m["dataset"] and old.get("files") == m["files"]:
+            return old
     with open(out_path, "w") as f:
         json.dump(m, f, indent=2)
     return m
