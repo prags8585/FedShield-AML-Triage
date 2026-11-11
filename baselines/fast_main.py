@@ -25,17 +25,8 @@ FRACTION = os.environ.get("FEDSHIELD_GPU_FRACTION")
 
 def patch_loaders():
     import torch_geometric.loader as loader_pkg
-    original = loader_pkg.LinkNeighborLoader
-
-    class WorkerLoader(original):
-        def __init__(self, *args, **kwargs):
-            n = WORKERS if kwargs.get("shuffle", False) else EVAL_WORKERS      # only the training loader shuffles
-            kwargs.setdefault("num_workers", n)
-            if n > 0:
-                kwargs.setdefault("persistent_workers", True)
-            super().__init__(*args, **kwargs)
-
-    loader_pkg.LinkNeighborLoader = WorkerLoader          # train_util does `from torch_geometric.loader import LinkNeighborLoader`
+    from fast_loader import WorkerLoader           # module level, so Windows can pickle it for the workers
+    loader_pkg.LinkNeighborLoader = WorkerLoader   # train_util does `from torch_geometric.loader import LinkNeighborLoader`
     print(f"fast_main: LinkNeighborLoader patched: {WORKERS} train workers, {EVAL_WORKERS} eval workers", flush=True)
 
 
