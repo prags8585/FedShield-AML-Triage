@@ -10,6 +10,10 @@
 #   status      progress of every seed, memory, GPU
 #   aggregate   mean +/- std over finished seeds vs the published 42.20 +/- 0.44
 #   stop        stop the background job started by `full`
+#   pack        zip a run's folder (log, metrics, checkpoint) into <RunName>.zip in the project folder, for backup
+# Use -RunName to keep runs apart (default gin_repro). Example: a fresh 100-epoch run that must not touch the 25-epoch one:
+#   -Stage full -Seeds 1 -Parallel 1 -Epochs 100 -SamplerWorkers 8 -EvalWorkers 2 -RunName gin_100ep
+#   (then use the same -RunName with -Stage status / stop / pack)
 param(
     [Parameter(Mandatory = $true)][string]$Stage,
     [string]$InputDir = "",
@@ -18,13 +22,14 @@ param(
     [int]$Epochs = 100,
     [int]$SamplerWorkers = 0,
     [int]$EvalWorkers = 0,
-    [double]$GpuFraction = 0
+    [double]$GpuFraction = 0,
+    [string]$RunName = "gin_repro"
 )
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $Py = Join-Path $Root ".venv-gpu\Scripts\python.exe"
 $Data = Join-Path $Root "data\multignn"
-$Out = Join-Path $Root "results\runs\gin_repro"
+$Out = Join-Path $Root ("results\runs\" + $RunName)
 Set-Location $Root
 
 function Run($Exe, [string[]]$Arguments) {
@@ -86,6 +91,13 @@ switch ($Stage) {
     "stop" {
         $pidFile = Join-Path $Out "full.pid"
         if (Test-Path $pidFile) { taskkill /PID (Get-Content $pidFile) /T /F } else { Write-Host "no full.pid found" }
+    }
+    "pack" {
+        if (-not (Test-Path $Out)) { throw "no folder $Out" }
+        $zip = Join-Path $Root "$RunName.zip"
+        if (Test-Path $zip) { Remove-Item $zip }
+        Compress-Archive -Path (Join-Path $Out "*") -DestinationPath $zip
+        Write-Host ("wrote " + $zip + " (" + [math]::Round((Get-Item $zip).Length / 1MB, 1) + " MB)")
     }
     default { throw "unknown stage '$Stage'" }
 }
