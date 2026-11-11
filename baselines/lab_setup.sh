@@ -23,7 +23,7 @@ pip install -q --upgrade pip
 pip install "torch==${TORCH}" --index-url "https://download.pytorch.org/whl/${CUDA}"
 pip install "torch_geometric==2.6.1"
 pip install pyg_lib torch_scatter torch_sparse -f "https://data.pyg.org/whl/torch-${TORCH%.*}.0+${CUDA}.html"
-pip install pandas numpy scikit-learn tqdm wandb munch datatable duckdb pyarrow pyyaml nbformat
+pip install pandas numpy scikit-learn tqdm wandb munch tabulate datatable duckdb pyarrow pyyaml nbformat psutil
 pip install -e "$ROOT"
 
 python - <<'PY'
