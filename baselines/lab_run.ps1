@@ -17,6 +17,7 @@ param(
     [int]$Parallel = 5,
     [int]$Epochs = 100,
     [int]$SamplerWorkers = 0,
+    [int]$EvalWorkers = 0,
     [double]$GpuFraction = 0
 )
 $ErrorActionPreference = "Stop"
@@ -63,7 +64,7 @@ switch ($Stage) {
     }
     "full" {
         New-Item -ItemType Directory -Force -Path $Out | Out-Null
-        $argList = @("baselines\run_seeds.py", "--data-dir", $Data, "--seeds") + ($Seeds | ForEach-Object { "$_" }) + @("--parallel", "$Parallel", "--epochs", "$Epochs", "--out-root", $Out, "--sampler-workers", "$SamplerWorkers")
+        $argList = @("baselines\run_seeds.py", "--data-dir", $Data, "--seeds") + ($Seeds | ForEach-Object { "$_" }) + @("--parallel", "$Parallel", "--epochs", "$Epochs", "--out-root", $Out, "--sampler-workers", "$SamplerWorkers", "--eval-workers", "$EvalWorkers")
         if ($GpuFraction -gt 0) { $argList += @("--gpu-fraction", "$GpuFraction") }
         $p = Start-Process -FilePath $Py -ArgumentList $argList -WorkingDirectory $Root -WindowStyle Minimized -PassThru `
             -RedirectStandardOutput (Join-Path $Out "full.out") -RedirectStandardError (Join-Path $Out "full.err")

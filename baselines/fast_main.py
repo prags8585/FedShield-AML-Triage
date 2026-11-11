@@ -6,7 +6,8 @@ unchanged; only the wall-clock time per epoch drops.
 
     python baselines/fast_main.py <the usual main.py arguments>
 Environment:
-    FEDSHIELD_SAMPLER_WORKERS   number of sampling workers per loader (default 0 = official behaviour)
+    FEDSHIELD_SAMPLER_WORKERS   sampling workers for the TRAINING loader (default 0 = official behaviour)
+    FEDSHIELD_EVAL_WORKERS      sampling workers for the validation/test loaders (default 0; each worker costs RAM)
     FEDSHIELD_GPU_FRACTION      cap on the GPU memory this process may use, e.g. 0.45 (default: no cap)
 The peak GPU memory is printed at exit (it ends up in train.log).
 """
@@ -17,7 +18,8 @@ import sys
 from pathlib import Path
 
 MAIN = Path(__file__).resolve().parent / "multi_gnn" / "main.py"
-WORKERS = int(os.environ.get("FEDSHIELD_SAMPLER_WORKERS", "0"))
+WORKERS = int(os.environ.get("FEDSHIELD_SAMPLER_WORKERS", "0"))          # training loader
+EVAL_WORKERS = int(os.environ.get("FEDSHIELD_EVAL_WORKERS", "0"))        # validation / test loaders
 FRACTION = os.environ.get("FEDSHIELD_GPU_FRACTION")
 
 
@@ -27,12 +29,14 @@ def patch_loaders():
 
     class WorkerLoader(original):
         def __init__(self, *args, **kwargs):
-            kwargs.setdefault("num_workers", WORKERS)
-            kwargs.setdefault("persistent_workers", True)
+            n = WORKERS if kwargs.get("shuffle", False) else EVAL_WORKERS      # only the training loader shuffles
+            kwargs.setdefault("num_workers", n)
+            if n > 0:
+                kwargs.setdefault("persistent_workers", True)
             super().__init__(*args, **kwargs)
 
     loader_pkg.LinkNeighborLoader = WorkerLoader          # train_util does `from torch_geometric.loader import LinkNeighborLoader`
-    print(f"fast_main: LinkNeighborLoader patched with {WORKERS} sampling workers", flush=True)
+    print(f"fast_main: LinkNeighborLoader patched: {WORKERS} train workers, {EVAL_WORKERS} eval workers", flush=True)
 
 
 def gpu_setup():
@@ -49,7 +53,7 @@ def gpu_setup():
 
 
 if __name__ == "__main__":          # the guard matters on Windows: worker processes re-import this file
-    if WORKERS > 0:
+    if WORKERS > 0 or EVAL_WORKERS > 0:
         patch_loaders()
     gpu_setup()
     sys.path.insert(0, str(MAIN.parent))

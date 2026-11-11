@@ -16,6 +16,8 @@ from datetime import datetime
 ap = argparse.ArgumentParser()
 for a in ("--data", "--model", "--seed", "--n_epochs"): ap.add_argument(a)
 ap.add_argument("--testing", action="store_true")
+ap.add_argument("--save_model", action="store_true")
+ap.add_argument("--unique_name", action="store_true")
 a = ap.parse_args()
 import os
 assert os.path.exists("data_config.json") and os.path.exists("model_settings.json")

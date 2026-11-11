@@ -21,6 +21,7 @@ ap.add_argument("--parallel", type=int, default=5)
 ap.add_argument("--epochs", type=int, default=100)
 ap.add_argument("--out-root", default=str(ROOT / "results" / "runs" / "gin_repro"))
 ap.add_argument("--sampler-workers", type=int, default=0)
+ap.add_argument("--eval-workers", type=int, default=0)
 ap.add_argument("--gpu-fraction", type=float, default=None)
 ap.add_argument("--stagger-seconds", type=int, default=60, help="delay between process starts so they do not all load the data at once")
 a = ap.parse_args()
@@ -32,7 +33,7 @@ while pending or running:
     while pending and len(running) < a.parallel:
         s = pending.pop(0)
         cmd = [sys.executable, str(ROOT / "baselines" / "run_gin.py"), "--data-dir", a.data_dir, "--data-name", a.data_name,
-               "--seed", str(s), "--epochs", str(a.epochs), "--out-root", a.out_root, "--sampler-workers", str(a.sampler_workers)]
+               "--seed", str(s), "--epochs", str(a.epochs), "--out-root", a.out_root, "--sampler-workers", str(a.sampler_workers), "--eval-workers", str(a.eval_workers)]
         if a.gpu_fraction is not None:
             cmd += ["--gpu-fraction", str(a.gpu_fraction)]
         running[s] = subprocess.Popen(cmd, stdout=open(out / f"seed_{s}.out", "w"), stderr=subprocess.STDOUT)
