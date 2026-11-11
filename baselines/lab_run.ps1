@@ -3,6 +3,7 @@
 # Stages:
 #   unpack      unpack + checksum the downloaded input:  -InputDir <folder with formatted_transactions.csv.gz and .meta.json>
 #   smoke       2-minute test of the official code on a 2% sample (run this before pilot)
+#   speedtest   does parallel neighbour sampling make an epoch faster? (3.2M-row sample, 0 vs 8 workers)
 #   pilot       2 epochs of seed 1: measures time per epoch, peak memory and GPU memory
 #   pilot2      2 seeds at once for 2 epochs: measures how much concurrency slows each run
 #   full        all seeds in the background (-Seeds 1,2,3,4,5  -Parallel 5  -Epochs 100)
@@ -14,7 +15,9 @@ param(
     [string]$InputDir = "",
     [int[]]$Seeds = @(1, 2, 3, 4, 5),
     [int]$Parallel = 5,
-    [int]$Epochs = 100
+    [int]$Epochs = 100,
+    [int]$SamplerWorkers = 0,
+    [double]$GpuFraction = 0
 )
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
@@ -38,6 +41,17 @@ switch ($Stage) {
         Run $Py @("baselines\run_gin.py", "--data-dir", (Join-Path $Root "data\multignn_sample"), "--seed", "1", "--epochs", "1", "--out-root", (Join-Path $Root "results\runs\gin_smoke"), "--force")
         Get-Content (Join-Path $Root "results\runs\gin_smoke\seed_1\train.log") -Tail 12
     }
+    "speedtest" {
+        $sample = Join-Path $Root "data\multignn_sample10"
+        Run $Py @("baselines\make_sample.py", "--src", (Join-Path $Data "Medium_HI\formatted_transactions.csv"), "--out", (Join-Path $sample "Medium_HI\formatted_transactions.csv"), "--every", "10")
+        foreach ($w in 0, 8) {
+            $o = Join-Path $Root "results\runs\gin_speed_w$w"
+            Run $Py @("baselines\run_gin.py", "--data-dir", $sample, "--seed", "1", "--epochs", "2", "--sampler-workers", "$w", "--out-root", $o, "--force")
+            Write-Host "=== sampling workers: $w"
+            & $Py baselines\run_gin.py --out-root $o --seed 1 --parse-only | Select-String "median_epoch_seconds"
+            Get-Content (Join-Path $o "seed_1\train.log") | Select-String "fast_main|Train F1"
+        }
+    }
     "pilot" {
         Run $Py @("baselines\run_gin.py", "--data-dir", $Data, "--seed", "1", "--epochs", "2", "--out-root", (Join-Path $Root "results\runs\gin_pilot"), "--force")
         Get-Content (Join-Path $Root "results\runs\gin_pilot\seed_1\metrics.json") | Select-String '"epochs_completed"|"median_epoch_seconds"|"peak_rss_gb"|"wall_seconds"'
@@ -49,7 +63,8 @@ switch ($Stage) {
     }
     "full" {
         New-Item -ItemType Directory -Force -Path $Out | Out-Null
-        $argList = @("baselines\run_seeds.py", "--data-dir", $Data, "--seeds") + ($Seeds | ForEach-Object { "$_" }) + @("--parallel", "$Parallel", "--epochs", "$Epochs", "--out-root", $Out)
+        $argList = @("baselines\run_seeds.py", "--data-dir", $Data, "--seeds") + ($Seeds | ForEach-Object { "$_" }) + @("--parallel", "$Parallel", "--epochs", "$Epochs", "--out-root", $Out, "--sampler-workers", "$SamplerWorkers")
+        if ($GpuFraction -gt 0) { $argList += @("--gpu-fraction", "$GpuFraction") }
         $p = Start-Process -FilePath $Py -ArgumentList $argList -WorkingDirectory $Root -WindowStyle Minimized -PassThru `
             -RedirectStandardOutput (Join-Path $Out "full.out") -RedirectStandardError (Join-Path $Out "full.err")
         $p.Id | Out-File -Encoding ascii (Join-Path $Out "full.pid")

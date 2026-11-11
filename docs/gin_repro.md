@@ -71,6 +71,11 @@ If 100 epochs per seed cannot fit, reduce the number of epochs for all seeds equ
 fall back to the CPU silently. The model's computation runs on the GPU. Neighbour sampling (choosing each batch's neighbours) is done by the official loader on the
 CPU; that is how the authors' code works and it is not changed.
 
+**Measured on the RTX 5090 PC (pilot, 2 epochs, full data):** about 23.4 minutes per epoch, so 100 epochs is about 39 hours per run; one run uses roughly 25-30 GB of RAM and
+a large part of the GPU memory, so only one run fits at a time (64 GB RAM, 32 GB GPU). The official single-process neighbour sampler leaves the GPU at ~6% and uses ~3 of 24 cores.
+`baselines/fast_main.py` runs the authors' `main.py` unmodified with parallel sampling workers (`--sampler-workers N`) and an optional GPU memory cap (`--gpu-fraction`);
+`lab_run.ps1 -Stage speedtest` measures the effect on a sample.
+
 ## Cost
 The paper reports 1,876 s of training for GIN on the 5M-edge dataset on an RTX 3090 (Table 5). Scaling by edge count (6.4x) suggests roughly 3 hours per
 seed, about 15 hours for 5 sequential seeds. This is an **estimate**; the pilot replaces it with a measured epoch time. Evaluation on the validation and test

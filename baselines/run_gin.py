@@ -86,6 +86,8 @@ def main():
     ap.add_argument("--epochs", type=int, default=100)
     ap.add_argument("--out-root", default=str(ROOT / "results" / "runs" / "gin_repro"))
     ap.add_argument("--w-ce2", type=float, default=None, help="override the minority-class loss weight (hyperparameter tuning only)")
+    ap.add_argument("--sampler-workers", type=int, default=0, help="parallel neighbour-sampling workers (0 = the official single-process loader)")
+    ap.add_argument("--gpu-fraction", type=float, default=None, help="cap this run's GPU memory, e.g. 0.45")
     ap.add_argument("--parse-only", action="store_true")
     ap.add_argument("--force", action="store_true", help="re-run even if this seed already has a finished metrics.json")
     a = ap.parse_args()
@@ -115,11 +117,15 @@ def main():
     (run_dir / "model_settings.json").write_text(json.dumps(settings, indent=2))
 
     require_gpu()
-    cmd = [sys.executable, "-u", str(MULTI / "main.py"), "--data", a.data_name, "--model", "gin", "--seed", str(a.seed),
+    use_wrapper = a.sampler_workers > 0 or a.gpu_fraction is not None
+    entry = ROOT / "baselines" / "fast_main.py" if use_wrapper else MULTI / "main.py"
+    cmd = [sys.executable, "-u", str(entry), "--data", a.data_name, "--model", "gin", "--seed", str(a.seed),
            "--n_epochs", str(a.epochs), "--testing"]
-    env = dict(os.environ, WANDB_MODE="disabled", PYTHONUNBUFFERED="1")
+    env = dict(os.environ, WANDB_MODE="disabled", PYTHONUNBUFFERED="1", FEDSHIELD_SAMPLER_WORKERS=str(a.sampler_workers))
+    if a.gpu_fraction is not None:
+        env["FEDSHIELD_GPU_FRACTION"] = str(a.gpu_fraction)
     extra = {"seed": a.seed, "epochs_requested": a.epochs, "command": " ".join(cmd), "gpu": gpu_info(), "git_commit": git_commit(),
-             "gin_params": settings["gin"]["params"], "data_file": str(data_file),
+             "gin_params": settings["gin"]["params"], "sampler_workers": a.sampler_workers, "gpu_fraction": a.gpu_fraction, "data_file": str(data_file),
              "data_meta": json.loads((data_file.parent / (data_file.name + ".meta.json")).read_text()) if (data_file.parent / (data_file.name + ".meta.json")).exists() else None,
              "paper_target": "GIN, AML Medium HI, minority-class F1 42.20 +/- 0.44 (Egressy et al. 2024, Table 2)"}
     t0 = time.time()
