@@ -1,0 +1,144 @@
+fast_main: LinkNeighborLoader patched: 8 train workers, 2 eval workers
+2026-11-10 18:20:24,668 [INFO ] Random seed set as 1
+2026-11-10 18:20:24,668 [INFO ] Retrieving data
+2026-11-10 18:20:27,793 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+C:\gin\FedShield-AML-Triage-main\baselines\multi_gnn\data_loading.py:25: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  timestamps = torch.Tensor(df_edges['Timestamp'].to_numpy())
+2026-11-10 18:24:16,151 [INFO ] Illicit ratio = 35230 / 31898238 = 0.11%
+2026-11-10 18:24:16,152 [INFO ] Number of nodes (holdings doing transcations) = 2077023
+2026-11-10 18:24:16,152 [INFO ] Number of transactions = 31898238
+2026-11-10 18:24:16,152 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-11-10 18:24:16,152 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-11-10 18:24:16,523 [INFO ] number of days and transactions in the data: 28 days, 31898238 transactions
+2026-11-10 18:24:17,126 [INFO ] Calculate split: [[0, 1, 2, 3, 4, 5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]]
+2026-11-10 18:24:17,168 [INFO ] Total train samples: 61.09% || IR: 0.08% || Train days: [0, 1, 2, 3, 4]
+2026-11-10 18:24:17,173 [INFO ] Total val samples: 17.31% || IR: 0.15% || Val days: [9, 10, 11, 12]
+2026-11-10 18:24:17,181 [INFO ] Total test samples: 21.60% || IR: 0.16% || Test days: [13, 14, 15, 16, 17]
+2026-11-10 18:24:18,715 [INFO ] train data object: GraphData(x=[2077023, 1], edge_index=[2, 19487126], edge_attr=[19487126, 4], y=[19487126], readout='edge', loss_fn='ce', num_nodes=2077023, timestamps=[19487126])
+2026-11-10 18:24:18,716 [INFO ] validation data object: GraphData(x=[2077023, 1], edge_index=[2, 25008009], edge_attr=[25008009, 4], y=[25008009], readout='edge', loss_fn='ce', num_nodes=2077023, timestamps=[25008009])
+2026-11-10 18:24:18,716 [INFO ] test data object: GraphData(x=[2077023, 1], edge_index=[2, 31898238], edge_attr=[31898238, 4], y=[31898238], readout='edge', loss_fn='ce', num_nodes=2077023, timestamps=[31898238])
+2026-11-10 18:24:18,872 [INFO ] Retrieved data in 234.19s
+2026-11-10 18:24:18,872 [INFO ] Running Training
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 458-459: character maps to <undefined>
+Call stack:
+  File "C:\gin\FedShield-AML-Triage-main\baselines\fast_main.py", line 52, in <module>
+    runpy.run_path(str(MAIN), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\gin\FedShield-AML-Triage-main\baselines\multi_gnn\main.py", line 41, in <module>
+    main()
+  File "C:\gin\FedShield-AML-Triage-main\baselines\multi_gnn\main.py", line 34, in main
+    train_gnn(tr_data, val_data, te_data, tr_inds, val_inds, te_inds, args, data_config)
+  File "C:\gin\FedShield-AML-Triage-main\baselines\multi_gnn\training.py", line 228, in train_gnn
+    logging.info(summary(model, sample_x, sample_edge_index, sample_edge_attr))
+Message: '+---------------------------------+----------------------------------------+----------------+----------+\n| Layer                           | Input Shape                            | Output Shape   | #Param   |\n|---------------------------------+----------------------------------------+----------------+----------|\n| GINe                            | [69097, 1], [2, 608743], [608743, 4]   | [608743, 2]    | 38,535   |\n| \u251c\u2500(node_emb)Linear              | [69097, 1]                             | [69097, 66]    | 132      |\n| \u251c\u2500(edge_emb)Linear              | [608743, 4]                            | [608743, 66]   | 330      |\n| \u251c\u2500(convs)ModuleList             | --                                     | --             | 26,532   |\n| \u2502    \u2514\u2500(0)GINEConv              | [69097, 66], [2, 608743], [608743, 66] | [69097, 66]    | 13,266   |\n| \u2502    \u2514\u2500(1)GINEConv              | [69097, 66], [2, 608743], [608743, 66] | [69097, 66]    | 13,266   |\n| \u251c\u2500(emlps)ModuleList             | --                                     | --             | --       |\n| \u251c\u2500(batch_norms)ModuleList       | --                                     | --             | 264      |\n| \u2502    \u2514\u2500(0)BatchNorm             | [69097, 66]                            | [69097, 66]    | 132      |\n| \u2502    \u2502    \u2514\u2500(module)BatchNorm1d | [69097, 66]                            | [69097, 66]    | 132      |\n| \u2502    \u2514\u2500(1)BatchNorm             | [69097, 66]                            | [69097, 66]    | 132      |\n| \u2502    \u2502    \u2514\u2500(module)BatchNorm1d | [69097, 66]                            | [69097, 66]    | 132      |\n| \u251c\u2500(mlp)Sequential               | [608743, 198]                          | [608743, 2]    | 11,277   |\n| \u2502    \u2514\u2500(0)Linear                | [608743, 198]                          | [608743, 50]   | 9,950    |\n| \u2502    \u2514\u2500(1)ReLU                  | [608743, 50]                           | [608743, 50]   | --       |\n| \u2502    \u2514\u2500(2)Dropout               | [608743, 50]                           | [608743, 50]   | --       |\n| \u2502    \u2514\u2500(3)Linear                | [608743, 50]                           | [608743, 25]   | 1,275    |\n| \u2502    \u2514\u2500(4)ReLU                  | [608743, 25]                           | [608743, 25]   | --       |\n| \u2502    \u2514\u2500(5)Dropout               | [608743, 25]                           | [608743, 25]   | --       |\n| \u2502    \u2514\u2500(6)Linear                | [608743, 25]                           | [608743, 2]    | 52       |\n+---------------------------------+----------------------------------------+----------------+----------+'
+Arguments: ()
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\gin\FedShield-AML-Triage-main\.venv-gpu\Lib\site-packages\wandb\sdk\lib\console_capture.py", line 184, in write_with_callbacks
+    n = orig_write(s)
+        ^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 458-459: character maps to <undefined>
+Call stack:
+  File "C:\gin\FedShield-AML-Triage-main\baselines\fast_main.py", line 52, in <module>
+    runpy.run_path(str(MAIN), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\gin\FedShield-AML-Triage-main\baselines\multi_gnn\main.py", line 41, in <module>
+    main()
+  File "C:\gin\FedShield-AML-Triage-main\baselines\multi_gnn\main.py", line 34, in main
+    train_gnn(tr_data, val_data, te_data, tr_inds, val_inds, te_inds, args, data_config)
+  File "C:\gin\FedShield-AML-Triage-main\baselines\multi_gnn\training.py", line 228, in train_gnn
+    logging.info(summary(model, sample_x, sample_edge_index, sample_edge_attr))
+Message: '+---------------------------------+----------------------------------------+----------------+----------+\n| Layer                           | Input Shape                            | Output Shape   | #Param   |\n|---------------------------------+----------------------------------------+----------------+----------|\n| GINe                            | [69097, 1], [2, 608743], [608743, 4]   | [608743, 2]    | 38,535   |\n| \u251c\u2500(node_emb)Linear              | [69097, 1]                             | [69097, 66]    | 132      |\n| \u251c\u2500(edge_emb)Linear              | [608743, 4]                            | [608743, 66]   | 330      |\n| \u251c\u2500(convs)ModuleList             | --                                     | --             | 26,532   |\n| \u2502    \u2514\u2500(0)GINEConv              | [69097, 66], [2, 608743], [608743, 66] | [69097, 66]    | 13,266   |\n| \u2502    \u2514\u2500(1)GINEConv              | [69097, 66], [2, 608743], [608743, 66] | [69097, 66]    | 13,266   |\n| \u251c\u2500(emlps)ModuleList             | --                                     | --             | --       |\n| \u251c\u2500(batch_norms)ModuleList       | --                                     | --             | 264      |\n| \u2502    \u2514\u2500(0)BatchNorm             | [69097, 66]                            | [69097, 66]    | 132      |\n| \u2502    \u2502    \u2514\u2500(module)BatchNorm1d | [69097, 66]                            | [69097, 66]    | 132      |\n| \u2502    \u2514\u2500(1)BatchNorm             | [69097, 66]                            | [69097, 66]    | 132      |\n| \u2502    \u2502    \u2514\u2500(module)BatchNorm1d | [69097, 66]                            | [69097, 66]    | 132      |\n| \u251c\u2500(mlp)Sequential               | [608743, 198]                          | [608743, 2]    | 11,277   |\n| \u2502    \u2514\u2500(0)Linear                | [608743, 198]                          | [608743, 50]   | 9,950    |\n| \u2502    \u2514\u2500(1)ReLU                  | [608743, 50]                           | [608743, 50]   | --       |\n| \u2502    \u2514\u2500(2)Dropout               | [608743, 50]                           | [608743, 50]   | --       |\n| \u2502    \u2514\u2500(3)Linear                | [608743, 50]                           | [608743, 25]   | 1,275    |\n| \u2502    \u2514\u2500(4)ReLU                  | [608743, 25]                           | [608743, 25]   | --       |\n| \u2502    \u2514\u2500(5)Dropout               | [608743, 25]                           | [608743, 25]   | --       |\n| \u2502    \u2514\u2500(6)Linear                | [608743, 25]                           | [608743, 2]    | 52       |\n+---------------------------------+----------------------------------------+----------------+----------+'
+Arguments: ()
+2026-11-10 18:31:44,447 [INFO ] Train F1: 0.0002
+2026-11-10 18:41:18,927 [INFO ] Validation F1: 0.0000
+2026-11-10 18:41:18,927 [INFO ] Test F1: 0.0000
+2026-11-10 18:48:31,997 [INFO ] Train F1: 0.1711
+2026-11-10 18:57:31,159 [INFO ] Validation F1: 0.2236
+2026-11-10 18:57:31,159 [INFO ] Test F1: 0.2029
+2026-11-10 19:04:39,409 [INFO ] Train F1: 0.2507
+2026-11-10 19:13:38,724 [INFO ] Validation F1: 0.2773
+2026-11-10 19:13:38,725 [INFO ] Test F1: 0.3011
+2026-11-10 19:20:56,706 [INFO ] Train F1: 0.2731
+2026-11-10 19:29:50,038 [INFO ] Validation F1: 0.2872
+2026-11-10 19:29:50,038 [INFO ] Test F1: 0.3184
+2026-11-10 19:37:09,526 [INFO ] Train F1: 0.2885
+2026-11-10 19:46:12,986 [INFO ] Validation F1: 0.3317
+2026-11-10 19:46:12,987 [INFO ] Test F1: 0.3481
+2026-11-10 19:53:15,918 [INFO ] Train F1: 0.2990
+2026-11-10 20:02:22,904 [INFO ] Validation F1: 0.3248
+2026-11-10 20:02:22,904 [INFO ] Test F1: 0.3663
+2026-11-10 20:09:33,074 [INFO ] Train F1: 0.3047
+2026-11-10 20:18:47,920 [INFO ] Validation F1: 0.3439
+2026-11-10 20:18:47,921 [INFO ] Test F1: 0.3406
+2026-11-10 20:25:51,006 [INFO ] Train F1: 0.3125
+2026-11-10 20:35:05,718 [INFO ] Validation F1: 0.3571
+2026-11-10 20:35:05,718 [INFO ] Test F1: 0.3625
+2026-11-10 20:42:22,249 [INFO ] Train F1: 0.3136
+2026-11-10 20:51:31,288 [INFO ] Validation F1: 0.3636
+2026-11-10 20:51:31,289 [INFO ] Test F1: 0.3541
+2026-11-10 20:58:49,380 [INFO ] Train F1: 0.3299
+2026-11-10 21:08:00,035 [INFO ] Validation F1: 0.3424
+2026-11-10 21:08:00,036 [INFO ] Test F1: 0.2999
+2026-11-10 21:15:27,956 [INFO ] Train F1: 0.3304
+2026-11-10 21:24:45,640 [INFO ] Validation F1: 0.3624
+2026-11-10 21:24:45,640 [INFO ] Test F1: 0.3150
+2026-11-10 21:31:57,278 [INFO ] Train F1: 0.3261
+2026-11-10 21:41:13,359 [INFO ] Validation F1: 0.3705
+2026-11-10 21:41:13,359 [INFO ] Test F1: 0.3260
+2026-11-10 21:48:25,973 [INFO ] Train F1: 0.3340
+2026-11-10 21:57:33,067 [INFO ] Validation F1: 0.3782
+2026-11-10 21:57:33,067 [INFO ] Test F1: 0.3255
+2026-11-10 22:04:53,381 [INFO ] Train F1: 0.3377
+2026-11-10 22:13:56,467 [INFO ] Validation F1: 0.3795
+2026-11-10 22:13:56,467 [INFO ] Test F1: 0.3607
+2026-11-10 22:21:07,249 [INFO ] Train F1: 0.3397
+2026-11-10 22:30:09,964 [INFO ] Validation F1: 0.3869
+2026-11-10 22:30:09,965 [INFO ] Test F1: 0.3396
+2026-11-10 22:37:25,129 [INFO ] Train F1: 0.3361
+2026-11-10 22:46:27,816 [INFO ] Validation F1: 0.3621
+2026-11-10 22:46:27,816 [INFO ] Test F1: 0.3339
+2026-11-10 22:53:42,193 [INFO ] Train F1: 0.3458
+2026-11-10 23:02:52,542 [INFO ] Validation F1: 0.3547
+2026-11-10 23:02:52,542 [INFO ] Test F1: 0.3674
+2026-11-10 23:10:02,272 [INFO ] Train F1: 0.3468
+2026-11-10 23:19:04,760 [INFO ] Validation F1: 0.3769
+2026-11-10 23:19:04,760 [INFO ] Test F1: 0.3579
+2026-11-10 23:26:12,461 [INFO ] Train F1: 0.3528
+2026-11-10 23:35:18,023 [INFO ] Validation F1: 0.3759
+2026-11-10 23:35:18,023 [INFO ] Test F1: 0.3482
+2026-11-10 23:42:27,297 [INFO ] Train F1: 0.3550
+2026-11-10 23:51:33,654 [INFO ] Validation F1: 0.4004
+2026-11-10 23:51:33,655 [INFO ] Test F1: 0.3694
+2026-11-10 23:58:44,825 [INFO ] Train F1: 0.3500
+2026-11-11 00:07:54,401 [INFO ] Validation F1: 0.3796
+2026-11-11 00:07:54,401 [INFO ] Test F1: 0.3376
+2026-11-11 00:15:05,123 [INFO ] Train F1: 0.3562
+2026-11-11 00:24:12,019 [INFO ] Validation F1: 0.3759
+2026-11-11 00:24:12,020 [INFO ] Test F1: 0.3577
+2026-11-11 00:31:25,961 [INFO ] Train F1: 0.3532
+2026-11-11 00:40:28,305 [INFO ] Validation F1: 0.3286
+2026-11-11 00:40:28,305 [INFO ] Test F1: 0.3481
+2026-11-11 00:47:52,038 [INFO ] Train F1: 0.3547
+2026-11-11 00:56:53,397 [INFO ] Validation F1: 0.3824
+2026-11-11 00:56:53,398 [INFO ] Test F1: 0.3777
+2026-11-11 01:04:03,477 [INFO ] Train F1: 0.3629
+2026-11-11 01:13:10,910 [INFO ] Validation F1: 0.3829
+2026-11-11 01:13:10,911 [INFO ] Test F1: 0.3336
+fast_main: GPU peak allocated 2.3 GB, peak reserved 15.5 GB

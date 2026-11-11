@@ -63,7 +63,7 @@ Laundering rate per client: US-domestic 0.124%, Europe 0.128%, RestOfWorld 0.073
 ## 9. The frozen dataset: hi-medium-v1 (built by `scripts/build_v1.py --config configs/data_hi-medium-v1.yaml`)
 Files (`data/processed/hi-medium-v1/`, not in Git; checksums in `manifests/hi-medium-v1_manifest.json`, total 1.55 GB):
 `transactions_v1` (31,898,238 rows, 1.46 GB: cleaned + canonical bank ids + integer account/bank indexes + client ids + tokens + labels + splits + period),
-`accounts_v1` (2,087,786), `bank_clients` (122,333 banks to 3 clients), `scenarios_v1` (2,756), `cases` (274,821), `case_transactions` (1,878,495).
+`accounts_v1` (2,087,786), `bank_clients` (122,333 banks to 3 clients), `scenarios_v1` (2,756), `cases` (274,821), `case_transactions` (1,876,432).
 Clients (D1): US-domestic 42,621 banks, Europe 36,740, RestOfWorld 42,972.
 
 **Split design (D5, revised during the build).** A first build used a time-forward split of the scenario groups. It put the latest-starting scenarios in test, where the dataset's artificial late-period cutoff truncated them: 60% of test positives were partial scenarios against 13% in validation, so tuning on validation would not predict test. The final design assigns whole account-connected groups **randomly with a fixed seed** (the 449-scenario group is pinned to train) and draws each negative's seed transaction within 12 hours of its template scenario's start, so positives and negatives cover the same days. The truncated share is now 24.8% / 27.5% / 27.3% for train / val / test. Temporal generalisation is tested separately through the Egressy-style temporal split (`split_egressy`), not through the FedShield split.
