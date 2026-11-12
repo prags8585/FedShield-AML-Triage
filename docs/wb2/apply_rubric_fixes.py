@@ -1,4 +1,7 @@
-"""Apply the rubric fixes to the team-edited Workbook 2 (docs/wb2/Workbook2_Team5_v2.docx) and write ..._v6.docx.
+"""NOTE: this script documents how v6 was produced from the team-edited v2 (v2 was removed on 2026-11-11; it is in git history,
+commit 64a6792 and later). Workbook2_Team5_v6.docx is now the master; edit it directly.
+
+Apply the rubric fixes to the team-edited Workbook 2 (docs/wb2/Workbook2_Team5_v2.docx) and write ..._v6.docx.
 
 Edits the .docx XML directly so every edit the team made stays untouched. Adds:
   3.2  more raw samples (other row kinds) and the six lines of the first scheme
