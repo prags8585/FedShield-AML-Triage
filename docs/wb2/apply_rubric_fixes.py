@@ -1,4 +1,4 @@
-"""Apply the rubric fixes to the team-edited Workbook 2 (docs/wb2/Workbook2_Team5_v2.docx) and write ..._v5.docx.
+"""Apply the rubric fixes to the team-edited Workbook 2 (docs/wb2/Workbook2_Team5_v2.docx) and write ..._v6.docx.
 
 Edits the .docx XML directly so every edit the team made stays untouched. Adds:
   3.2  more raw samples (other row kinds) and the six lines of the first scheme
@@ -26,7 +26,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "Workbook2_Team5_v2.docx"
-DST = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "Workbook2_Team5_v5.docx"
+DST = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "Workbook2_Team5_v6.docx"
 FIG = HERE / "figures"
 ROOT = HERE.parents[1]
 
@@ -225,6 +225,30 @@ for name, old_n, new_n in (("Publish", "6", "7"), ("Build model inputs", "7", "8
 print("is_laundering header cells:", x.count(">is_laundering</w:t>"))
 x = x.replace(">is_laundering</w:t>", ">laundering</w:t>")
 
+# ---- reference models: correct description (the spread baseline is a gradient-boosting classifier, not a rule) and add the statistics reference
+old_cross = [r for r in re.findall(r"<w:tr>.*?</w:tr>", x, flags=re.S) if "Cross-client spread heuristic (reference)" in r][0]
+new_cross = clone_row("Cross-client spread heuristic (reference)", ["Cross-client spread classifier (reference)", "Is the case spread across branches?",
+                      "Number of clients touched, cross-client share of transfers", "Machine learning (gradient boosting)", "Isolates the cross-branch signal (test AUPRC 0.219)", "No behaviour or amounts; a floor, not a model"])
+new_single = clone_row("Cross-client spread heuristic (reference)", ["Single-feature rate tables (reference)", "Does any single field give the answer away?",
+                       "One field at a time: payment format, amount bin, bank, hour, currency", "Statistics (laundering rate per value)", "Transparent; shows the shortcut risk (best field, payment format: 6.5 times the base rate)", "Transaction level only; ignores structure, time and combinations"])
+x = x.replace(old_cross, new_single + new_cross, 1)
+sub("The two reference rows follow rule R12 and use the numbers in Section 3.6.", "The first three rows are reference models (statistics and classical machine learning); their numbers come from the leakage audit and Section 3.6 (rule R12).")
+sub("the two reference rows of Table 15, and every", "the reference rows of Table 15, and every")
+sub("Five models address it from different angles. One is a reproduced published baseline and four are proposed models; all are trained and scored on the same data and protocol. Only GIN has been run so far (Section 4.4); the other four are designs whose implementation follows in DATA 298A and 298B.",
+    "Eight models address it from different angles: four proposed models, one reproduced published baseline (GIN) and three reference models that the others must beat. All are scored on the same data and protocol. GIN and the three reference models have been run (Section 4.4 and the audit in Section 3.6); the four proposed models are designs whose implementation follows in DATA 298A and 298B.")
+refs_block = (
+    heading(3, "Reference models (statistics and classical machine learning)")
+    + para("**Reference 1: single-feature rate tables (statistics).** **Concept.** The laundering rate observed for each value of one field. **Features.** One field at a time: payment format (7 values), amount bin within currency (300), receiving bank, sending bank, hour and currency. **Architecture.** A lookup table of rates with no parameters. **Algorithm.** Rates are computed on the first 60% of the transfers in time and scored by AUPRC on the last 20% (EDA section leakage).")
+    + para("**Reference 2: cross-client spread classifier (machine learning).** **Concept.** How widely a case is spread across branches, and nothing else. **Features.** The number of clients the case touches and the share of its transfers that cross clients. **Architecture.** Histogram-based gradient-boosted trees (scikit-learn `HistGradientBoostingClassifier`, 100 iterations, fixed seed). **Algorithm.** Trained on the training cases and scored by AUPRC on the test cases.")
+    + para("**Reference 3: shape-descriptor gradient boosting (machine learning).** **Concept.** Whether the shape of a case alone separates positives from negatives. **Features.** Nine descriptors: transfers, accounts, senders, receivers, banks, clients, cross-client share, duration and log total amount. **Architecture and algorithm.** The same gradient-boosted trees as Reference 2, on all nine descriptors.")
+)
+wn = find_para("What is new")
+x = x.replace(wn, refs_block + wn, 1)
+
+sub("All five models; the only metric reported for GIN so far", "All models; the only metric reported for GIN so far")
+sub("All five models", "All models")
+sub("unified benchmark table of the five models over the six metrics", "unified benchmark table of all models over the six metrics")
+
 # ------------------------------------------------------------------ 2. gap register: new row for 4.5, checklist wording
 gap_new = clone_row("Scope", ["4.5", "Good", "The warehouse is a single-file DuckDB database, not a server warehouse, and Airflow runs on SQLite with the sequential executor (its interface warns that this is for development only), and the DAG does not yet build a new frozen version from new raw data. The live demonstration still has to be rehearsed.", "Karthik Pragada (298-37)", "to be agreed"])
 gap_anchor = [r for r in re.findall(r"<w:tr>.*?</w:tr>", x, flags=re.S) if "GIN is one seed and 25 epochs" in ptext(r)][0]
@@ -272,8 +296,9 @@ insert_after("Table 10. Prepared cases",
 # ------------------------------------------------------------------ 5. section 4.3: justification for each model
 just = (
     para("**Justification of each model.** Every model is in the set for a different reason, and each is justified below by the gap it fills.")
-    + para("**Cross-client spread heuristic.** It isolates the cross-branch signal itself (test AUPRC 0.219, 22 times the base rate). Any model that cannot beat it adds nothing beyond counting how many branches a case touches.")
-    + para("**Shape-descriptor gradient boosting.** It is the classical machine-learning reference, with simple statistics of a case as features and no neural network. At 0.636 AUPRC it is the bar a deep model must clear to justify its cost (R12).")
+    + para("**Single-feature rate tables.** They are the statistical reference. They show how much any one field gives away on its own (payment format at 6.5 times the base rate is the largest), which tells us what a model could learn from a shortcut instead of from behaviour (R6).")
+    + para("**Cross-client spread classifier.** It isolates the cross-branch signal itself (test AUPRC 0.219, 22 times the base rate). Any model that cannot beat it adds nothing beyond counting how many branches a case touches.")
+    + para("**Shape-descriptor gradient boosting.** It is the classical machine-learning reference, with simple descriptors of a case as features and no neural network. At 0.636 AUPRC it is the bar a deep model must clear to justify its cost (R12).")
     + para("**GIN.** It is the only published result on this dataset (42.20 ± 0.44, Egressy et al. [2]) and has provable expressive power (Xu et al. [6]). Reproducing it validates the data pipeline, the training set-up and the GPU before any new model is trusted; its limits (pooled data, absolute time as a feature) are the reason the other models are needed.")
     + para("**Federated Temporal Transformer.** It is the core model: the simplest design that meets the privacy requirement, because only weights leave a client (FedAvg, McMahan et al. [5]). It uses transaction timing directly, needs no graph library, and is the model finished in DATA 298A.")
     + para("**TGN / TGAT.** Laundering unfolds over days (the median positive case lasts 61 to 80 hours), so a per-account memory of history, as in Rossi et al. [7], should detect behaviour that a static graph model cannot. It is chosen over a static GNN because order and timing carry the signal.")
@@ -288,7 +313,8 @@ replace_para("Accuracy is not reported",
              para("Every model is scored with the same protocol and the six metrics in Table [[T:metrics]] (decision D7). In addition, each model is reported with accuracy, ROC-AUC and its training loss. Accuracy is always printed next to the majority-class baseline of 99.89% (the score of a model that calls every transfer normal), and ROC-AUC is secondary because it moves little under extreme imbalance. Table [[T:permodel]] states, model by model, the loss it is trained with, the metrics it is judged by and what has been measured so far. A case-level score is the maximum, mean or top-k mean of its transaction scores, chosen on validation data only."))
 permodel = table(
     ["Model", "Training loss", "Primary metrics", "Secondary metrics", "Measured so far"],
-    [["Cross-client spread heuristic", "none (rule)", "case AUPRC", "accuracy, ROC-AUC", "AUPRC 0.219 (22 times the base rate)"],
+    [["Single-feature rate tables", "none (rate per value)", "AUPRC at transaction level", "accuracy, ROC-AUC", "payment format 0.0109 (6.5 times the base rate), the largest of ten fields"],
+     ["Cross-client spread classifier", "log-loss of boosted trees", "case AUPRC", "accuracy, ROC-AUC", "AUPRC 0.219 (22 times the base rate)"],
      ["Shape-descriptor gradient boosting", "log-loss of boosted trees", "the six metrics", "accuracy, ROC-AUC", "AUPRC 0.636 (64 times the base rate)"],
      ["GIN", "class-weighted cross-entropy, weights [1, 6.275]", "minority-class F1 (the authors' rule); the six metrics under the FedShield protocol (planned)", "accuracy, ROC-AUC, F1 per epoch (train, validation, test)", "test F1 36.9%, seed 1, 25 epochs (target 42.20 ± 0.44)"],
      ["Federated Temporal Transformer", "weighted or focal cross-entropy with balanced sampling", "the six metrics, as local-only, federated and centralised runs", "accuracy, ROC-AUC, validation curve per round, rounds to converge", "none yet"],
