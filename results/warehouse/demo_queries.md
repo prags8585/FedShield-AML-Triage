@@ -14,7 +14,7 @@ Database: fedshield.duckdb
 | dim_bank_client | 122333 | 122333 | True | True |
 | dim_scheme | 2756 | 2756 | True | True |
 
-(6 rows, 180 ms)
+(6 rows, 219 ms)
 
 ## Q2 Laundering by split (view v_split_summary)
 
@@ -26,7 +26,7 @@ Database: fedshield.duckdb
 | train | 18123266 | 19858.0 | 0.1096 |
 | val | 6947640 | 8038.0 | 0.1157 |
 
-(3 rows, 49 ms)
+(3 rows, 45 ms)
 
 ## Q3 Pseudo-branch clients (view v_client_summary)
 
@@ -38,7 +38,7 @@ Database: fedshield.duckdb
 | RestOfWorld | 9166867 | 6720.0 | 0.0733 | 8.0 |
 | US-domestic | 13866071 | 17204.0 | 0.1241 | 16.5 |
 
-(3 rows, 41 ms)
+(3 rows, 45 ms)
 
 ## Q4 Cases per split and label
 
@@ -80,7 +80,7 @@ Database: fedshield.duckdb
 | P00006 | 1313223 | 2022-09-01 19:51:00 | ACH | 15206.94 | 1 |
 | P00006 | 1313226 | 2022-09-02 00:08:00 | ACH | 13065.12 | 1 |
 
-(4 rows, 3 ms)
+(4 rows, 4 ms)
 
 ## Q7 Integrity check: transfers that belong to cases of two splits (must be 0)
 
@@ -90,4 +90,4 @@ Database: fedshield.duckdb
 |---|
 | 0 |
 
-(1 rows, 33 ms)
+(1 rows, 47 ms)

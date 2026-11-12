@@ -29,7 +29,7 @@
       "banks_with_pos": 4108
     },
     "scenario_banks_median": 7.0,
-    "scenario_cross_bank_share_mean": 0.9774038461538462,
+    "scenario_cross_bank_share_mean": 0.9774038461538461,
     "d1_sim": [
       {
         "N": 3,
@@ -150,8 +150,8 @@
       },
       {
         "feature": "amt_bin",
-        "test_AUPRC": 0.007295590009652202,
-        "lift_vs_base": 4.373547849454769,
+        "test_AUPRC": 0.007295566466227105,
+        "lift_vs_base": 4.373533735682468,
         "n_levels": 300
       },
       {
@@ -251,7 +251,7 @@
       "scenarios",
       "temporal"
     ],
-    "merged_utc": "2026-11-10T01:51:58+00:00",
-    "git_commit": "a5323b4-dirty"
+    "merged_utc": "2026-11-12T02:40:04+00:00",
+    "git_commit": "64a6792-dirty"
   }
 }
