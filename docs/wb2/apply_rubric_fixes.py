@@ -1,4 +1,4 @@
-"""Apply the rubric fixes to the team-edited Workbook 2 (docs/wb2/Workbook2_Team5_v2.docx) and write ..._v4.docx.
+"""Apply the rubric fixes to the team-edited Workbook 2 (docs/wb2/Workbook2_Team5_v2.docx) and write ..._v5.docx.
 
 Edits the .docx XML directly so every edit the team made stays untouched. Adds:
   3.2  more raw samples (other row kinds) and the six lines of the first scheme
@@ -26,7 +26,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "Workbook2_Team5_v2.docx"
-DST = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "Workbook2_Team5_v4.docx"
+DST = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "Workbook2_Team5_v5.docx"
 FIG = HERE / "figures"
 ROOT = HERE.parents[1]
 
@@ -195,7 +195,8 @@ def clone_row(anchor_text, new_texts):
 
 
 # ------------------------------------------------------------------ 1. numbers that changed in the text
-sub("(20 tasks), which stops at the first failing check", "(23 tasks), which stops at the first failing check")
+sub("The whole chain is automated as the Airflow DAG", "The checks, the analysis and the warehouse load that follow the one-time build are automated as the Airflow DAG")
+sub("(20 tasks), which stops at the first failing check", "(23 tasks), which stops at the first failing check. The frozen dataset itself is built once by build_v1.py; the DAG verifies it and can rebuild it on demand to prove that the build is reproducible")
 sub("DAG fedshield_eda with 20 tasks and a 2-slot pool", "DAG fedshield_eda with 23 tasks and a 2-slot pool")
 sub("DuckDB, Parquet; project environment Python 3.13", "DuckDB (database and warehouse file), Parquet; project environment Python 3.13")
 sub("merges the findings, runs the verification, and renders the notebook.",
@@ -225,7 +226,7 @@ print("is_laundering header cells:", x.count(">is_laundering</w:t>"))
 x = x.replace(">is_laundering</w:t>", ">laundering</w:t>")
 
 # ------------------------------------------------------------------ 2. gap register: new row for 4.5, checklist wording
-gap_new = clone_row("Scope", ["4.5", "Good", "The warehouse is a single-file DuckDB database, not a server warehouse, and Airflow runs on SQLite with the sequential executor (its interface warns that this is for development only). The live demonstration still has to be rehearsed.", "Karthik Pragada (298-37)", "to be agreed"])
+gap_new = clone_row("Scope", ["4.5", "Good", "The warehouse is a single-file DuckDB database, not a server warehouse, and Airflow runs on SQLite with the sequential executor (its interface warns that this is for development only), and the DAG does not yet build a new frozen version from new raw data. The live demonstration still has to be rehearsed.", "Karthik Pragada (298-37)", "to be agreed"])
 gap_anchor = [r for r in re.findall(r"<w:tr>.*?</w:tr>", x, flags=re.S) if "GIN is one seed and 25 epochs" in ptext(r)][0]
 x = x.replace(gap_anchor, gap_anchor + gap_new, 1)
 
@@ -359,12 +360,12 @@ dagrun = table(["Task", "State", "Seconds"], dag_table_rows + [["rebuild_compare
 demo = (
     heading(2, "4.5  Data Pipeline Demo")
     + owner("Linear 298-37 (Karthik Pragada)")
-    + para("This section demonstrates the data pipeline from the source files to the data warehouse: ingestion, transformation, storage in the warehouse, and the monitoring and management that keep it trustworthy. Figure [[F:pipe_demo]] shows the path. Every step is a script in the repository and all steps run inside one Airflow DAG, so the demonstration is a single command; the commands for a live demonstration are listed at the end of this section.")
+    + para("This section demonstrates the data pipeline from the source files to the data warehouse: ingestion, transformation, storage in the warehouse, and the monitoring and management that keep it trustworthy. Figure [[F:pipe_demo]] shows the path. Every step is a script in the repository. The Airflow DAG runs the ingestion checks, the interim build, the verification of the frozen dataset, the EDA, the warehouse load and the warehouse checks with one command; the frozen dataset itself is built once by `build_v1.py` and re-checked by the DAG on demand. The commands for a live demonstration are listed at the end of this section.")
     + add_image(FIG / "fig_pipeline_demo.png", 6.4, "Figure [[F:pipe_demo]]. Data pipeline from the source files to the data warehouse, with monitoring. Source: scripts/make_wb2_figures.py.", "image13.png")
     + heading(3, "Ingestion")
     + para("Ingestion brings the three raw IBM files into the project and proves that they are intact. The raw files are read-only. The task `check_raw_files` (`scripts/pipeline_checks.py raw`) recomputes the SHA-256 and size of each file and compares them with `manifests/HI-Medium_manifest.json`; one mismatch stops the pipeline before anything is built. The frozen dataset is fetched from the private GitHub release by `scripts/fetch_data.py`, which verifies every file against its manifest again (task `ensure_frozen_dataset`).")
     + heading(3, "Transformation")
-    + para("Transformation is `build_data.py` (clean the transactions, normalise bank ids, parse and link the 2,756 schemes) and `build_v1.py` (clients, tokens, integer ids, cases, splits and the leakage checks), described in Sections 3.3 to 3.5. The build is deterministic (R13): two independent builds produced byte-identical files, and the optional task `rebuild_compare` repeats that check on demand in about 15 minutes.")
+    + para("Transformation is `build_data.py` (clean the transactions, normalise bank ids, parse and link the 2,756 schemes) and `build_v1.py` (clients, tokens, integer ids, cases, splits and the leakage checks), described in Sections 3.3 to 3.5. The build is deterministic (R13): two independent builds produced byte-identical files, and the optional task `rebuild_compare` repeats that check on demand in about 15 minutes. In the DAG, `build_data.py` runs as the task `build_interim`; `build_v1.py` is run once to create the frozen dataset and is repeated only when `rebuild_compare` is switched on.")
     + heading(3, "Data warehouse")
     + para("The verified dataset is loaded by `scripts/build_warehouse.py` (task `load_warehouse`) into one DuckDB database file, `data/warehouse/fedshield.duckdb` (1.67 GB), laid out as a star schema (Figure [[F:warehouse]], Table [[T:wh_tables]]). DuckDB is an embedded analytical database: it gives the team SQL over 31.9 million transfers on a laptop without a server, and the same file serves the EDA, the model views and the planned dashboard. It is a single-user, file-based warehouse, which is enough for the size of this project; a server-based warehouse would be the next step for production use. Raw account strings stay out of the fact table, which carries tokens and integer ids only. Loading takes about 25 seconds.")
     + add_image(FIG / "fig_warehouse.png", 6.2, "Figure [[F:warehouse]]. Warehouse schema (DuckDB, star-style). Source: scripts/make_wb2_figures.py; tables built by scripts/build_warehouse.py.", "image14.png")
@@ -372,7 +373,7 @@ demo = (
     + para("Table [[T:wh_queries]] lists the demonstration queries (`scripts/warehouse_demo.py`) and their results. The results agree with Section 3: the same positive cases per split, the same client rates and the same scheme types. Query Q7 is an integrity check that must return 0, and the task `warehouse_checks` fails the run if it does not.", keep_next=True)
     + wh_queries + caption("Table [[T:wh_queries]]. Demonstration queries and their results (saved in results/warehouse/demo_queries.md).")
     + heading(3, "Monitoring and management")
-    + para("Nothing in the pipeline is checked by eye. Table [[T:monitor]] lists each control, what it catches and what happens on a failure. Management is by configuration and version: the dataset is versioned (hi-medium-v1) with a manifest of SHA-256 values, the build is driven by a YAML configuration and a fixed seed, DAG parameters select the dataset, the version and whether to rebuild, an Airflow pool limits the memory-heavy tasks to two at a time, and every run leaves logs and a one-page report (`pipeline_report.json`). The DAG can be put on a schedule, for example weekly, by changing one setting.", keep_next=True)
+    + para("Nothing in the pipeline is checked by eye. Table [[T:monitor]] lists each control, what it catches and what happens on a failure. Management is by configuration and version: the dataset is versioned (hi-medium-v1) with a manifest of SHA-256 values, the build is driven by a YAML configuration and a fixed seed, DAG parameters select the dataset, the version and whether to rebuild, an Airflow pool limits the memory-heavy tasks to two at a time, and every run leaves logs and a one-page report (`pipeline_report.json`). The DAG can be put on a schedule, for example weekly, by changing one setting. It is built for the HI-Medium data: new raw data would need a new manifest and a new build version (v2) before it could pass the checks and load into the warehouse.", keep_next=True)
     + monitor + caption("Table [[T:monitor]]. Monitoring controls of the pipeline.")
     + para("Table [[T:dagrun]] is the record of a complete run (`airflow dags test fedshield_eda`, November 11, 2026): 22 of the 23 tasks ran, all succeeded, and the whole pipeline took about three minutes with the datasets already built; its durations come from the run log. A second complete run, triggered through the Airflow scheduler on November 12, 2026 (02:38 UTC, about 3 min 47 s, all 22 tasks succeeded), is shown in the Airflow web interface in Figures [[F:af_dags]] to [[F:af_log]].", keep_next=True)
     + dagrun + caption("Table [[T:dagrun]]. Run record of the DAG fedshield_eda (task states and durations from the Airflow run log). The task `build_interim` rebuilds the interim dataset from the raw files.")
