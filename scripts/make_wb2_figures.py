@@ -5,7 +5,8 @@ except the box labels of the three diagrams.
 
 Data figures  : results/eda/HI-Medium/{daily_activity,split_summary,scenario_types,clients_region_groups}.csv
 Learning curve: results/runs/gin_repro/seed_1/metrics.json   (GIN, seed 1, 25 epochs)
-Diagrams      : fig_pipeline (3.1), fig_architecture and fig_dataflow (4.2)
+Diagrams      : fig_pipeline (3.1), fig_eda_dag (3.6), fig_architecture and fig_dataflow (4.2)
+EDA charts    : copied unchanged from results/eda/HI-Medium (made by scripts/run_eda.py)
 Palette: blue #2a78d6 (normal / main), orange #eb6834 (laundering / highlight), aqua #1baf7a (third series), validated in the EDA notebook.
 """
 import json
@@ -199,6 +200,33 @@ def fig_dataflow():
     save(fig, "fig_dataflow.png")
 
 
+def fig_eda_dag():
+    fig, ax = canvas(14, 6.0, (7.4, 3.6))
+    r1 = [(0.1, "check_raw_files", "SHA-256 of the\n3 raw files", "ops"), (3.0, "build_interim,\nensure_frozen_dataset", "clean to Parquet;\nfetch and verify\nhi-medium-v1", "proc"),
+          (5.9, "eda_sections x 11", "integrity, quality, labels,\nleakage, entities, branches,\nregions, graph, amounts,\ntemporal, scenarios", "proc"), (8.8, "merge_findings", "one findings.json", "data")]
+    r2 = [(0.1, "verify_eda", "96 independent checks\nfrom the raw files\n(gate)", "model"), (3.0, "choose_rebuild", "optional: rebuild and\ncompare checksums\n(rebuild_compare)", "ops"),
+          (5.9, "render_notebook", "18-chart notebook\n+ HTML, 0 errors", "data"), (8.8, "report", "pipeline_report.json", "ops")]
+    for row, y in ((r1, 3.3), (r2, 0.5)):
+        for x, title, body, kind in row:
+            box(ax, x, y, 2.6, 2.2, "", kind)
+            ax.text(x + 1.3, y + 1.7, title, ha="center", va="center", fontsize=6.4 if "ensure" in title else 7.3, fontweight="bold")
+            ax.text(x + 1.3, y + 0.75, body, ha="center", va="center", fontsize=6.0, linespacing=1.25)
+        for i in range(3):
+            arrow(ax, (row[i][0] + 2.62, y + 1.1), (row[i + 1][0] - 0.02, y + 1.1))
+    ax.plot([10.1, 10.1, 1.4, 1.4], [3.3, 2.9, 2.9, 2.72], color=MUTED, lw=1.1)
+    arrow(ax, (1.4, 2.9), (1.4, 2.72))
+    ax.text(11.7, 4.4, "Airflow DAG\nfedshield_eda\n20 tasks, stops at the\nfirst failing gate,\nat most 2 sections\nat a time (pool)", fontsize=7.2, va="center", linespacing=1.3)
+    ax.set_title("Automated EDA pipeline (Airflow)", loc="left", fontsize=10)
+    save(fig, "fig_eda_dag.png")
+
+
+def copy_eda_charts():
+    import shutil
+    for src, dst in (("usd_amount_hist.png", "fig_eda_amounts.png"), ("degree_distribution.png", "fig_eda_degree.png")):
+        shutil.copy(EDA / src, OUT / dst)
+        print("copied", OUT / dst)
+
+
 if __name__ == "__main__":
     fig_time()
     fig_prepared()
@@ -206,3 +234,5 @@ if __name__ == "__main__":
     fig_pipeline()
     fig_architecture()
     fig_dataflow()
+    fig_eda_dag()
+    copy_eda_charts()
