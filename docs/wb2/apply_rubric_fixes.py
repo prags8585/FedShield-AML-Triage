@@ -1,4 +1,4 @@
-"""Apply the rubric fixes to the team-edited Workbook 2 (docs/wb2/Workbook2_Team5_v2.docx) and write ..._v3.docx.
+"""Apply the rubric fixes to the team-edited Workbook 2 (docs/wb2/Workbook2_Team5_v2.docx) and write ..._v4.docx.
 
 Edits the .docx XML directly so every edit the team made stays untouched. Adds:
   3.2  more raw samples (other row kinds) and the six lines of the first scheme
@@ -26,7 +26,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "Workbook2_Team5_v2.docx"
-DST = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "Workbook2_Team5_v3.docx"
+DST = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "Workbook2_Team5_v4.docx"
 FIG = HERE / "figures"
 ROOT = HERE.parents[1]
 
@@ -203,7 +203,7 @@ sub("merges the findings, runs the verification, and renders the notebook.",
 sub("succeeded on all 20 tasks, and the pipeline report records",
     "ran 22 of the 23 tasks in about three minutes and all succeeded (the optional rebuild task is skipped by default), and the pipeline report records")
 sub("Yes. Figures 1 to 12: scripts/make_wb2_figures.py",
-    "Yes. Figures 1 to 3, 6 to 8, 11, 13 and 14: scripts/make_wb2_figures.py; Figures 4 and 5 are unchanged copies of the charts written by scripts/run_eda.py; Figures 9, 10 and 12 are lab-PC screenshots whose commands are in their captions")
+    "Yes. Figures 1 to 3, 6 to 8, 11, 13 and 14: scripts/make_wb2_figures.py; Figures 4 and 5 are unchanged copies of the charts written by scripts/run_eda.py; Figures 9, 10 and 12 are lab-PC screenshots whose commands are in their captions; Figures 15 to 18 are screenshots of the Airflow web interface (localhost:8080)")
 
 # Table 1: new step "Load the warehouse"
 new_row = clone_row("Verify and describe", ["6", "Load the warehouse", "scripts/build_warehouse.py (Airflow: load_warehouse)",
@@ -225,7 +225,7 @@ print("is_laundering header cells:", x.count(">is_laundering</w:t>"))
 x = x.replace(">is_laundering</w:t>", ">laundering</w:t>")
 
 # ------------------------------------------------------------------ 2. gap register: new row for 4.5, checklist wording
-gap_new = clone_row("Scope", ["4.5", "Good", "The warehouse is a single-file DuckDB database, not a server warehouse, and the Airflow web interface is not captured (the run record comes from the run log). The live demonstration still has to be rehearsed.", "Karthik Pragada (298-37)", "to be agreed"])
+gap_new = clone_row("Scope", ["4.5", "Good", "The warehouse is a single-file DuckDB database, not a server warehouse, and Airflow runs on SQLite with the sequential executor (its interface warns that this is for development only). The live demonstration still has to be rehearsed.", "Karthik Pragada (298-37)", "to be agreed"])
 gap_anchor = [r for r in re.findall(r"<w:tr>.*?</w:tr>", x, flags=re.S) if "GIN is one seed and 25 epochs" in ptext(r)][0]
 x = x.replace(gap_anchor, gap_anchor + gap_new, 1)
 
@@ -332,6 +332,26 @@ monitor = table(
      ["Rebuild comparison", "rebuild_compare (optional)", "a build that is not byte-identical", "the run stops"],
      ["Run report", "report, pipeline_report.json", "any failed check, chart or hard build check", "the run fails and the report names the failure"]],
     [1900, 2300, 3260, 1900], size=15)
+SS = ROOT.parent / "ss"
+
+
+def prep_airflow():
+    """Crop/resize the four Airflow screenshots (taken by the team in the browser) into docs/wb2/figures."""
+    specs = [("airflow-1-dag.png", "airflow_1_dags.png"), ("airflow-2-grid.png", "airflow_2_grid.png"),
+             ("airflow-3-graph.png", "airflow_3_graph.png"), ("airflow-4-log.png", "airflow_4_log.png")]
+    for src, dst in specs:
+        im = Image.open(SS / src).convert("RGB")
+        if src.startswith("airflow-1"):                       # drop the two "development only" banners above the DAG list
+            top, bottom = im.crop((0, 0, im.width, 205)), im.crop((0, 470, im.width, im.height))
+            im2 = Image.new("RGB", (im.width, top.height + bottom.height), "white")
+            im2.paste(top, (0, 0))
+            im2.paste(bottom, (0, top.height))
+            im = im2
+        im = im.resize((2000, round(im.height * 2000 / im.width)), Image.LANCZOS)
+        im.save(FIG / dst, optimize=True)
+
+
+prep_airflow()
 dag_rows = json.load(open(os.environ.get("DAG_ROWS", "/dev/null"))) if os.environ.get("DAG_ROWS") else []
 dag_table_rows = [[t, "success", f"{d:.0f}"] for t, d in dag_rows]
 dagrun = table(["Task", "State", "Seconds"], dag_table_rows + [["rebuild_compare", "skipped (optional)", "-"]], [4600, 2800, 1960], size=15)
@@ -354,13 +374,17 @@ demo = (
     + heading(3, "Monitoring and management")
     + para("Nothing in the pipeline is checked by eye. Table [[T:monitor]] lists each control, what it catches and what happens on a failure. Management is by configuration and version: the dataset is versioned (hi-medium-v1) with a manifest of SHA-256 values, the build is driven by a YAML configuration and a fixed seed, DAG parameters select the dataset, the version and whether to rebuild, an Airflow pool limits the memory-heavy tasks to two at a time, and every run leaves logs and a one-page report (`pipeline_report.json`). The DAG can be put on a schedule, for example weekly, by changing one setting.", keep_next=True)
     + monitor + caption("Table [[T:monitor]]. Monitoring controls of the pipeline.")
-    + para("Table [[T:dagrun]] is the record of the latest complete run (`airflow dags test fedshield_eda`, November 11, 2026): 22 of the 23 tasks ran, all succeeded, and the whole pipeline took about three minutes with the datasets already built. The Airflow web interface (graph view and task logs) shows the same states; it is not captured in this workbook, and the durations below come from the run log.", keep_next=True)
+    + para("Table [[T:dagrun]] is the record of a complete run (`airflow dags test fedshield_eda`, November 11, 2026): 22 of the 23 tasks ran, all succeeded, and the whole pipeline took about three minutes with the datasets already built; its durations come from the run log. A second complete run, triggered through the Airflow scheduler on November 12, 2026 (02:38 UTC, about 3 min 47 s, all 22 tasks succeeded), is shown in the Airflow web interface in Figures [[F:af_dags]] to [[F:af_log]].", keep_next=True)
     + dagrun + caption("Table [[T:dagrun]]. Run record of the DAG fedshield_eda (task states and durations from the Airflow run log). The task `build_interim` rebuilds the interim dataset from the raw files.")
+    + add_image(FIG / "airflow_1_dags.png", 6.3, "Figure [[F:af_dags]]. Airflow DAG list: fedshield_eda with 3 successful runs; in the latest run 22 tasks succeeded (green) and 1 was skipped (pink). Source: screenshot of the Airflow web interface, localhost:8080.", "image15.png")
+    + add_image(FIG / "airflow_2_grid.png", 6.3, "Figure [[F:af_grid]]. Airflow grid view: one row per task and one column per run. All 3 runs succeeded; rebuild_compare is skipped by design. The details panel shows 23 tasks and a shortest run of 3 min 46 s. Source: screenshot, localhost:8080.", "image16.png")
+    + add_image(FIG / "airflow_3_graph.png", 6.3, "Figure [[F:af_graph]]. Airflow graph view of the latest run: the tasks in dependency order, all green except rebuild_compare (pink, skipped because the optional rebuild is off). Source: screenshot, localhost:8080.", "image17.png")
+    + add_image(FIG / "airflow_4_log.png", 6.3, "Figure [[F:af_log]]. Airflow task log of check_raw_files: the three raw files are checked against the manifest (\"OK\", sizes in bytes, \"raw files match the manifest\") and the task ends with return code 0. Source: screenshot, localhost:8080.", "image18.png")
     + heading(3, "How to run the demonstration")
     + para("1. `source airflow/env.sh && airflow dags test fedshield_eda 2026-11-11` runs the whole pipeline once and prints every task.")
     + para("2. `python scripts/build_warehouse.py` loads only the warehouse and prints the audit of each table.")
     + para("3. `python scripts/warehouse_demo.py` runs the seven queries of Table [[T:wh_queries]].")
-    + para("4. `airflow standalone` opens the web interface at localhost:8080 for the graph view and the logs of each task.")
+    + para("4. `airflow standalone` opens the web interface at localhost:8080 for the grid view, the graph view and the logs of each task (Figures [[F:af_dags]] to [[F:af_log]]).")
 )
 anchor = [p for p in paragraphs(x) if ptext(p).startswith("Figure 12. Final status")][0]
 x = x.replace(anchor, anchor + demo, 1)
@@ -404,6 +428,8 @@ def renum(m):
 
 
 x = ref_re.sub(renum, x)
+# plural forms ("Figures [[F:a]] to [[F:b]]"): replace the bare placeholders
+x = re.sub(r"\[\[([TF]):\w+\]\]", lambda m: str(newnum["Table" if m.group(1) == "T" else "Figure"][m.group(0)]), x)
 left = re.findall(r"\[\[[TF]:\w+\]\]", x)
 assert not left, left
 
