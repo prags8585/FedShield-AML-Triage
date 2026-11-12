@@ -137,7 +137,7 @@ def arrow(ax, a, b, color=MUTED, style="-|>", rad=0.0):
 def canvas(w, h, figsize):
     fig, ax = plt.subplots(figsize=figsize)
     ax.set_xlim(0, w)
-    ax.set_ylim(0, h)
+    ax.set_ylim(-0.3, h)
     ax.axis("off")
     return fig, ax
 
@@ -164,7 +164,7 @@ def fig_pipeline():
 def fig_architecture():
     fig, ax = canvas(14, 10.0, (7.4, 5.2))
     rows = [(7.8, "Source control and sharing", [("GitHub (private)\ncode, configs, manifests,\nresults tables", 0.2, 4.4), ("GitHub Releases\nfrozen Parquet, raw gz,\nGIN input file", 4.8, 4.4), ("Linear\nissues, cycles,\nblocking relations", 9.4, 4.3)], "ops"),
-            (5.9, "Data engineering", [("DuckDB + Parquet\nbuild_v1.py, run_eda.py", 0.2, 4.4), ("Airflow DAG fedshield_eda\n20 tasks, gates, verify_eda.py", 4.8, 4.4), ("Notebook + HTML\n18 charts", 9.4, 4.3)], "proc"),
+            (5.9, "Data engineering", [("DuckDB warehouse + Parquet\nbuild_v1.py, build_warehouse.py", 0.2, 4.4), ("Airflow DAG fedshield_eda\n23 tasks, gates, verify_eda.py", 4.8, 4.4), ("Notebook + HTML\n18 charts", 9.4, 4.3)], "proc"),
             (4.0, "Model development and execution", [("Lab PC: RTX 5090 32 GB, 64 GB RAM\nWindows 11, PyTorch 2.7 (CUDA 12.8),\nPyG 2.6.1", 0.2, 6.6), ("Developer laptops\nunit tests (20), small samples", 7.0, 3.6), ("Runner scripts\nrun_gin.py, run_seeds.py,\nfast_main.py", 10.8, 3.0)], "model"),
             (2.1, "Evaluation", [("Six metrics: case AUPRC, minority F1, precision@budget,\nrecall, calibration (ECE), latency; 5 seeds, 95% CI", 0.2, 8.4), ("train.log, metrics.json,\ncheckpoints", 8.8, 5.0)], "model"),
             (0.2, "Planned (DATA 298B)", [("Federated server and clients\nFedAvg / FedProx", 0.2, 4.4), ("Analyst triage dashboard\n(Streamlit)", 4.8, 4.4), ("Four proposed models", 9.4, 4.3)], "data")]
@@ -202,22 +202,62 @@ def fig_dataflow():
 
 def fig_eda_dag():
     fig, ax = canvas(14, 6.0, (7.4, 3.6))
-    r1 = [(0.1, "check_raw_files", "SHA-256 of the\n3 raw files", "ops"), (3.0, "build_interim,\nensure_frozen_dataset", "clean to Parquet;\nfetch and verify\nhi-medium-v1", "proc"),
-          (5.9, "eda_sections x 11", "integrity, quality, labels,\nleakage, entities, branches,\nregions, graph, amounts,\ntemporal, scenarios", "proc"), (8.8, "merge_findings", "one findings.json", "data")]
-    r2 = [(0.1, "verify_eda", "96 independent checks\nfrom the raw files\n(gate)", "model"), (3.0, "choose_rebuild", "optional: rebuild and\ncompare checksums\n(rebuild_compare)", "ops"),
-          (5.9, "render_notebook", "18-chart notebook\n+ HTML, 0 errors", "data"), (8.8, "report", "pipeline_report.json", "ops")]
+    r1 = [(0.1, "check_raw_files", "SHA-256 of the\n3 raw files", "ops"), (2.85, "build_interim,\nensure_frozen_dataset", "clean to Parquet;\nfetch and verify\nhi-medium-v1", "proc"),
+          (5.6, "eda_sections x 11", "integrity, quality, labels,\nleakage, entities, branches,\nregions, graph, amounts,\ntemporal, scenarios", "proc"),
+          (8.35, "merge_findings", "one findings.json", "data"), (11.1, "verify_eda", "96 independent checks\nfrom the raw files\n(gate)", "model")]
+    r2 = [(0.1, "load_warehouse", "DuckDB tables;\nchecksum and row-count\naudit (gate)", "model"), (2.85, "warehouse_checks", "7 demo queries,\nincluding an integrity\nquery that must be 0", "data"),
+          (5.6, "choose_rebuild", "optional: rebuild and\ncompare checksums\n(rebuild_compare)", "ops"), (8.35, "render_notebook", "18-chart notebook\n+ HTML, 0 errors", "data"),
+          (11.1, "report", "pipeline_report.json", "ops")]
     for row, y in ((r1, 3.3), (r2, 0.5)):
         for x, title, body, kind in row:
-            box(ax, x, y, 2.6, 2.2, "", kind)
-            ax.text(x + 1.3, y + 1.7, title, ha="center", va="center", fontsize=6.4 if "ensure" in title else 7.3, fontweight="bold")
-            ax.text(x + 1.3, y + 0.75, body, ha="center", va="center", fontsize=6.0, linespacing=1.25)
-        for i in range(3):
-            arrow(ax, (row[i][0] + 2.62, y + 1.1), (row[i + 1][0] - 0.02, y + 1.1))
-    ax.plot([10.1, 10.1, 1.4, 1.4], [3.3, 2.9, 2.9, 2.72], color=MUTED, lw=1.1)
-    arrow(ax, (1.4, 2.9), (1.4, 2.72))
-    ax.text(11.7, 4.4, "Airflow DAG\nfedshield_eda\n20 tasks, stops at the\nfirst failing gate,\nat most 2 sections\nat a time (pool)", fontsize=7.2, va="center", linespacing=1.3)
-    ax.set_title("Automated EDA pipeline (Airflow)", loc="left", fontsize=10)
+            box(ax, x, y, 2.5, 2.2, "", kind)
+            ax.text(x + 1.25, y + 1.7, title, ha="center", va="center", fontsize=5.8 if "ensure" in title else 7.0, fontweight="bold")
+            ax.text(x + 1.25, y + 0.75, body, ha="center", va="center", fontsize=5.8, linespacing=1.25)
+        for i in range(len(row) - 1):
+            arrow(ax, (row[i][0] + 2.52, y + 1.1), (row[i + 1][0] - 0.02, y + 1.1))
+    ax.plot([12.35, 12.35, 1.35, 1.35], [3.3, 2.9, 2.9, 2.72], color=MUTED, lw=1.1)
+    arrow(ax, (1.35, 2.9), (1.35, 2.72))
+    ax.set_title("Automated pipeline: Airflow DAG fedshield_eda (23 tasks, stops at the first failing gate)", loc="left", fontsize=9.5)
     save(fig, "fig_eda_dag.png")
+
+
+def fig_pipeline_demo():
+    fig, ax = canvas(14, 7.0, (7.4, 3.8))
+    cols = [(0.1, "Source", "IBM AML-Data\n3 immutable files\n3.18 GB", "data"), (2.9, "Ingestion", "check_raw_files\nSHA-256 + size gate\nfetch_data.py\n(release download)", "ops"),
+            (5.7, "Transformation", "build_data.py\nbuild_v1.py\nclean, link schemes,\nclients, tokens,\ncases, splits", "proc"),
+            (8.5, "Data warehouse", "DuckDB file\nfedshield.duckdb\n6 tables, 3 views\n+ etl_audit", "model"), (11.3, "Consumers", "EDA + notebook\nGIN input file\nfederated models\nanalyst dashboard", "data")]
+    for x, title, body, kind in cols:
+        ax.text(x + 1.3, 6.55, title, ha="center", fontsize=8, fontweight="bold")
+        box(ax, x, 3.3, 2.6, 2.9, body, kind, fs=7)
+    for i in range(4):
+        arrow(ax, (cols[i][0] + 2.62, 4.75), (cols[i + 1][0] - 0.02, 4.75))
+    box(ax, 0.1, 0.2, 13.8, 2.5, "", "ops")
+    ax.text(7.0, 2.35, "Monitoring and management", ha="center", fontsize=8.5, fontweight="bold")
+    ax.text(7.0, 1.25, "Airflow DAG: ordered tasks, gates, run states and logs        verify_eda: 96 checks recomputed from the raw files\n"
+            "etl_audit table: file, SHA-256, rows expected and loaded, time, commit        pipeline_report.json: one-page run summary\n"
+            "manifests with SHA-256 + configs (YAML) + versioned release hi-medium-v1        rebuild_compare: rebuild must be byte-identical", ha="center", va="center", fontsize=6.4, linespacing=1.7)
+    for x in (4.2, 7.0, 9.8):
+        arrow(ax, (x, 3.28), (x, 2.72), style="<|-|>")
+    ax.set_title("Data pipeline from source to the data warehouse, with monitoring", loc="left", fontsize=10)
+    save(fig, "fig_pipeline_demo.png")
+
+
+def fig_warehouse():
+    fig, ax = canvas(14, 7.6, (7.4, 4.0))
+    box(ax, 4.9, 2.9, 4.2, 2.7, "fact_transaction\n31,898,238 rows\n\ntxn_id, timestamp, sender_tok, receiver_tok,\nsender_aid, receiver_aid, from_bank_idx,\namount, currency, payment_format,\nis_laundering, from/to_client, cross_client,\nscenario_id, label_kind, split, period", "model", fs=6.6, bold=False)
+    box(ax, 0.1, 5.0, 3.6, 2.1, "dim_account\n2,087,786 rows\n\naccount_aid, bank_id, account_number,\nentity_id, account_tok, client_id", "data", fs=6.4)
+    box(ax, 0.1, 2.3, 3.6, 2.1, "dim_bank_client\n122,333 rows\n\nbank_idx, bank_id, bank_name,\nregion, client_id, client_name", "data", fs=6.4)
+    box(ax, 0.1, 0.0, 3.6, 1.7, "dim_scheme\n2,756 rows\n\nscenario_id, type, n_txn, t0, t1,\ngroup_id, split, structuring_like", "data", fs=6.4)
+    box(ax, 10.3, 5.0, 3.6, 2.1, "bridge_case_transaction\n1,876,432 rows\n\ncase_id, txn_id", "proc", fs=6.6)
+    box(ax, 10.3, 2.3, 3.6, 2.1, "fact_case\n274,821 rows\n\ncase_id, label, split, scenario_type,\nn_txn, duration_h, n_clients", "proc", fs=6.4)
+    box(ax, 5.2, 0.0, 3.6, 1.9, "etl_audit (monitoring)\n6 rows\n\ntable, source SHA-256, rows expected,\nrows loaded, match, time, commit", "ops", fs=6.4)
+    for a, b in (((3.72, 6.0), (4.88, 5.1)), ((3.72, 3.3), (4.88, 3.9)), ((3.72, 0.9), (4.88, 3.1)), ((10.28, 6.0), (9.12, 5.2)), ((12.1, 4.98), (12.1, 4.42))):
+        arrow(ax, a, b, style="<|-|>")
+    ax.text(3.9, 6.0, "aid", fontsize=6.5, color=MUTED); ax.text(3.85, 2.85, "bank_idx", fontsize=6.5, color=MUTED); ax.text(3.9, 1.7, "scenario_id", fontsize=6.5, color=MUTED)
+    ax.text(9.2, 5.6, "txn_id", fontsize=6.5, color=MUTED); ax.text(12.2, 4.6, "case_id", fontsize=6.5, color=MUTED)
+    ax.text(0.1, 7.45, "Views: v_split_summary, v_client_summary, v_scheme_type_summary", fontsize=6.8, color=MUTED)
+    ax.set_title("Warehouse schema (DuckDB, star-style)", loc="left", fontsize=10, pad=8)
+    save(fig, "fig_warehouse.png")
 
 
 def copy_eda_charts():
@@ -235,4 +275,6 @@ if __name__ == "__main__":
     fig_architecture()
     fig_dataflow()
     fig_eda_dag()
+    fig_pipeline_demo()
+    fig_warehouse()
     copy_eda_charts()

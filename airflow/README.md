@@ -7,9 +7,9 @@ checks, and **stops at the first failing gate**.
 ```
 check_raw_files ─┬─ build_interim ────┐
                  └─ ensure_frozen ────┤
-                                      ├─► 11 EDA sections ─► merge_findings ─► verify_eda
-                                      │                                             │
-    report ◄─ render_notebook ◄─ (rebuild_compare | skip_rebuild) ◄─ choose_rebuild ◄┘
+                                      ├─► 11 EDA sections ─► merge_findings ─► verify_eda ─► load_warehouse ─► warehouse_checks
+                                      │                                                                              │
+    report ◄─ render_notebook ◄─ (rebuild_compare | skip_rebuild) ◄─ choose_rebuild ◄──────────────────────────────────┘
 ```
 
 | Task | What it does | Gate (fails the run if...) |
@@ -20,6 +20,8 @@ check_raw_files ─┬─ build_interim ────┐
 | `eda_sections.*` | the 11 EDA sections (integrity, quality, labels, leakage, entities, branches, regions, graph, amounts, temporal, scenarios), at most 2 at a time | a section errors |
 | `merge_findings` | combine the section outputs into `findings.json` | - |
 | `verify_eda` | recompute 96 key numbers **from the raw files** with separate code and compare | any number differs |
+| `load_warehouse` | load the verified frozen dataset into the DuckDB warehouse (`data/warehouse/fedshield.duckdb`: 6 tables, 3 views, audit table) | a source checksum or row count differs from the manifest |
+| `warehouse_checks` | run the 7 demonstration queries (`scripts/warehouse_demo.py`) | the integrity query (transfers in cases of two splits) is not 0 |
 | `choose_rebuild` / `rebuild_compare` | optional: rebuild the frozen dataset and compare checksums (~15 min) | the rebuild is not byte-identical |
 | `render_notebook` | build and execute the 18-chart walkthrough notebook and its HTML copy | any cell errors, or a chart is missing |
 | `report` | one-page summary in `results/eda/HI-Medium/pipeline_report.json` | verification or build checks failed |

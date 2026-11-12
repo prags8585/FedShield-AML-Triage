@@ -4,9 +4,12 @@ Automates the whole exploratory analysis of the AMLworld dataset, end to end, an
 
     check_raw_files ─┬─ build_interim ────┐
                      └─ ensure_frozen ────┤
-                                          ├─► 11 EDA sections (parallel) ─► merge_findings ─► verify_eda
-                                          │                                                       │
-        report ◄─ render_notebook ◄─ (rebuild_compare | skip_rebuild) ◄─ choose_rebuild ◄─────────┘
+                                          ├─► 11 EDA sections (parallel) ─► merge_findings ─► verify_eda ─► load_warehouse ─► warehouse_checks
+                                          │                                                                                        │
+        report ◄─ render_notebook ◄─ (rebuild_compare | skip_rebuild) ◄─ choose_rebuild ◄──────────────────────────────────────────┘
+
+* `load_warehouse` loads the verified frozen dataset into the DuckDB warehouse (data/warehouse/fedshield.duckdb) and fails on any checksum or row-count mismatch
+* `warehouse_checks` runs the demonstration queries (scripts/warehouse_demo.py) against the warehouse, including an integrity query that must return 0
 
 * every step is an existing, individually runnable script in `scripts/`; the DAG only orders them and enforces the gates
 * `verify_eda` recomputes the key numbers from the RAW files with separate code and fails the run on any mismatch
@@ -67,6 +70,8 @@ with DAG(
 
     merge = BashOperator(task_id="merge_findings", bash_command=sh(f"scripts/run_eda.py --dataset {DS} --merge-only"))
     verify = BashOperator(task_id="verify_eda", bash_command=sh(f"scripts/verify_eda.py --dataset {DS}"))
+    load_wh = BashOperator(task_id="load_warehouse", bash_command=sh("scripts/build_warehouse.py --version {{ params.version }}"))
+    wh_checks = BashOperator(task_id="warehouse_checks", bash_command=sh("scripts/warehouse_demo.py"))
     branch = BranchPythonOperator(task_id="choose_rebuild", python_callable=choose_rebuild)
     rebuild = BashOperator(task_id="rebuild_compare", bash_command=sh(f"scripts/pipeline_checks.py rebuild-compare --dataset {DS}"),
                            execution_timeout=timedelta(hours=2))
@@ -75,4 +80,4 @@ with DAG(
     report = BashOperator(task_id="report", bash_command=sh(f"scripts/pipeline_checks.py report --dataset {DS}"))
 
     check_raw >> [build_interim, ensure_frozen] >> eda
-    eda >> merge >> verify >> branch >> [rebuild, skip] >> notebook >> report
+    eda >> merge >> verify >> load_wh >> wh_checks >> branch >> [rebuild, skip] >> notebook >> report
