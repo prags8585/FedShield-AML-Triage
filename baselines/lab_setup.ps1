@@ -25,7 +25,7 @@ Run $Py @("-m", "pip", "install", "--upgrade", "pip")
 Run $Py @("-m", "pip", "install", "torch==$Torch", "--index-url", "https://download.pytorch.org/whl/$Cuda")
 Run $Py @("-m", "pip", "install", "torch_geometric==2.6.1")
 Run $Py @("-m", "pip", "install", "pyg_lib", "torch_scatter", "torch_sparse", "-f", "https://data.pyg.org/whl/torch-$TorchPyg+$Cuda.html")
-Run $Py @("-m", "pip", "install", "pandas", "numpy", "scikit-learn", "tqdm", "wandb", "munch", "pyyaml", "psutil", "tabulate")
+Run $Py @("-m", "pip", "install", "pandas", "numpy", "scikit-learn", "tqdm", "wandb", "munch", "pyyaml", "psutil", "tabulate", "notebook", "matplotlib")
 Run $Py @("-m", "pip", "install", "-e", $Root)
 Run $Py @((Join-Path $Root "baselines\smoke_test.py"))
 Write-Host "environment ready: $Py"

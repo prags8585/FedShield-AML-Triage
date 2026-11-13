@@ -71,7 +71,7 @@ switch ($Stage) {
         New-Item -ItemType Directory -Force -Path $Out | Out-Null
         $argList = @("baselines\run_seeds.py", "--data-dir", $Data, "--seeds") + ($Seeds | ForEach-Object { "$_" }) + @("--parallel", "$Parallel", "--epochs", "$Epochs", "--out-root", $Out, "--sampler-workers", "$SamplerWorkers", "--eval-workers", "$EvalWorkers")
         if ($GpuFraction -gt 0) { $argList += @("--gpu-fraction", "$GpuFraction") }
-        $p = Start-Process -FilePath $Py -ArgumentList $argList -WorkingDirectory $Root -WindowStyle Minimized -PassThru `
+        $p = Start-Process -FilePath $Py -ArgumentList $argList -WorkingDirectory $Root -WindowStyle Hidden -PassThru `
             -RedirectStandardOutput (Join-Path $Out "full.out") -RedirectStandardError (Join-Path $Out "full.err")
         $p.Id | Out-File -Encoding ascii (Join-Path $Out "full.pid")
         Write-Host "started seeds $($Seeds -join ',') ($Parallel at a time), pid $($p.Id). Do NOT sign out (locking the screen is fine)."
