@@ -16,8 +16,10 @@ Run "nvidia-smi" @("--query-gpu=name,memory.total,driver_version", "--format=csv
 
 $Venv = Join-Path $Root ".venv-gpu"
 if (-not (Test-Path $Venv)) {
-    if (Get-Command py -ErrorAction SilentlyContinue) { Run "py" @("-3.11", "-m", "venv", $Venv) }
-    else { Run "python" @("-m", "venv", $Venv) }
+    # `python` first: with Microsoft Store Python the `py` launcher can be denied access to the Store install ("Access is denied").
+    try { & python -m venv $Venv } catch { Write-Host "python -m venv failed: $_" }
+    if (-not (Test-Path (Join-Path $Venv "Scripts\python.exe")) -and (Get-Command py -ErrorAction SilentlyContinue)) { & py -3 -m venv $Venv }
+    if (-not (Test-Path (Join-Path $Venv "Scripts\python.exe"))) { throw "could not create the virtual environment (is Python 3.10-3.12 installed for this user?)" }
 }
 $Py = Join-Path $Venv "Scripts\python.exe"
 Run $Py @("--version")
