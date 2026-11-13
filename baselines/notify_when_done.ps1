@@ -2,14 +2,14 @@
 #   powershell -ExecutionPolicy Bypass -File baselines\notify_when_done.ps1 -Topic <your-secret-topic>            # watch run "gin_100ep"
 #   powershell -ExecutionPolicy Bypass -File baselines\notify_when_done.ps1 -Topic <your-secret-topic> -Test     # send one test message and exit
 # On your phone: install the free "ntfy" app, tap +, and subscribe to the SAME topic name.
-# Messages sent: a progress line every 10 epochs, one when the run finishes, one if the training process disappears before the end.
+# Messages sent: a progress line every 3 epochs (change with -ProgressEvery), one when the run finishes, one if the training process disappears before the end.
 # Only these status lines (epoch numbers and F1 values) leave the PC. The topic name is the only "password": keep it long and private.
 # This script only reads files; it never touches the training. Closing its window just stops the alerts.
 param(
     [Parameter(Mandatory = $true)][string]$Topic,
     [string]$RunName = "gin_100ep",
     [int]$CheckSeconds = 300,
-    [int]$ProgressEvery = 10,
+    [int]$ProgressEvery = 3,
     [switch]$Test
 )
 $ErrorActionPreference = "Continue"
