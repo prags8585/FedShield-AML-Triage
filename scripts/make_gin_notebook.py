@@ -286,7 +286,32 @@ report.plt.close(fig)
 """)
 
 md("""
-## 9. The code behind the charts
+## 9. Second seed (started automatically)
+`baselines/chain_seed.py` waits for seed 1 to end and then starts seed 2 with the same settings in `results/runs/{run}/seed_2/` (seed 1 is never touched).
+This section compares the seeds that exist. The paper reports a mean over 5 seeds; with two seeds the spread is only a rough indication.
+""".replace("{run}", "gin_100ep"))
+code("""
+rows, runs = [], {}
+for d in sorted(OUT_ROOT.glob("seed_*")):
+    ep = report.epochs_from_log(d)
+    runs[f"seed {d.name[5:]}"] = ep
+    ob = official_best(ep)
+    rows.append({"seed": int(d.name[5:]), "epochs completed": len(ep), "selected epoch": None if ob is None else ob[0] + 1,
+                 "validation F1 %": None if ob is None else round(100 * ob[1], 2), "test F1 %": None if ob is None else round(100 * ob[2], 2)})
+display(pd.DataFrame(rows).set_index("seed"))
+done = [r["test F1 %"] for r in rows if r["epochs completed"] >= EPOCHS]
+if len(done) >= 2:
+    import numpy as np
+    display(Markdown(f"Over {len(done)} finished seeds: mean test F1 **{np.mean(done):.2f} %**, sample standard deviation {np.std(done, ddof=1):.2f}. "
+                     f"Published: {TARGET_MEAN} ± {TARGET_STD} % (5 seeds)."))
+if len(runs) >= 2:
+    fig = report.compare_figure(runs, title="Seeds compared")
+    display(fig)
+    report.plt.close(fig)
+""")
+
+md("""
+## 10. The code behind the charts
 Charts and tables are computed from `train.log` only; this is the function that draws the learning curve.
 """)
 code("""
@@ -295,7 +320,7 @@ print(inspect.getsource(report.curve_figure))
 """)
 
 md("""
-## 10. Back up the results
+## 11. Back up the results
 Zips the run folder (log, metrics, settings, checkpoint; a few MB) so it can be uploaded to Drive or GitHub.
 The checkpoint is saved whenever validation F1 improves, so training could later be continued from it.
 """)

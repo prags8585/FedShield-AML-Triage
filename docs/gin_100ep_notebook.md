@@ -42,3 +42,11 @@ so 100 epochs would take about 27 hours; more evaluation workers should help. Ex
 - Run the last cell (zip of the run folder), **File -> Download -> .ipynb** (keeps all outputs) and upload the zip to Drive. Everything the notebook shows is also in `results/runs/gin_100ep/seed_1/train.log`.
 - To stop the run on purpose: uncomment and run `stop_run()` at the end of the notebook.
 - Delete your Desktop folder, sign out of GitHub / Colab / Drive in the browser, lock the PC (Win+L).
+
+## A second seed, started automatically (unattended weekend)
+`baselines/chain_seed.py` waits for seed 1 to end (finished, or its process gone), then starts seed 2 in `results/runs/gin_100ep/seed_2/` with the same settings
+(sampling workers copied from seed 1). Seed 1's files are never touched. It also sends the phone alerts for seed 2 (every 3 epochs, finish, stop).
+Check first (changes nothing): `.venv-gpu\Scripts\python.exe baselines\chain_seed.py --seed 2 --dry-run`
+Start (hidden, returns at once): `.venv-gpu\Scripts\python.exe baselines\chain_seed.py --seed 2 --topic <topic> --detach`
+Its log: `results\runs\gin_100ep\chain_seed2.log`. A restart or sign-out of the PC stops everything, the chain included.
+Seed 2 needs about 33 hours at 20 min per epoch. After both seeds: `lab_run.ps1 -Stage aggregate -RunName gin_100ep` and section 9 of the notebook compare them.
