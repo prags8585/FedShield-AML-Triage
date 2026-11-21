@@ -75,6 +75,7 @@ CORES = os.cpu_count() or 8
 SAMPLER_WORKERS = int(os.environ.get("FEDSHIELD_NB_SAMPLER", max(4, min(12, CORES * 3 // 8))))    # training loader
 EVAL_WORKERS = int(os.environ.get("FEDSHIELD_NB_EVAL", max(2, min(10, CORES // 3))))              # validation / test loaders (about half of every epoch)
 TOPIC = os.environ.get("FEDSHIELD_NB_TOPIC", "")      # optional phone alerts via ntfy.sh: put your secret topic name between the quotes, e.g. TOPIC = "fedshield-abc123"
+ALERT_EVERY = 10                                       # phone alert every this many epochs (plus one per finished seed)
 POLL_SECONDS = int(os.environ.get("FEDSHIELD_NB_POLL", 300))                                       # refresh period of the live view
 FORCE_RESTART = False                                  # True: archive seeds that were interrupted and start them again
 
@@ -204,7 +205,7 @@ def launch():
     print(f"started at {datetime.now():%Y-%m-%d %H:%M:%S}, pid {proc.pid}, seeds {todo} one after another")
     print("command:", " ".join(cmd))
     if TOPIC:
-        w = spawn([sys.executable, str(REPO / "baselines" / "notify_seeds.py"), "--out-root", str(OUT_ROOT), "--seeds", *map(str, SEEDS), "--topic", TOPIC],
+        w = spawn([sys.executable, str(REPO / "baselines" / "notify_seeds.py"), "--out-root", str(OUT_ROOT), "--seeds", *map(str, SEEDS), "--topic", TOPIC, "--progress-every", str(ALERT_EVERY)],
                   OUT_ROOT / "notify_seeds.log")
         print("phone alerts started, pid", w.pid)
 
