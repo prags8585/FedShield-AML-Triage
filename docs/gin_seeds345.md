@@ -4,7 +4,7 @@
 evidence table (log checksums, exit codes, GPU, checkpoints) in one file. Seeds 1 and 2 (earlier run) are loaded from `results/baselines/gin_100ep_2seeds/` for the 5-seed table.
 The training is a hidden background process (`baselines/run_seeds.py`); the notebook only starts and watches it. Optional phone alerts: `baselines/notify_seeds.py` (ntfy.sh).
 
-**Time.** About 36 hours per seed at the earlier speed (21.8 min per epoch), so three seeds need about 110 hours. With 3 days (72 hours) minus the setup, expect **seed 3 to finish and seed 4 to be close or just short**; seed 5 will not finish unless the machine stays available. Seeds that finish are valid results; report the number of finished seeds.
+**Time.** About 36 hours per seed at the earlier speed (21.8 min per epoch), so three seeds need about 110 hours (4.6 days). With the machine for a week (168 hours) all three fit, with roughly two days to spare for setup and delays. If the machine is only available for part of that, seeds that finish are valid results; report the number of finished seeds.
 The notebook uses more sampling workers than before (12 train / 10 validation+test for 32 cores, earlier 10 / 6) to try to shorten the epochs; check the first epochs' time in the status table (earlier: 21.8 min) and tell us if it is slower.
 
 ## Set up the new profile (about 40 minutes; nothing from the old profile is reused)
@@ -27,4 +27,4 @@ Lab rules: work only in a folder with your name on the Desktop, no USB drives, d
 
 ## Before you leave
 Run the last cell (zip of the run folder), **File -> Download -> .ipynb**, upload both to Drive. Delete your Desktop folder, sign out of GitHub / Colab / Drive in the browser, lock the PC.
-Because the old profile is deleted every 7 days, **upload a zip at least once a day** (`lab_run.ps1 -Stage pack -RunName gin_100ep_seeds345` also makes `gin_100ep_seeds345.zip`).
+Because a profile is deleted after 7 days, **upload a zip at least once a day** (the notebook's last cell makes `gin_100ep_seeds345_results.zip`).
