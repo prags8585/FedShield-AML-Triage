@@ -147,3 +147,31 @@ def results_markdown(name, epochs, extra=None):
         lines.append(f"| {r['rule']} | {r['epoch']} | {r['validation F1 %']} | {r['test F1 %']} |")
     lines += ["", f"Published target (GIN, AML Medium HI, 100 epochs, 5 seeds): {TARGET_MEAN} ± {TARGET_STD} % test minority-class F1."]
     return "\n".join(lines)
+
+
+def seed_dots_figure(points, target=TARGET_MEAN, std=TARGET_STD, tail=20, title="Seeds against the published value"):
+    """One dot per seed. points: {seed: (test F1 % at the validation-selected epoch, mean test F1 % of the last `tail` epochs)}.
+    The shaded band is the published range (mean ± std). The hollow diamond shows how far the selected epoch sits above a typical late epoch."""
+    fig, ax = plt.subplots(figsize=(7.6, 4.3), dpi=130)
+    _style(ax)
+    seeds = sorted(points)
+    x = list(range(len(seeds)))
+    ax.axhspan(target - std, target + std, color=GRID, zorder=0, label=f"Paper {target:.2f} ± {std:.2f}")
+    ax.axhline(target, color=MUTED, linewidth=1.0, linestyle=(0, (4, 3)), zorder=1)
+    sel = [points[s][0] for s in seeds]
+    late = [points[s][1] for s in seeds]
+    ax.scatter(x, sel, s=75, color=COLORS["test"], edgecolor="white", linewidth=1.5, zorder=3, label="test F1 at the validation-selected epoch")
+    ax.scatter(x, late, s=60, marker="D", facecolor="white", edgecolor=COLORS["val"], linewidth=1.8, zorder=3, label=f"mean test F1, last {tail} epochs")
+    for xi, y in zip(x, sel):
+        ax.annotate(f"{y:.1f}", (xi, y), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=9, color=INK)
+    for xi, y in zip(x, late):
+        ax.annotate(f"{y:.1f}", (xi, y), xytext=(0, -16), textcoords="offset points", ha="center", fontsize=9, color=INK)
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"seed {s}" for s in seeds])
+    ax.set_xlim(-0.6, len(seeds) - 0.4)
+    ax.set_ylim(min(late + [target]) - 6, max(sel + [target]) + 6)
+    ax.set_ylabel("minority-class test F1", color=MUTED, fontsize=9)
+    ax.set_title(title, loc="left", fontsize=11, color=INK, pad=10)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=1, fontsize=8.5, labelcolor=INK)
+    fig.subplots_adjust(bottom=0.3)
+    return fig
