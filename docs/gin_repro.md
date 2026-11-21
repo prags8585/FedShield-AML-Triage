@@ -94,3 +94,10 @@ In order, without ever tuning on the test set:
   are in the last days. FedShield's own models avoid absolute time.
 - The official data loader z-normalises each split with its own statistics and every epoch evaluates the full validation and test graphs; we keep this as is.
 - Seeds 1-5 (the official default seed is 1). The paper says "five different random seeds" without listing them.
+
+## Result of the full runs (2026-11-15): 2 seeds x 100 epochs, RTX 4090
+Seed 1: test F1 **42.79 %** (selected epoch 100), seed 2: **46.77 %** (epoch 94); mean 44.78 %, sample standard deviation 2.81, against the published 42.20 ± 0.44 %.
+The mean of the last 20 epochs is 38.5 % and 40.3 %, so the figure depends strongly on the selected epoch; both seeds are only a rough indication (the paper uses 5).
+Seed 1 alone is 0.15 points above the published range, so the strict acceptance rule above ("mean inside 41.76 to 42.64") is not met literally: the baseline is above it.
+Details, caveats, charts and the raw logs: `results/baselines/gin_100ep_2seeds/` (README, results.md). The earlier 25-epoch run (RTX 5090, 36.94 % at epoch 20): `results/baselines/gin_25ep_seed1/`.
+Notebook for the run: `notebooks/03_gin_100epoch_run.ipynb` (guide: `docs/gin_100ep_notebook.md`).

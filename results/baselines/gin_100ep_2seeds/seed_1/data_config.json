@@ -1,0 +1,7 @@
+{
+  "paths": {
+    "aml_data": "C:\\Users\\sree\\Desktop\\karthik\\FedShield-AML-Triage-main\\data\\multignn",
+    "model_to_load": "",
+    "model_to_save": "C:\\Users\\sree\\Desktop\\karthik\\FedShield-AML-Triage-main\\results\\runs\\gin_100ep\\seed_1\\models"
+  }
+}
