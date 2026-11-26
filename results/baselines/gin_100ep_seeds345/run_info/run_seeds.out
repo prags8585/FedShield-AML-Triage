@@ -1,0 +1,7 @@
+19:54:22 started seed 3 (pid 66280); 1 running, 2 waiting
+08:51:53 seed 3 finished with return code 0
+08:52:08 started seed 4 (pid 30460); 1 running, 1 waiting
+21:38:40 seed 4 finished with return code 0
+21:38:55 started seed 5 (pid 95344); 1 running, 0 waiting
+10:37:42 seed 5 finished with return code 0
+all seeds done: {3: 0, 4: 0, 5: 0}

@@ -1,0 +1,31 @@
+{
+  "pid": 69952,
+  "started": "2026-11-20T19:54:21",
+  "seeds": [
+    3,
+    4,
+    5
+  ],
+  "command": [
+    "C:\\karthik\\FedShield-AML-Triage-main\\.venv-gpu\\Scripts\\python.exe",
+    "C:\\karthik\\FedShield-AML-Triage-main\\baselines\\run_seeds.py",
+    "--data-dir",
+    "C:\\karthik\\FedShield-AML-Triage-main\\data\\multignn",
+    "--seeds",
+    "3",
+    "4",
+    "5",
+    "--parallel",
+    "1",
+    "--epochs",
+    "100",
+    "--out-root",
+    "C:\\karthik\\FedShield-AML-Triage-main\\results\\runs\\gin_100ep_seeds345",
+    "--sampler-workers",
+    "12",
+    "--eval-workers",
+    "10",
+    "--stagger-seconds",
+    "0"
+  ]
+}

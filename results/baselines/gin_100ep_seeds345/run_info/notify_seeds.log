@@ -1,0 +1,62 @@
+2026-11-20 19:54:22  alert: Watching seeds 3, 4, 5 in gin_100ep_seeds345: alerts every 5 epochs, per finished seed, and if the run stops.
+2026-11-20 21:50:25  alert: Seed 3: epoch 5 done. Validation F1 35.5%, test F1 39.1%.
+2026-11-20 23:40:28  alert: Seed 3: epoch 10 done. Validation F1 41.5%, test F1 45.3%.
+2026-11-21 01:30:31  alert: Seed 3: epoch 15 done. Validation F1 38.5%, test F1 39.4%.
+2026-11-21 03:20:34  alert: Seed 3: epoch 20 done. Validation F1 37.6%, test F1 37.5%.
+2026-11-21 05:10:38  alert: Seed 3: epoch 25 done. Validation F1 43.1%, test F1 43.8%.
+2026-11-21 06:59:41  alert: Seed 3: epoch 30 done. Validation F1 41.3%, test F1 41.9%.
+2026-11-21 08:48:44  alert: Seed 3: epoch 35 done. Validation F1 40.0%, test F1 39.2%.
+2026-11-21 10:37:47  alert: Seed 3: epoch 40 done. Validation F1 38.8%, test F1 39.0%.
+2026-11-21 12:27:51  alert: Seed 3: epoch 45 done. Validation F1 37.1%, test F1 41.4%.
+2026-11-21 14:19:55  alert: Seed 3: epoch 50 done. Validation F1 37.1%, test F1 37.0%.
+2026-11-21 16:10:58  alert: Seed 3: epoch 55 done. Validation F1 41.8%, test F1 42.9%.
+2026-11-21 18:02:02  alert: Seed 3: epoch 60 done. Validation F1 39.0%, test F1 37.5%.
+2026-11-21 19:54:05  alert: Seed 3: epoch 65 done. Validation F1 42.4%, test F1 44.4%.
+2026-11-21 21:45:09  alert: Seed 3: epoch 70 done. Validation F1 42.6%, test F1 41.9%.
+2026-11-21 23:36:12  alert: Seed 3: epoch 75 done. Validation F1 42.8%, test F1 41.7%.
+2026-11-22 01:27:16  alert: Seed 3: epoch 80 done. Validation F1 43.3%, test F1 41.3%.
+2026-11-22 03:18:19  alert: Seed 3: epoch 85 done. Validation F1 44.4%, test F1 41.0%.
+2026-11-22 05:09:23  alert: Seed 3: epoch 90 done. Validation F1 43.8%, test F1 47.9%.
+2026-11-22 07:01:27  alert: Seed 3: epoch 95 done. Validation F1 43.2%, test F1 42.3%.
+2026-11-22 08:52:30  alert: Seed 3 FINISHED: 100 epochs, best validation epoch 69, test F1 49.0% (paper 42.2%). Seeds done: 1/3.
+2026-11-22 10:49:34  alert: Seed 4: epoch 5 done. Validation F1 32.6%, test F1 34.2%.
+2026-11-22 12:40:38  alert: Seed 4: epoch 10 done. Validation F1 38.5%, test F1 44.8%.
+2026-11-22 14:32:42  alert: Seed 4: epoch 15 done. Validation F1 41.8%, test F1 43.6%.
+2026-11-22 16:22:46  alert: Seed 4: epoch 20 done. Validation F1 42.0%, test F1 41.9%.
+2026-11-22 18:12:50  alert: Seed 4: epoch 25 done. Validation F1 42.9%, test F1 42.9%.
+2026-11-22 20:02:54  alert: Seed 4: epoch 30 done. Validation F1 41.9%, test F1 41.5%.
+2026-11-22 21:52:57  alert: Seed 4: epoch 35 done. Validation F1 43.1%, test F1 42.4%.
+2026-11-22 23:42:01  alert: Seed 4: epoch 40 done. Validation F1 30.9%, test F1 35.4%.
+2026-11-23 01:31:05  alert: Seed 4: epoch 45 done. Validation F1 41.5%, test F1 38.0%.
+2026-11-23 03:21:09  alert: Seed 4: epoch 50 done. Validation F1 35.8%, test F1 38.2%.
+2026-11-23 05:10:12  alert: Seed 4: epoch 55 done. Validation F1 38.7%, test F1 41.1%.
+2026-11-23 07:00:16  alert: Seed 4: epoch 60 done. Validation F1 43.7%, test F1 43.9%.
+2026-11-23 08:50:20  alert: Seed 4: epoch 65 done. Validation F1 39.9%, test F1 41.1%.
+2026-11-23 10:39:24  alert: Seed 4: epoch 70 done. Validation F1 39.7%, test F1 42.2%.
+2026-11-23 12:29:28  alert: Seed 4: epoch 75 done. Validation F1 38.9%, test F1 40.6%.
+2026-11-23 14:19:32  alert: Seed 4: epoch 80 done. Validation F1 37.8%, test F1 38.5%.
+2026-11-23 16:09:36  alert: Seed 4: epoch 85 done. Validation F1 41.1%, test F1 41.0%.
+2026-11-23 17:59:39  alert: Seed 4: epoch 90 done. Validation F1 39.8%, test F1 39.4%.
+2026-11-23 19:48:43  alert: Seed 4: epoch 95 done. Validation F1 40.5%, test F1 43.9%.
+2026-11-23 21:38:48  alert: Seed 4 FINISHED: 100 epochs, best validation epoch 71, test F1 48.9% (paper 42.2%). Seeds done: 2/3.
+2026-11-23 23:33:52  alert: Seed 5: epoch 5 done. Validation F1 32.2%, test F1 36.2%.
+2026-11-24 01:22:56  alert: Seed 5: epoch 10 done. Validation F1 40.1%, test F1 37.0%.
+2026-11-24 03:13:00  alert: Seed 5: epoch 15 done. Validation F1 39.5%, test F1 38.7%.
+2026-11-24 05:02:05  alert: Seed 5: epoch 20 done. Validation F1 37.9%, test F1 38.2%.
+2026-11-24 06:51:09  alert: Seed 5: epoch 25 done. Validation F1 35.6%, test F1 34.4%.
+2026-11-24 08:41:13  alert: Seed 5: epoch 30 done. Validation F1 40.2%, test F1 35.7%.
+2026-11-24 10:30:17  alert: Seed 5: epoch 35 done. Validation F1 43.1%, test F1 40.1%.
+2026-11-24 12:20:22  alert: Seed 5: epoch 40 done. Validation F1 43.4%, test F1 39.1%.
+2026-11-24 14:11:27  alert: Seed 5: epoch 45 done. Validation F1 42.2%, test F1 37.0%.
+2026-11-24 16:03:31  alert: Seed 5: epoch 50 done. Validation F1 43.2%, test F1 40.6%.
+2026-11-24 17:55:36  alert: Seed 5: epoch 55 done. Validation F1 41.2%, test F1 33.1%.
+2026-11-24 19:46:41  alert: Seed 5: epoch 60 done. Validation F1 41.4%, test F1 37.8%.
+2026-11-24 21:37:45  alert: Seed 5: epoch 65 done. Validation F1 42.1%, test F1 38.7%.
+2026-11-24 23:29:50  alert: Seed 5: epoch 70 done. Validation F1 37.9%, test F1 29.6%.
+2026-11-25 01:20:55  alert: Seed 5: epoch 75 done. Validation F1 42.4%, test F1 38.0%.
+2026-11-25 03:11:59  alert: Seed 5: epoch 80 done. Validation F1 41.9%, test F1 39.3%.
+2026-11-25 05:04:04  alert: Seed 5: epoch 85 done. Validation F1 37.0%, test F1 36.7%.
+2026-11-25 06:55:09  alert: Seed 5: epoch 90 done. Validation F1 37.7%, test F1 35.5%.
+2026-11-25 08:46:13  alert: Seed 5: epoch 95 done. Validation F1 41.0%, test F1 40.0%.
+2026-11-25 10:38:18  alert: Seed 5 FINISHED: 100 epochs, best validation epoch 58, test F1 41.1% (paper 42.2%). Seeds done: 3/3.
+2026-11-25 10:38:18  alert: ALL 3 SEEDS DONE.

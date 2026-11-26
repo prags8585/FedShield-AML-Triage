@@ -1,0 +1,3 @@
+GPU OK: NVIDIA GeForce RTX 4090 (24 GB), torch 2.7.0+cu128, cuda 12.8
+running: C:\karthik\FedShield-AML-Triage-main\.venv-gpu\Scripts\python.exe -u C:\karthik\FedShield-AML-Triage-main\baselines\fast_main.py --data Medium_HI --model gin --seed 5 --n_epochs 100 --testing --save_model --unique_name (cwd C:\karthik\FedShield-AML-Triage-main\results\runs\gin_100ep_seeds345\seed_5, log C:\karthik\FedShield-AML-Triage-main\results\runs\gin_100ep_seeds345\seed_5\train.log)
+seed 5: return code 0, 100 epochs, official-rule test F1 = 41.15%  (median epoch 1334.168 s)

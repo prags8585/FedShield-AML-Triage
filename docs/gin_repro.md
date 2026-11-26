@@ -101,3 +101,7 @@ The mean of the last 20 epochs is 38.5 % and 40.3 %, so the figure depends stron
 Seed 1 alone is 0.15 points above the published range, so the strict acceptance rule above ("mean inside 41.76 to 42.64") is not met literally: the baseline is above it.
 Details, caveats, charts and the raw logs: `results/baselines/gin_100ep_2seeds/` (README, results.md). The earlier 25-epoch run (RTX 5090, 36.94 % at epoch 20): `results/baselines/gin_25ep_seed1/`.
 Notebook for the run: `notebooks/03_gin_100epoch_run.ipynb` (guide: `docs/gin_100ep_notebook.md`).
+
+## Final result (2026-11-25): 5 seeds x 100 epochs
+Test minority-class F1 at the validation-selected epoch: 42.79, 46.77, 48.97, 48.85, 41.15 %; **mean 45.71 %, sample standard deviation 3.57** against the published 42.20 ± 0.44 %
+(above the published range). Mean of the last 20 epochs: 38.64 %. This replaces the 2-seed summary above. Details: `results/baselines/gin_100ep_5seeds/`.

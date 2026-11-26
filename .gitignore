@@ -49,3 +49,6 @@ results/runs/**/duck_tmp/
 data/multignn_sample/
 data/warehouse/*
 !data/warehouse/.gitkeep
+
+# derived model views (rebuilt by scripts/make_case_sequences.py)
+data/views/

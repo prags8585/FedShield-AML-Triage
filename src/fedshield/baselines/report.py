@@ -175,3 +175,36 @@ def seed_dots_figure(points, target=TARGET_MEAN, std=TARGET_STD, tail=20, title=
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=1, fontsize=8.5, labelcolor=INK)
     fig.subplots_adjust(bottom=0.3)
     return fig
+
+
+def seed_panels_figure(runs, target=TARGET_MEAN, title="Validation and test F1 per seed"):
+    """One panel per seed (dict name -> epochs), same axes; readable for any number of seeds."""
+    cols = min(3, len(runs))
+    rows = -(-len(runs) // cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(4.0 * cols, 2.9 * rows + 0.5), dpi=130, sharex=True, sharey=True, squeeze=False)
+    for ax in axes.flat[len(runs):]:
+        ax.axis("off")
+    for ax, (name, ep) in zip(axes.flat, runs.items()):
+        _style(ax)
+        x = [e["epoch"] + 1 for e in ep]
+        for key, label, c in (("val_f1", "Validation", COLORS["val"]), ("test_f1", "Test", COLORS["test"])):
+            ax.plot(x, [100 * e[key] for e in ep], color=c, linewidth=1.3, label=label)
+        ax.axhline(target, color=MUTED, linewidth=1.1, linestyle=(0, (4, 3)), label=f"Paper {target:.1f}%")
+        sel = official_best(ep)
+        if sel is not None:
+            ax.plot([sel[0] + 1], [100 * sel[2]], "o", ms=7, color=COLORS["test"], markeredgecolor=INK, zorder=5, label="selected epoch (test F1)")
+            name = f"{name}: epoch {sel[0] + 1}, test {100 * sel[2]:.1f}%"
+        ax.set_title(name, loc="left", fontsize=9.5, color=INK)
+        ax.set_ylim(0, 55)
+    for ax in axes[-1]:
+        ax.set_xlabel("epoch", color=MUTED, fontsize=9)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    last = axes.flat[len(runs)] if len(runs) < rows * cols else None
+    if last is not None:
+        last.legend(handles, labels, frameon=False, loc="center", fontsize=9.5, labelcolor=INK)
+    else:
+        fig.legend(handles, labels, frameon=False, loc="lower center", ncol=4, fontsize=9, labelcolor=INK)
+        fig.subplots_adjust(bottom=0.15)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout(rect=(0, 0 if last is not None else 0.06, 1, 0.97))
+    return fig

@@ -1,7 +1,7 @@
 """Summarise the finished seeds of a GIN run folder: curves, a per-seed table, the 2+-seed mean, and the epoch-noise figures.
 
-    python scripts/summarize_gin_seeds.py results/baselines/gin_100ep_2seeds --title "GIN on AML Medium HI, 100 epochs"
-Reads <dir>/seed_*/train.log; writes <dir>/results.md, learning_curve_seed<N>.png and seeds_compared.png.
+    python scripts/summarize_gin_seeds.py results/baselines/gin_100ep_2seeds results/baselines/gin_100ep_seeds345 --out results/baselines/gin_100ep_5seeds
+Reads <dir>/seed_*/train.log; writes <dir>/results.md, learning_curve_seed<N>.png and seeds_compared.png and seeds_vs_paper.png.
 Epochs are 1-based here (the official log counts from 0).
 """
 import argparse
@@ -13,17 +13,19 @@ import matplotlib
 matplotlib.use("Agg")
 
 from fedshield.baselines.gin import TARGET_MEAN, TARGET_STD, aggregate, argmax_val, epoch_seconds, official_best
-from fedshield.baselines.report import compare_figure, curve_figure, epochs_from_log
+from fedshield.baselines.report import curve_figure, epochs_from_log, seed_dots_figure, seed_panels_figure
 
 ap = argparse.ArgumentParser()
-ap.add_argument("run_dir")
+ap.add_argument("run_dir", nargs="+", help="one or more folders holding seed_<n>/train.log")
+ap.add_argument("--out", help="folder for the summary (default: the first run folder)")
 ap.add_argument("--title", default="GIN on AML Medium HI")
 ap.add_argument("--tail", type=int, default=20, help="number of last epochs for the late-training average")
 a = ap.parse_args()
-d = Path(a.run_dir)
+d = Path(a.out or a.run_dir[0])
+d.mkdir(parents=True, exist_ok=True)
 
 rows, runs = [], {}
-for sd in sorted(d.glob("seed_*")):
+for sd in sorted((s for r in a.run_dir for s in Path(r).glob("seed_*")), key=lambda p: int(p.name[5:])):
     ep = epochs_from_log(sd)
     if not ep:
         continue
@@ -39,7 +41,8 @@ for sd in sorted(d.glob("seed_*")):
     curve_figure(ep, f"{a.title}: seed {n}", target_label=f"Paper: {TARGET_MEAN:.1f}% (GIN, 100 epochs, 5 seeds)").savefig(d / f"learning_curve_seed{n}.png", bbox_inches="tight")
 if not rows:
     raise SystemExit(f"no seed_*/train.log with completed epochs in {d}")
-compare_figure(runs, title=f"{a.title}: seeds compared").savefig(d / "seeds_compared.png", bbox_inches="tight")
+seed_dots_figure({r["seed"]: (r["sel_test"], r["tail_test"]) for r in rows}, tail=a.tail).savefig(d / "seeds_vs_paper.png", bbox_inches="tight")
+seed_panels_figure(runs, title=f"{a.title}: seeds compared").savefig(d / "seeds_compared.png", bbox_inches="tight")
 
 agg = aggregate([r["sel_test"] for r in rows])
 tail_mean = st.mean(r["tail_test"] for r in rows)
