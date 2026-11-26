@@ -24,23 +24,42 @@ from sklearn.metrics import average_precision_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from fedshield.data.views import CLIENTS, Cases                                                    # noqa: E402
+from fedshield.data.views import CLIENTS, DROP_GROUPS, Cases                                                    # noqa: E402
 from fedshield.eval.metrics import AGGREGATIONS, aggregate_scores, evaluate                        # noqa: E402
 from fedshield.federated.core import ClientUpdate, Server, predict, to_device, train_epoch         # noqa: E402
 from fedshield.models.fed_transformer import CaseTransformer                                       # noqa: E402
+from fedshield.models.case_graph import CaseGraphNet                                              # noqa: E402
 from fedshield.utils.config import load_config                                                     # noqa: E402
 from fedshield.utils.seed import set_seed                                                          # noqa: E402
 from fedshield.utils.io import save_run_metadata                                                   # noqa: E402
 
 SETTINGS = ("centralized", "centralized_fragments", "local", "fedavg", "fedprox")
+MODELS = {"transformer": CaseTransformer, "graph": CaseGraphNet}
+SKEWS = ("none", "type", "label")
+
+
+def skew_train(cases, view, client, skew, seed=0):
+    """Make the branches' TRAINING data more unequal (validation and test are never changed).
+    type:  each branch learns only from its own share of the scheme types (type number modulo 3 = branch).
+    label: Europe and RestOfWorld keep a random 10 % of their positive training fragments."""
+    pos = view.y == 1
+    if skew == "type":
+        drop = pos & (cases.a["scenario_type"][view.case] % 3 != client)
+    elif client == 0:
+        return view
+    else:
+        drop = pos & (np.random.default_rng(seed + client).random(len(view)) >= 0.1)
+    return view.subset(~drop)
 
 
 class Party:
     """The data one training party holds: its train and validation view on the device."""
 
-    def __init__(self, name, cases, client, device, splits):
+    def __init__(self, name, cases, client, device, splits, skew="none"):
         self.name, self.client = name, client
         self.views = {s: cases.view(s, client) for s in splits}
+        if skew != "none" and client is not None:
+            self.views["train"] = skew_train(cases, self.views["train"], client, skew)
         self.data = {s: to_device(v, device) for s, v in self.views.items()}
         self.n = len(self.views["train"])
 
@@ -64,17 +83,17 @@ def combine(cases, split, parts, how):
     return idx, s
 
 
-def run(cases, cfg, setting, seed, out, device, test=True, log=print):
+def run(cases, cfg, setting, seed, out, device, test=True, log=print, model_name="transformer", skew="none"):
     tc = cfg["train"]
     set_seed(seed)
     rng = np.random.default_rng(seed)
     splits = ("train", "val") + (("test",) if test else ())
-    new_model = lambda: CaseTransformer(cases.n_currencies, cases.n_formats, **cfg["model"]).to(device)
+    new_model = lambda: MODELS[model_name](cases.n_currencies, cases.n_formats, **cfg["model"]).to(device)
     new_opt = lambda m: torch.optim.AdamW(m.parameters(), lr=tc["lr"], weight_decay=tc["weight_decay"])
     if setting == "centralized":
         parties = [Party("all (full cases)", cases, None, device, splits)]
     else:
-        parties = [Party(CLIENTS[k], cases, k, device, splits) for k in range(len(CLIENTS))]
+        parties = [Party(CLIENTS[k], cases, k, device, splits, skew) for k in range(len(CLIENTS))]
 
     val_idx = cases.indices("val")
 
@@ -139,7 +158,9 @@ def run(cases, cfg, setting, seed, out, device, test=True, log=print):
             comms = server.log
 
     _, how = global_val(lambda i: models[i])
-    result = {"setting": setting, "seed": seed, "aggregation": "full case" if setting == "centralized" else how,
+    result = {"setting": setting, "seed": seed, "model": model_name, "dropped_features": list(cases.drop), "train_skew": skew,
+              "train_settings": dict(tc), "train_positives": {p.name: int(p.views["train"].y.sum()) for p in parties},
+              "aggregation": "full case" if setting == "centralized" else how,
               "rounds_run": max(h["round"] for h in history), "train_seconds": round(time.time() - t0, 1), "parties": [p.name for p in parties]}
     run_dir = Path(out) / setting / f"seed_{seed}"
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -190,6 +211,9 @@ def main(argv=None):
     ap.add_argument("--rounds", type=int)
     ap.add_argument("--set", nargs="*", default=[], help="override train settings, e.g. --set pos_weight=30 lr=0.0005")
     ap.add_argument("--no-test", action="store_true")
+    ap.add_argument("--model", choices=sorted(MODELS), default="transformer")
+    ap.add_argument("--drop", nargs="*", default=[], choices=sorted(DROP_GROUPS), help="remove these feature groups")
+    ap.add_argument("--skew", choices=SKEWS, default="none", help="make the branches' training data more unequal")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
@@ -200,7 +224,7 @@ def main(argv=None):
         cfg["train"][k] = type(cfg["train"][k])(v)
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))
     data = Path(a.data or cfg["data"])
-    cases = Cases(data if data.is_absolute() else ROOT / data)
+    cases = Cases(data if data.is_absolute() else ROOT / data, drop=a.drop)
     print(f"device {device}; {cases.n_cases:,} cases, longest {cases.max_len} transactions", flush=True)
     for seed in a.seeds if a.seeds is not None else cfg["seeds"]:
         for setting in a.settings:
@@ -208,7 +232,7 @@ def main(argv=None):
             if done.exists() and not a.force:
                 print(f"{setting} seed {seed}: already finished, skipped", flush=True)
                 continue
-            r = run(cases, cfg, setting, seed, a.out, device, test=not a.no_test, log=lambda m: print(m, flush=True))
+            r = run(cases, cfg, setting, seed, a.out, device, test=not a.no_test, log=lambda m: print(m, flush=True), model_name=a.model, skew=a.skew)
             msg = f"DONE {setting} seed {seed} in {r['train_seconds']:.0f} s: validation AUPRC {r['val_auprc']:.4f}"
             if "test" in r:
                 t = r["test"]

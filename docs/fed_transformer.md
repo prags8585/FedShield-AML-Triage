@@ -16,3 +16,12 @@ Without the notebook: `python scripts/fed_launcher.py --topic <topic>`.
 
 ## Time
 About 12 seconds per round on an Apple M4 (one-round check of all five settings). Not yet timed on the RTX 4090; expect a few hours at most for 5 settings x 5 seeds.
+
+## Unattended queue (main run + three studies)
+Start `notebooks/06_fed_queue_run.ipynb` (same server and data; set `TOPIC`, Run all). `scripts/fed_queue.py` runs, as one hidden background job:
+main run (waits for notebook 05 if it is still going, then fills in whatever is missing); a GIN-style **graph model on the same case graphs**
+(`models/case_graph.py`, not the paper's GIN); retraining **without** amounts, account structure, branch flags or time gaps; **federated settings**
+(3 and 5 local epochs, three FedProx strengths) and **unequal branches** (`--skew type`: each branch trains on its own share of scheme types;
+`--skew label`: two branches keep 10 % of their positives). 160 runs, 5 seeds each; roughly one to two days (estimated from the Mac, not timed on the 4090).
+The same settings (learning rate, positive weight) are used for every experiment; they were chosen for the centralized Transformer only.
+Results: `results/runs/all_experiments.md`, and `results/fed_all_results.zip` is rewritten after every step.

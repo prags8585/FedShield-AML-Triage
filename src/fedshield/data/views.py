@@ -41,8 +41,13 @@ class View:
         return View(self.case[keep], self.y[keep], self.cont[keep], self.cat[keep], self.mask[keep])
 
 
+# feature groups that can be removed for the "what does the model rely on" study: (continuous columns, categorical columns) set to zero
+DROP_GROUPS = {"amounts": ((0, 1), ()), "time": ((2, 3), ()), "branches": ((5, 6), (3,)), "accounts": ((7, 8, 9, 10, 11), (4, 5))}
+
+
 class Cases:
-    def __init__(self, path):
+    def __init__(self, path, drop=()):
+        self.drop = tuple(drop)
         with np.load(path) as z:
             self.a = {k: z[k] for k in z.files}
         self.n_cases = len(self.a["label"])
@@ -92,4 +97,8 @@ class Cases:
         out_cont[i, j] = cont
         out_cat[i, j] = np.stack([cr, cp, a["payment_format"][rows], a["to_client"][rows], snd, rcv], axis=1)
         mask[i, j] = True
+        for group in self.drop:
+            c_cols, k_cols = DROP_GROUPS[group]
+            out_cont[..., list(c_cols)] = 0
+            out_cat[..., list(k_cols)] = 0
         return View(cases, self.label[cases], out_cont, out_cat, mask)
