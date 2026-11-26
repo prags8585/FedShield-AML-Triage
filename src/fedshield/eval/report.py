@@ -20,7 +20,7 @@ MORE = [("recall@0.5%", "recall @0.5%"), ("recall@2.0%", "recall @2%"), ("recall
 def load_runs(out):
     runs = {}
     for f in sorted(Path(out).glob("*/seed_*/metrics.json")):
-        r = json.loads(f.read_text())
+        r = json.loads(f.read_text(encoding="utf-8"))
         if "test" in r:
             runs.setdefault(r["setting"], []).append(r)
     return runs
@@ -104,7 +104,7 @@ def write(out, md_path, png_path=None):
     if lat:
         parts += ["", "## Latency per case (ms, one case at a time)", "", "| method | p50 | p95 | device |", "|---|---|---|---|", *lat]
     Path(md_path).parent.mkdir(parents=True, exist_ok=True)
-    Path(md_path).write_text("\n".join(parts) + "\n")
+    Path(md_path).write_text("\n".join(parts) + "\n", encoding="utf-8")
     if png_path and runs:
         figure(runs).savefig(png_path)
     return runs

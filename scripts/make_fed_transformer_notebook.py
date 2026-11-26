@@ -12,7 +12,8 @@ code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip()))
 md("""
 # Federated Temporal Transformer: AML case benchmark (HI-Medium)
 Trains the Transformer **centralized**, **local only**, **federated (FedAvg, FedProx)** and on pooled-but-split cases, 5 seeds each, next to three
-gradient-boosting reference models. A case is a laundering scheme (positive) or a matched benign neighbourhood (negative); a branch only sees the
+gradient-boosting reference models. Training runs in a **hidden background process** (`scripts/fed_launcher.py`) with phone alerts:
+this notebook starts and watches it, so closing the page does not stop the training. A case is a laundering scheme (positive) or a matched benign neighbourhood (negative); a branch only sees the
 transactions its own banks sent. Safe to run again: finished runs are skipped. Choices (stopping round, score threshold, how branch scores are
 combined) use validation only.
 """)
@@ -41,8 +42,10 @@ SETTINGS = ["centralized", "fedavg", "fedprox", "local", "centralized_fragments"
 ROUNDS = os.environ.get("FEDSHIELD_NB_ROUNDS")                       # None = the value in configs/fed_transformer.yaml
 DATA = Path(os.environ.get("FEDSHIELD_NB_DATA", REPO / "data" / "views" / "case_sequences_v1.npz"))
 OUT = Path(os.environ.get("FEDSHIELD_NB_OUT", REPO / "results" / "runs" / "fed_transformer"))
-TOPIC = os.environ.get("FEDSHIELD_NB_TOPIC", "")                     # optional phone alert per finished run: your ntfy topic between the quotes
-print("repository", REPO, "| seeds", SEEDS, "| output", OUT)
+TOPIC = os.environ.get("FEDSHIELD_NB_TOPIC", "")                     # phone alerts: put your ntfy topic between the LAST pair of quotes
+ALERT_EVERY = 1                                                      # alert after every this many finished runs (25 runs in total)
+POLL_SECONDS = int(os.environ.get("FEDSHIELD_NB_POLL", 30))
+print("repository", REPO, "| seeds", SEEDS, "| output", OUT, "| phone alerts", "on" if TOPIC else "OFF")
 """)
 md("## 1. Machine and data")
 code("""
@@ -62,48 +65,98 @@ display(pd.DataFrame(list({**meta, "sha256": sha, "checksum matches build record
 """)
 md("## 2. Settings (configs/fed_transformer.yaml)")
 code("""print((REPO / "configs" / "fed_transformer.yaml").read_text())""")
-md("## 3. Reference models (CPU, about a minute)")
+md("""
+## 3. Start the training
+One hidden background process runs the three reference models and then every setting for every seed. Safe to run twice: a job that is going is left
+alone, and finished runs are skipped.
+""")
 code("""
-def stream(cmd, show=lambda line: True, on_line=None):
-    p = subprocess.Popen([sys.executable, "-u", *cmd], cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
-                         env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
+import psutil
+LAUNCH = OUT / "launch.json"
+
+
+def is_alive():
+    if not LAUNCH.exists():
+        return False
+    try:
+        p = psutil.Process(json.loads(LAUNCH.read_text())["pid"])
+        return p.is_running() and p.status() != psutil.STATUS_ZOMBIE and "fed_launcher" in " ".join(p.cmdline())
+    except (psutil.Error, ValueError, KeyError):
+        return False
+
+
+def all_done():
+    return all((OUT / s / f"seed_{k}" / "metrics.json").exists() for s in SETTINGS for k in SEEDS)
+
+
+def launch():
+    if is_alive():
+        return print("The job is already running (pid", json.loads(LAUNCH.read_text())["pid"], "). Use the next cell to watch it.")
+    status = OUT / "status.json"
+    if all_done() and status.exists() and json.loads(status.read_text())["ok"]:
+        return print("All runs are already finished.")
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / "run.log", "a", encoding="utf-8") as log:
-        for line in p.stdout:
-            log.write(line); log.flush()
-            if show(line):
-                print(line, end="", flush=True)
-            if on_line:
-                on_line(line)
-    assert p.wait() == 0, f"the command failed; see {OUT / 'run.log'}"
+    status.unlink(missing_ok=True)
+    cmd = [sys.executable, str(REPO / "scripts" / "fed_launcher.py"), "--data", str(DATA), "--out", str(OUT), "--seeds", *map(str, SEEDS),
+           "--settings", *SETTINGS, "--alert-every", str(ALERT_EVERY)] + (["--topic", TOPIC] if TOPIC else []) + (["--rounds", ROUNDS] if ROUNDS else [])
+    if os.environ.get("FEDSHIELD_REQUIRE_GPU", "1") == "0":
+        cmd += ["--device", "cpu"]
+    kw = dict(cwd=REPO, stdin=subprocess.DEVNULL, stdout=open(OUT / "launcher.out", "a"), stderr=subprocess.STDOUT,
+              env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
+    if os.name == "nt":
+        kw["creationflags"] = 0x08000000 | 0x00000200        # CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP: no window that could be closed by accident
+    else:
+        kw["start_new_session"] = True
+    proc = subprocess.Popen(cmd, **kw)
+    LAUNCH.write_text(json.dumps({"pid": proc.pid, "started": datetime.now().isoformat(timespec="seconds"), "command": [c if c != TOPIC or not TOPIC else "<topic>" for c in cmd]}, indent=2))
+    print(f"started at {datetime.now():%Y-%m-%d %H:%M:%S}, pid {proc.pid}")
 
 
-stream([str(REPO / "scripts" / "run_case_baselines.py"), "--data", str(DATA), "--out", str(OUT), "--seeds", *map(str, SEEDS)])
+launch()
 """)
 md("""
-## 4. Train the Transformer
-One line is printed every 5th round and one when a run finishes (every round is in `run.log`). If the page disconnects, reconnect and run all
-cells again: finished runs are skipped.
+## 4. Watch
+One cell per run: **done** (with its validation AUPRC), **running** (latest round) or **waiting**. It refreshes until the job ends.
+**Stopping this cell does not stop the training.** After a disconnect, reconnect and run all cells again.
 """)
 code("""
-import re, urllib.request
+import re
+from IPython.display import clear_output
 
 
-def alert(line):
-    if TOPIC and line.startswith("DONE"):
-        try:
-            urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{TOPIC}", data=line.strip().encode()), timeout=10)
-        except Exception as e:
-            print("alert not sent:", e)
+def snapshot():
+    text = (OUT / "run.log").read_text(encoding="utf-8", errors="replace") if (OUT / "run.log").exists() else ""
+    rounds = {}
+    for m in re.finditer(r"^(\\w+) seed (\\d+) (.*?)(?:round|epoch) (\\d+):.*?validation AUPRC ([0-9.]+)", text, re.M):
+        rounds[m[1], int(m[2])] = f"running: {m[3]}round {m[4]}, validation {m[5]}"
+    table = {}
+    for s in SETTINGS:
+        for k in SEEDS:
+            f = OUT / s / f"seed_{k}" / "metrics.json"
+            if f.exists():
+                table.setdefault(f"seed {k}", {})[s] = f"done {json.loads(f.read_text())['val_auprc']:.4f}"
+            else:
+                table.setdefault(f"seed {k}", {})[s] = rounds.get((s, k), "waiting") if is_alive() else "not finished"
+    n = sum((OUT / s / f"seed_{k}" / "metrics.json").exists() for s in SETTINGS for k in SEEDS)
+    print(f"{datetime.now():%a %d %b %H:%M:%S} | {n} of {len(SETTINGS) * len(SEEDS)} runs finished | job {'running' if is_alive() else 'not running'}")
+    display(pd.DataFrame(table).T)
+    print(chr(10).join(text.splitlines()[-5:]))
 
 
-every5 = lambda line: line.startswith(("DONE", "device")) or "already finished" in line or "Error" in line or bool(re.search(r"(round|epoch) (1|\\d*[05]):", line))
-cmd = [str(REPO / "scripts" / "run_fed_transformer.py"), "--data", str(DATA), "--out", str(OUT), "--seeds", *map(str, SEEDS), "--settings", *SETTINGS]
-if ROUNDS:
-    cmd += ["--rounds", ROUNDS]
-stream(cmd, show=every5, on_line=alert)
-alert("DONE: all Transformer runs finished")
+try:
+    while True:
+        clear_output(wait=True)
+        snapshot()
+        if (OUT / "status.json").exists() or not is_alive():
+            break
+        time.sleep(POLL_SECONDS)
+    status = json.loads((OUT / "status.json").read_text()) if (OUT / "status.json").exists() else {"ok": False, "error": "the job ended without a status (see launcher.out)"}
+    assert status["ok"], f"the job stopped: {status.get('error')}. Last lines are in {OUT / 'run.log'}"
+    print("finished:", status)
+except KeyboardInterrupt:
+    print("Stopped watching. The training continues in the background; run the cell again to watch.")
 """)
+
 md("## 5. Results (test split)")
 code("""
 runs = report.write(OUT, OUT / "results.md", OUT / "results.png")
@@ -148,6 +201,18 @@ md("## 8. Back up")
 code("""
 z = shutil.make_archive(str(REPO / "fed_transformer_results"), "zip", OUT)
 print(z, f"({Path(z).stat().st_size / 2**20:.1f} MB)")
+""")
+
+md("## Stop on purpose\nRun `stop_run()` to end the background job; finished runs stay finished.")
+code("""
+def stop_run():
+    if not is_alive():
+        return print("nothing is running")
+    root = psutil.Process(json.loads(LAUNCH.read_text())["pid"])
+    for p in [*root.children(recursive=True), root]:
+        p.kill()
+    print("stopped")
+# stop_run()      # remove the leading '#' to stop the job
 """)
 
 nb["cells"] = cells

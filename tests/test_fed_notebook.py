@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_notebook_runs(tmp_path, monkeypatch):
     data = make_npz(tmp_path / "d.npz")
     for k, v in {"FEDSHIELD_REPO": ROOT, "FEDSHIELD_NB_DATA": data, "FEDSHIELD_NB_OUT": tmp_path / "out", "FEDSHIELD_NB_SEEDS": "0",
-                 "FEDSHIELD_NB_ROUNDS": "2", "FEDSHIELD_REQUIRE_GPU": "0"}.items():
+                 "FEDSHIELD_NB_ROUNDS": "2", "FEDSHIELD_REQUIRE_GPU": "0", "FEDSHIELD_NB_POLL": "1"}.items():
         monkeypatch.setenv(k, str(v))
     zip_path = ROOT / "fed_transformer_results.zip"
     existed = zip_path.exists()
