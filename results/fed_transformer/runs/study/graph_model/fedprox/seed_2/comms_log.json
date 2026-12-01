@@ -1,0 +1,1802 @@
+[
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.1256036016321767
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.14387619905215843
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.10853126000881873
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.0879920848901721
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.09994065811473986
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.07639733906642127
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.07552246638099219
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.08797535428700165
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.06691030285177296
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.06756084191227703
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.07804003320974116
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.061679769592879644
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.06001473961599429
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.06971428442982933
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.05718290074213334
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.06153525668243102
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.06462555660584773
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.054276320074070745
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.05562806740785257
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.06256919827043342
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.05211998092017515
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.05386328383565879
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.05780559544102319
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.04934496737399308
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.05424846194127996
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.057422765637214455
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.049593748217607626
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.0522209890444276
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.05440825978649136
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.047801955435254735
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04927645782164507
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.05302707231770607
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.04535816266469306
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04918538479501986
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.05215013819296665
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.04386462925278821
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04822559505534943
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.05010129089806089
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.046010162652901844
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04768559382512019
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.049198074493235905
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.044080928566100984
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04522427119804731
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04905560646796013
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.04279608930772977
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.048630560255103816
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.05113740733980066
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.04188588664697443
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04556558836529752
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04872251663201381
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.041192356059475965
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04539036915586678
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.048215756780378705
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.041311553549648126
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04436932992244112
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04752522030123556
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.0407786267982968
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04479143872043095
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04595761822233562
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.040477976622690016
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04381520623214535
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04535047507437245
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.04133448899770318
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.042770236046152106
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04610003535405628
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03971489417113819
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.043435389966337445
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.044741881460088596
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.04026424806761245
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04392870984880156
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04531900165166551
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03964562509049069
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.043264984845317725
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.047233901350647096
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03976245748308647
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.042993922749224846
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.044149942761715015
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.039086245236899145
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.042208260118363296
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04281444498203118
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03798833866360059
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.042488450270432694
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04476331612904977
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03804774460181903
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04249543154917433
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.044376605691663774
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.038061888056709695
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.041600841237284004
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04375660343877573
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03887731971512434
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04179563660552536
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04318176921604925
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03711299548451458
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.040490164698299885
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04338365122578824
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.037317413610183654
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04021172326809852
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.041782955612676975
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03791516203043559
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.040112648307944886
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.042751286080137674
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03723312701684553
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.040087033274979096
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04190875599865369
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03674579266279549
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.040969637697489895
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04336697086310041
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03718662200037074
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.040539152725883154
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04272604287680231
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03620783579449729
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03982571162773481
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.042332474532865025
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.036538302481035345
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.039804733769683666
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.042431967191978635
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.036242403923566625
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.040014631426586886
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04201106900894641
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03681312510557247
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04028554722882699
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04186254465061235
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03726636263622962
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04008142307583438
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.041887037174009815
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03630655291072901
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03873816312621934
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04015637214453227
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03580742948787206
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.039305201501750625
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04159742315751759
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03578283161615824
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.0399670689135225
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04081215256666377
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.035181893313396134
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03929563456421579
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04218076932733649
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03566100981028764
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.038553717197516026
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04191906618469339
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03571294983813135
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.039043549842791944
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.040586342103763134
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03632639487970771
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03896905565208682
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.040487952138343615
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03704607436305523
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.04029930565535291
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.03969960248740554
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.036438034340668383
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03759308371655518
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.040588136101580824
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03529757743398019
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.038464814763404055
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.040809663023592894
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.035613290110546716
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.039105660088750695
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.04087423422164076
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03514760154083708
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.0381705906080163
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.040682390965647526
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.034441724886914056
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03900979678899282
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.040186814972748196
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.034459975128085456
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03748916404834692
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.03997617927153001
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03546861640626371
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03803312882133152
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.040379209575588465
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03500783584248478
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.03749668287194294
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.03954706177934726
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03598969838904635
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.038040691873301634
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.039537909421686356
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03443874923425681
+  }
+ },
+ {
+  "client": "US-domestic",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 71760,
+  "scalars": {
+   "loss": 0.037317333412808316
+  }
+ },
+ {
+  "client": "Europe",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 57565,
+  "scalars": {
+   "loss": 0.03945711590294667
+  }
+ },
+ {
+  "client": "RestOfWorld",
+  "tensors": 38,
+  "values": 86595,
+  "bytes": 346380,
+  "n_samples": 56981,
+  "scalars": {
+   "loss": 0.03386716470594365
+  }
+ }
+]

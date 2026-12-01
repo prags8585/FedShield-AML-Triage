@@ -1,0 +1,64 @@
+{
+  "setting": "centralized",
+  "seed": 2,
+  "model": "transformer",
+  "dropped_features": [
+    "branches"
+  ],
+  "train_skew": "none",
+  "train_settings": {
+    "max_rounds": 60,
+    "patience": 10,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "pos_weight": 3.0,
+    "local_epochs": 1,
+    "fedprox_mu": 0.01
+  },
+  "train_positives": {
+    "all (full cases)": 1636
+  },
+  "aggregation": "full case",
+  "rounds_run": 60,
+  "train_seconds": 413.0,
+  "parties": [
+    "all (full cases)"
+  ],
+  "val_auprc": 0.8907070810298519,
+  "test": {
+    "n_cases": 54439,
+    "positives": 539,
+    "base_rate": 0.009900990099009901,
+    "auprc": 0.836192551714451,
+    "threshold_from_validation": 0.9341375827789307,
+    "f1": 0.7789934354485777,
+    "precision": 0.9493333333333334,
+    "recall": 0.660482374768089,
+    "fpr": 0.00035250463821892396,
+    "ece_raw": 0.008507358308081567,
+    "ece_platt": 0.0002706331089424114,
+    "precision@1.0%": 0.7394495412844037,
+    "recall@1.0%": 0.7476808905380334,
+    "precision@0.5%": 0.9963369963369964,
+    "recall@0.5%": 0.5046382189239332,
+    "precision@2.0%": 0.4315886134067952,
+    "recall@2.0%": 0.8719851576994434,
+    "recall@1%_by_type": {
+      "BIPARTITE": 0.6612903225806451,
+      "CYCLE": 0.8983050847457628,
+      "FAN-IN": 0.717948717948718,
+      "FAN-OUT": 0.6538461538461539,
+      "GATHER-SCATTER": 0.8888888888888888,
+      "RANDOM": 0.589041095890411,
+      "SCATTER-GATHER": 0.7671232876712328,
+      "STACK": 0.8867924528301887
+    },
+    "recall@1%_structuring_like": 0.75
+  },
+  "latency_ms": {
+    "p50": 1.7980498960241675,
+    "p95": 1.8628750927746296,
+    "device": "cuda"
+  }
+}
