@@ -2,7 +2,7 @@
 data: "data/views/case_sequences_v1.npz"
 model: {d: 64, layers: 2, heads: 4, dropout: 0.1, use_payment_format: false}
 train:
-  max_rounds: 60          # centralized / local: epochs. federated: communication rounds (1 local epoch each)
+  max_rounds: 150         # upper limit (was 60; federated runs were still improving). centralized / local: epochs, federated: rounds. Early stopping ends most runs sooner
   patience: 10            # stop after this many rounds without a better validation AUPRC
   batch_size: 256
   lr: 0.001
