@@ -1,0 +1,572 @@
+[
+ {
+  "party": "US-domestic",
+  "round": 1,
+  "loss": 0.09299254486526268,
+  "val_auprc": 0.7850988927394967
+ },
+ {
+  "party": "US-domestic",
+  "round": 2,
+  "loss": 0.05904065390494356,
+  "val_auprc": 0.8038814846401486
+ },
+ {
+  "party": "US-domestic",
+  "round": 3,
+  "loss": 0.05085507396072847,
+  "val_auprc": 0.8260734259825567
+ },
+ {
+  "party": "US-domestic",
+  "round": 4,
+  "loss": 0.045566564791710215,
+  "val_auprc": 0.86461024561156
+ },
+ {
+  "party": "US-domestic",
+  "round": 5,
+  "loss": 0.04223368803128484,
+  "val_auprc": 0.8576626860898727
+ },
+ {
+  "party": "US-domestic",
+  "round": 6,
+  "loss": 0.040210624363111416,
+  "val_auprc": 0.8747144910871693
+ },
+ {
+  "party": "US-domestic",
+  "round": 7,
+  "loss": 0.038525747854175375,
+  "val_auprc": 0.8584120049690257
+ },
+ {
+  "party": "US-domestic",
+  "round": 8,
+  "loss": 0.03725375682613921,
+  "val_auprc": 0.8782252202341978
+ },
+ {
+  "party": "US-domestic",
+  "round": 9,
+  "loss": 0.03681253796835807,
+  "val_auprc": 0.8770616492840528
+ },
+ {
+  "party": "US-domestic",
+  "round": 10,
+  "loss": 0.03553092556786511,
+  "val_auprc": 0.8765991850981334
+ },
+ {
+  "party": "US-domestic",
+  "round": 11,
+  "loss": 0.03549428406101937,
+  "val_auprc": 0.8867224103654545
+ },
+ {
+  "party": "US-domestic",
+  "round": 12,
+  "loss": 0.035194674250539994,
+  "val_auprc": 0.8735411394036384
+ },
+ {
+  "party": "US-domestic",
+  "round": 13,
+  "loss": 0.03415184403741639,
+  "val_auprc": 0.8786375994718696
+ },
+ {
+  "party": "US-domestic",
+  "round": 14,
+  "loss": 0.03416223770532852,
+  "val_auprc": 0.8786467287342071
+ },
+ {
+  "party": "US-domestic",
+  "round": 15,
+  "loss": 0.034312835319119286,
+  "val_auprc": 0.8765678407577295
+ },
+ {
+  "party": "US-domestic",
+  "round": 16,
+  "loss": 0.03299416294331801,
+  "val_auprc": 0.879563002309578
+ },
+ {
+  "party": "US-domestic",
+  "round": 17,
+  "loss": 0.033362568288609604,
+  "val_auprc": 0.8868103800743244
+ },
+ {
+  "party": "US-domestic",
+  "round": 18,
+  "loss": 0.03348059680815391,
+  "val_auprc": 0.8782168020236829
+ },
+ {
+  "party": "US-domestic",
+  "round": 19,
+  "loss": 0.03272239659542224,
+  "val_auprc": 0.8712202728596494
+ },
+ {
+  "party": "US-domestic",
+  "round": 20,
+  "loss": 0.032744432532269024,
+  "val_auprc": 0.8966769608050816
+ },
+ {
+  "party": "US-domestic",
+  "round": 21,
+  "loss": 0.03239965874747422,
+  "val_auprc": 0.8760992369432481
+ },
+ {
+  "party": "US-domestic",
+  "round": 22,
+  "loss": 0.0325539273163148,
+  "val_auprc": 0.884043969273537
+ },
+ {
+  "party": "US-domestic",
+  "round": 23,
+  "loss": 0.03156829799962549,
+  "val_auprc": 0.8950554482099847
+ },
+ {
+  "party": "US-domestic",
+  "round": 24,
+  "loss": 0.03125484811023725,
+  "val_auprc": 0.8812258611089072
+ },
+ {
+  "party": "US-domestic",
+  "round": 25,
+  "loss": 0.03183872048538531,
+  "val_auprc": 0.88671327790128
+ },
+ {
+  "party": "US-domestic",
+  "round": 26,
+  "loss": 0.03201658659289646,
+  "val_auprc": 0.8867757049676606
+ },
+ {
+  "party": "US-domestic",
+  "round": 27,
+  "loss": 0.03084560296474359,
+  "val_auprc": 0.8767051760259567
+ },
+ {
+  "party": "US-domestic",
+  "round": 28,
+  "loss": 0.03146066655017593,
+  "val_auprc": 0.8954175195926178
+ },
+ {
+  "party": "US-domestic",
+  "round": 29,
+  "loss": 0.030961631000905796,
+  "val_auprc": 0.8848796602784043
+ },
+ {
+  "party": "US-domestic",
+  "round": 30,
+  "loss": 0.030964614715065845,
+  "val_auprc": 0.8872831253655724
+ },
+ {
+  "party": "Europe",
+  "round": 1,
+  "loss": 0.1217973194703813,
+  "val_auprc": 0.6738042922729416
+ },
+ {
+  "party": "Europe",
+  "round": 2,
+  "loss": 0.07391148016101363,
+  "val_auprc": 0.7456797303447946
+ },
+ {
+  "party": "Europe",
+  "round": 3,
+  "loss": 0.05881470861064666,
+  "val_auprc": 0.8064301144959821
+ },
+ {
+  "party": "Europe",
+  "round": 4,
+  "loss": 0.0497257431137627,
+  "val_auprc": 0.7799969690057255
+ },
+ {
+  "party": "Europe",
+  "round": 5,
+  "loss": 0.047902769898701465,
+  "val_auprc": 0.8344497246319595
+ },
+ {
+  "party": "Europe",
+  "round": 6,
+  "loss": 0.04348306754456918,
+  "val_auprc": 0.8462748404446605
+ },
+ {
+  "party": "Europe",
+  "round": 7,
+  "loss": 0.04286085566316338,
+  "val_auprc": 0.8736180702997736
+ },
+ {
+  "party": "Europe",
+  "round": 8,
+  "loss": 0.04030028639499913,
+  "val_auprc": 0.8792641788501788
+ },
+ {
+  "party": "Europe",
+  "round": 9,
+  "loss": 0.03976350782810736,
+  "val_auprc": 0.8797493059686925
+ },
+ {
+  "party": "Europe",
+  "round": 10,
+  "loss": 0.038686871634239554,
+  "val_auprc": 0.8721447794417074
+ },
+ {
+  "party": "Europe",
+  "round": 11,
+  "loss": 0.03857307364500999,
+  "val_auprc": 0.8738146350473058
+ },
+ {
+  "party": "Europe",
+  "round": 12,
+  "loss": 0.036952834906735864,
+  "val_auprc": 0.873463339817249
+ },
+ {
+  "party": "Europe",
+  "round": 13,
+  "loss": 0.03840200768289108,
+  "val_auprc": 0.8770561091471902
+ },
+ {
+  "party": "Europe",
+  "round": 14,
+  "loss": 0.03677567020026275,
+  "val_auprc": 0.8749190533276499
+ },
+ {
+  "party": "Europe",
+  "round": 15,
+  "loss": 0.03614596424286676,
+  "val_auprc": 0.890576510965606
+ },
+ {
+  "party": "Europe",
+  "round": 16,
+  "loss": 0.035297992792115436,
+  "val_auprc": 0.8647392816399233
+ },
+ {
+  "party": "Europe",
+  "round": 17,
+  "loss": 0.03512175053132872,
+  "val_auprc": 0.8918605390903314
+ },
+ {
+  "party": "Europe",
+  "round": 18,
+  "loss": 0.035565321793163164,
+  "val_auprc": 0.8729540980281822
+ },
+ {
+  "party": "Europe",
+  "round": 19,
+  "loss": 0.0349963488115337,
+  "val_auprc": 0.8953629329655677
+ },
+ {
+  "party": "Europe",
+  "round": 20,
+  "loss": 0.03388952213666073,
+  "val_auprc": 0.8851775536814677
+ },
+ {
+  "party": "Europe",
+  "round": 21,
+  "loss": 0.03448390796680926,
+  "val_auprc": 0.8933664280611661
+ },
+ {
+  "party": "Europe",
+  "round": 22,
+  "loss": 0.034021711784368754,
+  "val_auprc": 0.8865054299069225
+ },
+ {
+  "party": "Europe",
+  "round": 23,
+  "loss": 0.03399454946989273,
+  "val_auprc": 0.8937847324221486
+ },
+ {
+  "party": "Europe",
+  "round": 24,
+  "loss": 0.032676951377654605,
+  "val_auprc": 0.8857666406983138
+ },
+ {
+  "party": "Europe",
+  "round": 25,
+  "loss": 0.033011247814970036,
+  "val_auprc": 0.878115664111588
+ },
+ {
+  "party": "Europe",
+  "round": 26,
+  "loss": 0.03440037043722314,
+  "val_auprc": 0.9010785716467578
+ },
+ {
+  "party": "Europe",
+  "round": 27,
+  "loss": 0.03367969437062994,
+  "val_auprc": 0.8897990603548307
+ },
+ {
+  "party": "Europe",
+  "round": 28,
+  "loss": 0.033103036462178624,
+  "val_auprc": 0.8688571782722248
+ },
+ {
+  "party": "Europe",
+  "round": 29,
+  "loss": 0.03393817849591223,
+  "val_auprc": 0.8911927117393424
+ },
+ {
+  "party": "Europe",
+  "round": 30,
+  "loss": 0.0329972160377128,
+  "val_auprc": 0.8894741686875495
+ },
+ {
+  "party": "Europe",
+  "round": 31,
+  "loss": 0.031829293770493136,
+  "val_auprc": 0.891508588728578
+ },
+ {
+  "party": "Europe",
+  "round": 32,
+  "loss": 0.03325564502831039,
+  "val_auprc": 0.8549642499832953
+ },
+ {
+  "party": "Europe",
+  "round": 33,
+  "loss": 0.03311505158231456,
+  "val_auprc": 0.8859187438420486
+ },
+ {
+  "party": "Europe",
+  "round": 34,
+  "loss": 0.03193299787129224,
+  "val_auprc": 0.8922139337784971
+ },
+ {
+  "party": "Europe",
+  "round": 35,
+  "loss": 0.03216234967740272,
+  "val_auprc": 0.8946831888550809
+ },
+ {
+  "party": "Europe",
+  "round": 36,
+  "loss": 0.03168012900159059,
+  "val_auprc": 0.8939138602863307
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 1,
+  "loss": 0.09203752367839718,
+  "val_auprc": 0.6755537488564451
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 2,
+  "loss": 0.05880771849251285,
+  "val_auprc": 0.7855216811191158
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 3,
+  "loss": 0.04792404931303856,
+  "val_auprc": 0.7952627308289302
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 4,
+  "loss": 0.042021794065675404,
+  "val_auprc": 0.7956429079871815
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 5,
+  "loss": 0.041710398120645475,
+  "val_auprc": 0.81949177540853
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 6,
+  "loss": 0.03921873783174435,
+  "val_auprc": 0.8354474306960213
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 7,
+  "loss": 0.03754724796560476,
+  "val_auprc": 0.8427850939675599
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 8,
+  "loss": 0.035602000197297125,
+  "val_auprc": 0.832754854324851
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 9,
+  "loss": 0.03641060006570172,
+  "val_auprc": 0.838081989286908
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 10,
+  "loss": 0.0345510763730454,
+  "val_auprc": 0.832241158187679
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 11,
+  "loss": 0.034212246153048825,
+  "val_auprc": 0.8448904821016846
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 12,
+  "loss": 0.03445928102336195,
+  "val_auprc": 0.8225154582986829
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 13,
+  "loss": 0.033482709954167834,
+  "val_auprc": 0.817726713608865
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 14,
+  "loss": 0.03313267551286284,
+  "val_auprc": 0.8435547758653464
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 15,
+  "loss": 0.03358165415404367,
+  "val_auprc": 0.838355205159243
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 16,
+  "loss": 0.031148407919141908,
+  "val_auprc": 0.8295127414344423
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 17,
+  "loss": 0.031984816964755795,
+  "val_auprc": 0.8401429800390119
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 18,
+  "loss": 0.03217960760083405,
+  "val_auprc": 0.8374341027684525
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 19,
+  "loss": 0.03250266621905767,
+  "val_auprc": 0.8518329296244962
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 20,
+  "loss": 0.03173315044502224,
+  "val_auprc": 0.8422621289521707
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 21,
+  "loss": 0.03132881516289421,
+  "val_auprc": 0.8472485947039547
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 22,
+  "loss": 0.030807195463180708,
+  "val_auprc": 0.8362092392405949
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 23,
+  "loss": 0.030420244933618223,
+  "val_auprc": 0.8473182012557154
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 24,
+  "loss": 0.03051829151041027,
+  "val_auprc": 0.8279603401350375
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 25,
+  "loss": 0.029815677577147426,
+  "val_auprc": 0.8420272064334957
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 26,
+  "loss": 0.029937201603522447,
+  "val_auprc": 0.8384901250765003
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 27,
+  "loss": 0.02966482762620435,
+  "val_auprc": 0.8483338750085333
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 28,
+  "loss": 0.029550750229517295,
+  "val_auprc": 0.8432322354358961
+ },
+ {
+  "party": "RestOfWorld",
+  "round": 29,
+  "loss": 0.029710726372195337,
+  "val_auprc": 0.8312022110515678
+ }
+]

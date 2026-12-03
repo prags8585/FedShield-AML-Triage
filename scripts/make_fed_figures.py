@@ -57,9 +57,10 @@ def dots(ax, rows, xlabel):
     style(ax)
 
 
-def main(base):
+def main(base, runs="runs"):
+    """Charts from base/<runs>. A chart whose runs are not all finished yet is skipped (and says so)."""
     base = Path(base)
-    d = load(base / "runs")
+    d = load(base / runs)
     g = lambda exp, s: d[(exp, s)]
     # 1. models compared on the main benchmark
     fig, ax = plt.subplots(figsize=(9.5, 6.6), dpi=130)
@@ -80,6 +81,14 @@ def main(base):
     fig.tight_layout()
     fig.savefig(base / "models_compared.png")
     # 2. uneven branches
+    if not all(("skew_" + k, s) in d for k in ("type", "label") for s in ("local", "fedavg", "fedprox")):
+        print("uneven_branches.png not redrawn: the skew runs are not finished in", base / runs)
+    else:
+        uneven(base, d, g)
+    feature_chart(base, d, g)
+
+
+def uneven(base, d, g):
     fig, ax = plt.subplots(figsize=(9, 5), dpi=130)
     rows = []
     for label, exp in (("Branches with similar data", "fed_transformer"), ("Each branch trains on its own scheme types", "study/skew_type"), ("Two branches keep 10 % of their laundering cases", "study/skew_label")):
@@ -90,7 +99,9 @@ def main(base):
     ax.set_title("Grey: local only. Orange: FedAvg. Green: FedProx.", loc="left", fontsize=10, color=INK)
     fig.tight_layout()
     fig.savefig(base / "uneven_branches.png")
-    # 3. feature removal
+
+
+def feature_chart(base, d, g):
     fig, ax = plt.subplots(figsize=(9, 5.6), dpi=130)
     rows = []
     for label, e in (("All features", "fed_transformer"), ("Without amounts", "without_amounts"), ("Without account structure", "without_accounts"),
@@ -104,4 +115,4 @@ def main(base):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ROOT / "results" / "fed_transformer")
+    main(sys.argv[1] if len(sys.argv) > 1 else ROOT / "results" / "fed_transformer", sys.argv[2] if len(sys.argv) > 2 else "runs")
