@@ -58,11 +58,11 @@ Result of the integrity checks: the data is clean and matches the paper (0.110% 
 
 ## 1.3 What we merged
 
-The three raw files were combined into a single **frozen dataset, `hi-medium-v1`** (6 Parquet files, 1.46 GB for the main one, byte-identical every time it is rebuilt):
+The three raw files were combined into a single **frozen dataset, `hi-medium-v1`** (6 Parquet files, 1.46 GB in total, byte-identical every time it is rebuilt):
 
 | Frozen file | Rows | Contents |
 |---|---|---|
-| `transactions_v1` | 31,898,238 | Cleaned transfers + canonical bank ids + integer account/bank indexes (for graph models) + hashed account tokens + client id + label + scheme id + split + period |
+| `transactions_v1` (1.39 GB) | 31,898,238 | Cleaned transfers + canonical bank ids + integer account/bank indexes (for graph models) + hashed account tokens + client id + label + scheme id + split + period |
 | `accounts_v1` | 2,087,786 | Accounts, with the hashed token |
 | `bank_clients` | 122,333 | Bank to region group to client (the pseudo-branches) |
 | `scenarios_v1` | 2,756 | The laundering schemes (from the Patterns file) |
@@ -124,7 +124,7 @@ DAG: `fedshield_eda` in `airflow/dags/fedshield_eda_dag.py`, **23 tasks**:
 
 ```
 check_raw_files ──► build_interim ───────┐
-                └─► ensure_frozen_dataset ┴─► 11 EDA section tasks (run in parallel, pool "eda_pool")
+                └─► ensure_frozen_dataset ┴─► 11 EDA section tasks (independent of each other; our SQLite SequentialExecutor runs them one at a time)
    integrity, quality, labels, leakage, entities, branches, regions, graph, amounts, temporal, scenarios
  ──► merge_findings ──► verify_eda ──► load_warehouse ──► warehouse_checks ──► choose_rebuild
  ──► [rebuild_compare | skip_rebuild] ──► render_notebook ──► report
@@ -209,7 +209,7 @@ One seed (seed 1), **25 epochs** (not the paper's 100), on the lab PC. Raw data:
 | Measure | Value |
 |---|---|
 | Epochs completed | 25 of 100 |
-| Official-rule epoch | 19 |
+| Official-rule epoch | 20th epoch (index 19 in `metrics.json`) |
 | Validation F1 at that epoch | 0.4004 |
 | **Test F1 at that epoch** | **0.3694 (36.9%)** |
 | Best validation F1 / epoch | 0.4004 / epoch 19 (same epoch, so both rules agree) |
@@ -266,7 +266,7 @@ Order of priority (the project plan is `main.md`, Phase 2 and Phase 3A):
 
 ## 3.1 Finish the GIN reproduction: 100 epochs x 5 seeds
 - A 100-epoch run (`gin_100ep`) was set up on the lab PC with `lab_run.ps1 -Stage full -Seeds 1 -Parallel 1 -Epochs 100 -SamplerWorkers 8 -EvalWorkers 2 -RunName gin_100ep`. Its results still have to be collected and backed up with `-Stage pack -RunName gin_100ep`. **Check its progress before presenting; do not quote it until it has finished.**
-- Then seeds 1 to 5 and `-Stage aggregate` for mean ± std versus 42.20 ± 0.44. At about 16 min per epoch, one 100-epoch seed is about 27 h, so five seeds are about 5.5 days sequentially. We cannot run them in parallel on this PC (RAM and GPU memory), so the plan needs lab time, fewer epochs for all seeds (documented as a deviation), or a faster setup. Decide this with the team.
+- Then seeds 1 to 5 and `-Stage aggregate` for mean ± std versus 42.20 ± 0.44. At about 16 min per epoch, one 100-epoch seed is about 27 h, so five seeds are about 136 GPU-hours, about 5.7 days sequentially. We cannot run them in parallel on this PC (RAM and GPU memory), so the plan needs lab time, fewer epochs for all seeds (documented as a deviation), or a faster setup. Decide this with the team.
 - If the mean misses 41.76 to 42.64, follow the "if the number is off" procedure in `docs/gin_repro.md`.
 - Lab rules to remember: no extra installs, files only in our own user folder, delete the folder at the end, no external storage. Back up results to GitHub, not a drive.
 
