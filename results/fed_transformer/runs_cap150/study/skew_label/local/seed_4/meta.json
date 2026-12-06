@@ -1,0 +1,12 @@
+{
+  "git_commit": "unknown",
+  "seed": 4,
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "setting": "local",
+  "device": "cuda",
+  "torch": "2.7.0+cu128",
+  "gpu_name": "NVIDIA GeForce RTX 4090"
+}

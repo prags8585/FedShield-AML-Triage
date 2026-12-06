@@ -1,0 +1,92 @@
+{
+  "setting": "fedprox",
+  "seed": 2,
+  "model": "transformer",
+  "dropped_features": [],
+  "train_skew": "type",
+  "train_settings": {
+    "max_rounds": 150,
+    "patience": 10,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "pos_weight": 3.0,
+    "local_epochs": 1,
+    "fedprox_mu": 0.01
+  },
+  "train_positives": {
+    "US-domestic": 378,
+    "Europe": 483,
+    "RestOfWorld": 158
+  },
+  "aggregation": "weighted",
+  "rounds_run": 54,
+  "train_seconds": 410.5,
+  "parties": [
+    "US-domestic",
+    "Europe",
+    "RestOfWorld"
+  ],
+  "val_auprc": 0.8454666829786761,
+  "test": {
+    "n_cases": 54439,
+    "positives": 539,
+    "base_rate": 0.009900990099009901,
+    "auprc": 0.7486900704766645,
+    "threshold_from_validation": 0.2009179312735796,
+    "f1": 0.7227414330218068,
+    "precision": 0.8207547169811321,
+    "recall": 0.6456400742115028,
+    "fpr": 0.0014100185528756958,
+    "ece_raw": 0.0011650727321163242,
+    "ece_platt": 0.0007951987486986995,
+    "precision@1.0%": 0.6660550458715596,
+    "recall@1.0%": 0.673469387755102,
+    "precision@0.5%": 0.9523809523809523,
+    "recall@0.5%": 0.48237476808905383,
+    "precision@2.0%": 0.3921028466483012,
+    "recall@2.0%": 0.7922077922077922,
+    "recall@1%_by_type": {
+      "BIPARTITE": 0.532258064516129,
+      "CYCLE": 0.7966101694915254,
+      "FAN-IN": 0.6794871794871795,
+      "FAN-OUT": 0.48717948717948717,
+      "GATHER-SCATTER": 0.873015873015873,
+      "RANDOM": 0.547945205479452,
+      "SCATTER-GATHER": 0.7397260273972602,
+      "STACK": 0.8113207547169812
+    },
+    "recall@1%_structuring_like": 0.684931506849315
+  },
+  "per_branch": {
+    "US-domestic": {
+      "n_cases": 21652,
+      "positives": 291,
+      "auprc": 0.8099299952053537,
+      "f1": 0.7661290322580646,
+      "precision@1.0%": 0.9124423963133641,
+      "recall@1.0%": 0.6804123711340206
+    },
+    "Europe": {
+      "n_cases": 19184,
+      "positives": 391,
+      "auprc": 0.810263525999506,
+      "f1": 0.7362784471218207,
+      "precision@1.0%": 0.9791666666666666,
+      "recall@1.0%": 0.48081841432225064
+    },
+    "RestOfWorld": {
+      "n_cases": 19196,
+      "positives": 240,
+      "auprc": 0.7734515223115859,
+      "f1": 0.7198067632850241,
+      "precision@1.0%": 0.7864583333333334,
+      "recall@1.0%": 0.6291666666666667
+    }
+  },
+  "latency_ms": {
+    "p50": 1.2540500010800315,
+    "p95": 2.510170000459766,
+    "device": "cuda"
+  }
+}

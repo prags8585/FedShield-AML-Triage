@@ -4,12 +4,12 @@
 Same code, data and settings as the first run below; only the round limit changed from 60 to 150 (`configs/fed_transformer.yaml`, commit 24520b2).
 One RTX 4090, Python 3.13.2, torch 2.7.0+cu128, started `2026-12-01 15:38` by `scripts/fed_queue.py --rounds 150`.
 
-**Status: 107 of 160 Transformer runs finished** (plus the 15 gradient-boosting reference runs). Windows restarted the lab PC during step 7
-(`local_epochs_3`, FedAvg seed 2, last log line 2026-12-01 23:15). Finished: main benchmark, graph model, the four feature-removal studies, `local_epochs_3`
-seeds 0 and 1. **Not yet rerun:** `local_epochs_3` seeds 2-4, `local_epochs_5`, `fedprox_mu_*`, `skew_type`, `skew_label` (for these, only the 60-limit numbers below exist).
-Resuming the queue with the same arguments skips finished runs.
+**Status: all 160 of 160 Transformer runs finished** (plus the 15 gradient-boosting reference runs), 175 runs in total, no failed step. Windows restarted the lab PC once on
+2026-12-01 (last log line 23:15); the queue was started again with the same arguments on 2026-12-02 20:34 (RTX 4090) and finished 2026-12-03 02:52. Finished runs are skipped on a restart,
+and the 122 runs from before the restart are identical in the final set. Notebook: `notebook_queue_executed.ipynb` (alert topic removed). Model weights (`.pt`, `.npz`) are not in git;
+they are in the release `fed-transformer-results-cap150`.
 
-**The 150 limit was enough:** no run reached it (longest: 87 rounds). Every run that had stopped before 60 in the first run gave **exactly the same result**
+**The 150 limit was enough:** no run reached it (longest: 137 rounds). Every run that had stopped before 60 in the first run gave **exactly the same result**
 (seed for seed), so training is deterministic; runs that had been cut at 60 moved little (FedAvg +0.002, FedProx +0.003, graph-model FedProx +0.008).
 
 ![models](models_compared.png)
@@ -38,7 +38,14 @@ Reference models (gradient boosting, pooled data): cross-branch spread only 0.22
 
 ![features](feature_removal.png)
 
-`uneven_branches.png` below is still from the first run (60 limit) until the skew studies are rerun.
+6. Uneven branches (`study/skew_label`, `study/skew_type`; minus local-only, 5 seeds):
+   - Different fraud rates per branch: FedAvg **+0.077 ± 0.040*** (5 of 5), FedProx **+0.106 ± 0.043*** (5 of 5). Per branch, FedAvg minus local: US-domestic -0.045 ± 0.018*,
+     Europe +0.064 ± 0.008*, RestOfWorld **+0.111 ± 0.041***. Federation helps most where the branch has the least data to learn from.
+   - Different fraud types per branch: FedAvg +0.026 ± 0.039 (tied), FedProx **+0.055 ± 0.014***; RestOfWorld +0.100 ± 0.052*.
+7. Federated settings (minus the main setting, 5 seeds): local epochs 3 vs 1 +0.004 ± 0.007, 5 vs 1 -0.005 ± 0.018 (no effect). FedProx mu 0.001 +0.003 ± 0.036, mu 0.1 -0.015 ± 0.038,
+   mu 1.0 **-0.093 ± 0.036*** (AUPRC 0.799 / 0.781 / 0.703 against 0.797 for mu 0.01): a strong pull toward the global model hurts.
+
+![uneven](uneven_branches.png)
 
 ---
 
