@@ -1,8 +1,8 @@
 {
   "dataset": "HI-Medium",
   "version": "hi-medium-v1",
-  "created_utc": "2026-11-12T02:41:52+00:00",
-  "git_commit": "64a6792-dirty",
+  "created_utc": "2026-11-12T08:22:02+00:00",
+  "git_commit": "a6006ba-dirty",
   "eda_sections_run": [
     "amounts",
     "branches",
@@ -21,7 +21,7 @@
     "checks": 96,
     "passed": 96,
     "failed": 0,
-    "run_utc": "2026-11-12T02:41:01+00:00"
+    "run_utc": "2026-11-12T08:21:27+00:00"
   },
   "frozen_files": {
     "transactions_v1.parquet": {
