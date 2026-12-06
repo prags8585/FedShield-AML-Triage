@@ -10,8 +10,8 @@
       },
       {
         "feature": "amt_bin",
-        "test_AUPRC": 0.007295566466227105,
-        "lift_vs_base": 4.373533735682468,
+        "test_AUPRC": 0.00729560222549345,
+        "lift_vs_base": 4.373555172586435,
         "n_levels": 300
       },
       {
